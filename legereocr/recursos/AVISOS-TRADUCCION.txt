@@ -1,0 +1,20 @@
+AVISOS DE TERCEROS - TRADUCCION LOCAL (extra [traducir])
+
+Los modelos de traduccion que usa `Legere().traducir` y `legere traducir` NO vienen en el paquete; se
+preparan aparte (scripts/convertir_traduccion.py) y son obra derivada de:
+
+  Helsinki-NLP/opus-mt-tc-big-cat_oci_spa-en   (espanol -> ingles)
+  Helsinki-NLP/opus-mt-tc-big-en-es            (ingles -> espanol)
+
+  Autores: Language Technology Research Group, Universidad de Helsinki (proyecto OPUS-MT).
+  Licencia: Creative Commons Attribution 4.0 International (CC-BY 4.0)
+            https://creativecommons.org/licenses/by/4.0/
+  Origen:   https://huggingface.co/Helsinki-NLP  (revisiones fijadas en legereocr/traduccion/modelos.py)
+  Cita:     Tiedemann & Thottingal (2020), "OPUS-MT - Building open translation services for the World",
+            Proceedings of EAMT. Tiedemann et al. (2023) para la familia tc-big.
+
+Cambios hechos por LegereOCR: conversion a ONNX (optimum), cuantizacion dinamica INT8 de los MatMul y
+fusion del decoder con cache de claves/valores. Los pesos no se reentrenaron. Quien redistribuya los
+ONNX convertidos debe conservar este aviso y la atribucion, e indicar estos cambios.
+
+Se usan ademas, en tiempo de ejecucion: sentencepiece (Apache 2.0), onnxruntime (MIT), numpy (BSD).

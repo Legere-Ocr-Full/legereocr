@@ -1,0 +1,128 @@
+{
+ "items": 172,
+ "config": {
+  "L-equilibrado-tiny(vigente)": {
+   "TODOS": 0.0477,
+   "limpia": 0.026,
+   "leve": 0.0271,
+   "media": 0.0264,
+   "fuerte": 0.1112
+  },
+  "L-maximo-tiny(vigente)": {
+   "TODOS": 0.0487,
+   "limpia": 0.026,
+   "leve": 0.0271,
+   "media": 0.0264,
+   "fuerte": 0.1151
+  },
+  "L-equilibrado-ant": {
+   "TODOS": 0.0572,
+   "limpia": 0.028,
+   "leve": 0.0276,
+   "media": 0.029,
+   "fuerte": 0.1443
+  },
+  "L-maximo-ant": {
+   "TODOS": 0.0508,
+   "limpia": 0.026,
+   "leve": 0.0272,
+   "media": 0.0273,
+   "fuerte": 0.1226
+  },
+  "L-eq-tiny-v6": {
+   "TODOS": 0.0484,
+   "limpia": 0.026,
+   "leve": 0.0271,
+   "media": 0.0264,
+   "fuerte": 0.1142
+  },
+  "L-max-tiny-v6": {
+   "TODOS": 0.0495,
+   "limpia": 0.026,
+   "leve": 0.0271,
+   "media": 0.0264,
+   "fuerte": 0.1183
+  },
+  "P-v5mobile": {
+   "TODOS": 0.1478,
+   "limpia": 0.0391,
+   "leve": 0.0542,
+   "media": 0.0812,
+   "fuerte": 0.4168
+  },
+  "P-v5mobile1600": {
+   "TODOS": 0.1538,
+   "limpia": 0.0326,
+   "leve": 0.0576,
+   "media": 0.0892,
+   "fuerte": 0.4356
+  },
+  "P-v5server": {
+   "TODOS": 0.2283,
+   "limpia": 0.0396,
+   "leve": 0.2427,
+   "media": 0.1843,
+   "fuerte": 0.4465
+  },
+  "P-v5server1600": {
+   "TODOS": 0.1178,
+   "limpia": 0.0349,
+   "leve": 0.0504,
+   "media": 0.0757,
+   "fuerte": 0.3101
+  },
+  "P-v6": {
+   "TODOS": 0.1404,
+   "limpia": 0.0316,
+   "leve": 0.051,
+   "media": 0.073,
+   "fuerte": 0.406
+  },
+  "P-v61600": {
+   "TODOS": 0.1307,
+   "limpia": 0.0357,
+   "leve": 0.0502,
+   "media": 0.0949,
+   "fuerte": 0.3419
+  }
+ },
+ "oraculo": {
+  "Legere": {
+   "TODOS": 0.0418,
+   "limpia": 0.023,
+   "leve": 0.0235,
+   "media": 0.0242,
+   "fuerte": 0.0964
+  },
+  "Paddle": {
+   "TODOS": 0.0995,
+   "limpia": 0.0242,
+   "leve": 0.0456,
+   "media": 0.0585,
+   "fuerte": 0.2699
+  },
+  "Legere+Paddle": {
+   "TODOS": 0.0389,
+   "limpia": 0.019,
+   "leve": 0.0209,
+   "media": 0.0212,
+   "fuerte": 0.0947
+  },
+  "L-vigentes(eq,max)": {
+   "TODOS": 0.0468,
+   "limpia": 0.026,
+   "leve": 0.027,
+   "media": 0.0263,
+   "fuerte": 0.1078
+  }
+ },
+ "limpia_misma_pagina": {
+  "TODOS": 0.026,
+  "limpia": 0.026,
+  "leve": 0.026,
+  "media": 0.026,
+  "fuerte": 0.026
+ },
+ "items_donde_algun_paddle_gana_a_equilibrado": 58,
+ "items_donde_algun_legere_alt_gana_a_equilibrado": 84
+}

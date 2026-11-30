@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd">
+ <Description>
+  <MeasurementUnit>pixel</MeasurementUnit>
+  <sourceImageInformation>
+   <fileName>acta_sintetica.pdf</fileName>
+  </sourceImageInformation>
+  <OCRProcessing ID="OCR_1">
+   <ocrProcessingStep>
+    <processingSoftware>
+     <softwareName>LegereOCR</softwareName>
+     <softwareVersion>0.0-test</softwareVersion>
+    </processingSoftware>
+   </ocrProcessingStep>
+  </OCRProcessing>
+ </Description>
+ <Layout>
+  <Page ID="page_1" PHYSICAL_IMG_NR="1" WIDTH="1000" HEIGHT="1400">
+   <PrintSpace HPOS="0" VPOS="0" WIDTH="1000" HEIGHT="1400">
+    <TextBlock ID="block_1_1" HPOS="100" VPOS="40" WIDTH="460" HEIGHT="90">
+     <TextLine ID="line_1_1" HPOS="100" VPOS="100" WIDTH="460" HEIGHT="30">
+      <String ID="string_1_1" CONTENT="Contrato" HPOS="100" VPOS="100" WIDTH="160" HEIGHT="30" WC="0.99"/>
+      <SP HPOS="260" VPOS="100" WIDTH="10"/>
+      <String ID="string_1_2" CONTENT="No." HPOS="270" VPOS="100" WIDTH="50" HEIGHT="30" WC="0.97"/>
+      <SP HPOS="320" VPOS="100" WIDTH="10"/>
+      <String ID="string_1_3" CONTENT="202600000926" HPOS="330" VPOS="100" WIDTH="230" HEIGHT="30" WC="0.95"/>
+     </TextLine>
+     <TextLine ID="line_1_2" HPOS="100" VPOS="40" WIDTH="280" HEIGHT="35">
+      <String ID="string_1_4" CONTENT="ACTA DE INICIO" HPOS="100" VPOS="40" WIDTH="280" HEIGHT="35" WC="0.99"/>
+     </TextLine>
+    </TextBlock>
+   </PrintSpace>
+  </Page>
+  <Page ID="page_2" PHYSICAL_IMG_NR="2" WIDTH="850" HEIGHT="1100">
+   <PrintSpace HPOS="0" VPOS="0" WIDTH="850" HEIGHT="1100">
+    <TextBlock ID="block_2_1">
+     <TextLine ID="line_2_1">
+      <String ID="string_2_1" CONTENT="Cláusula primera: objeto." WC="1.00"/>
+     </TextLine>
+     <TextLine ID="line_2_2">
+      <String ID="string_2_2" CONTENT="Cláusula segunda: valor." WC="1.00"/>
+     </TextLine>
+    </TextBlock>
+   </PrintSpace>
+  </Page>
+ </Layout>
+</alto>

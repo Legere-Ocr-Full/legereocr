@@ -1,0 +1,359 @@
+{
+ "semilla": 42,
+ "agregados": {
+  "con_borde_simple": {
+   "n": 5,
+   "f1_medio": 1.0,
+   "jaccard_medio": 1.0,
+   "detectadas": 5,
+   "dudosas": 0
+  },
+  "sin_borde_simple": {
+   "n": 5,
+   "f1_medio": 0.9778,
+   "jaccard_medio": 0.9857,
+   "detectadas": 5,
+   "dudosas": 0
+  },
+  "fusionadas": {
+   "n": 2,
+   "f1_medio": 0.9908,
+   "jaccard_medio": 0.9818,
+   "detectadas": 2,
+   "dudosas": 0
+  },
+  "global": {
+   "n": 12,
+   "f1_medio": 0.9892,
+   "jaccard_medio": 0.991,
+   "detectadas": 12,
+   "dudosas": 0
+  }
+ },
+ "tablas": [
+  {
+   "archivo": "tabla_01.png",
+   "estilo": "con_borde",
+   "tamano": "chica",
+   "fusionada": false,
+   "detectada": true,
+   "n_tablas_detectadas": 1,
+   "filas": [
+    4,
+    4
+   ],
+   "columnas": [
+    3,
+    3
+   ],
+   "celdas_pred": 12,
+   "celdas_gt": 12,
+   "aciertos": 12,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "estructura_jaccard": 1.0,
+   "dudosa": false,
+   "motivo_dudosa": "",
+   "s_ocr": 1.76,
+   "s_tablas": 0.19
+  },
+  {
+   "archivo": "tabla_02.png",
+   "estilo": "con_borde",
+   "tamano": "chica",
+   "fusionada": false,
+   "detectada": true,
+   "n_tablas_detectadas": 1,
+   "filas": [
+    4,
+    4
+   ],
+   "columnas": [
+    3,
+    3
+   ],
+   "celdas_pred": 12,
+   "celdas_gt": 12,
+   "aciertos": 12,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "estructura_jaccard": 1.0,
+   "dudosa": false,
+   "motivo_dudosa": "",
+   "s_ocr": 1.19,
+   "s_tablas": 0.07
+  },
+  {
+   "archivo": "tabla_03.png",
+   "estilo": "con_borde",
+   "tamano": "mediana",
+   "fusionada": false,
+   "detectada": true,
+   "n_tablas_detectadas": 1,
+   "filas": [
+    7,
+    7
+   ],
+   "columnas": [
+    4,
+    4
+   ],
+   "celdas_pred": 28,
+   "celdas_gt": 28,
+   "aciertos": 28,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "estructura_jaccard": 1.0,
+   "dudosa": false,
+   "motivo_dudosa": "",
+   "s_ocr": 1.6,
+   "s_tablas": 0.07
+  },
+  {
+   "archivo": "tabla_04.png",
+   "estilo": "con_borde",
+   "tamano": "mediana",
+   "fusionada": false,
+   "detectada": true,
+   "n_tablas_detectadas": 1,
+   "filas": [
+    7,
+    7
+   ],
+   "columnas": [
+    4,
+    4
+   ],
+   "celdas_pred": 28,
+   "celdas_gt": 28,
+   "aciertos": 28,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "estructura_jaccard": 1.0,
+   "dudosa": false,
+   "motivo_dudosa": "",
+   "s_ocr": 1.38,
+   "s_tablas": 0.07
+  },
+  {
+   "archivo": "tabla_05.png",
+   "estilo": "con_borde",
+   "tamano": "grande",
+   "fusionada": false,
+   "detectada": true,
+   "n_tablas_detectadas": 1,
+   "filas": [
+    11,
+    11
+   ],
+   "columnas": [
+    5,
+    5
+   ],
+   "celdas_pred": 55,
+   "celdas_gt": 55,
+   "aciertos": 55,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "estructura_jaccard": 1.0,
+   "dudosa": false,
+   "motivo_dudosa": "",
+   "s_ocr": 2.06,
+   "s_tablas": 0.1
+  },
+  {
+   "archivo": "tabla_06.png",
+   "estilo": "con_borde",
+   "tamano": "grande",
+   "fusionada": true,
+   "detectada": true,
+   "n_tablas_detectadas": 1,
+   "filas": [
+    11,
+    11
+   ],
+   "columnas": [
+    5,
+    5
+   ],
+   "celdas_pred": 54,
+   "celdas_gt": 54,
+   "aciertos": 54,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "estructura_jaccard": 1.0,
+   "dudosa": false,
+   "motivo_dudosa": "",
+   "s_ocr": 1.83,
+   "s_tablas": 0.09
+  },
+  {
+   "archivo": "tabla_07.png",
+   "estilo": "sin_borde",
+   "tamano": "chica",
+   "fusionada": false,
+   "detectada": true,
+   "n_tablas_detectadas": 1,
+   "filas": [
+    4,
+    4
+   ],
+   "columnas": [
+    3,
+    3
+   ],
+   "celdas_pred": 12,
+   "celdas_gt": 12,
+   "aciertos": 12,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "estructura_jaccard": 1.0,
+   "dudosa": false,
+   "motivo_dudosa": "",
+   "s_ocr": 1.13,
+   "s_tablas": 0.06
+  },
+  {
+   "archivo": "tabla_08.png",
+   "estilo": "sin_borde",
+   "tamano": "chica",
+   "fusionada": false,
+   "detectada": true,
+   "n_tablas_detectadas": 1,
+   "filas": [
+    4,
+    4
+   ],
+   "columnas": [
+    3,
+    3
+   ],
+   "celdas_pred": 12,
+   "celdas_gt": 12,
+   "aciertos": 12,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "estructura_jaccard": 1.0,
+   "dudosa": false,
+   "motivo_dudosa": "",
+   "s_ocr": 1.17,
+   "s_tablas": 0.07
+  },
+  {
+   "archivo": "tabla_09.png",
+   "estilo": "sin_borde",
+   "tamano": "mediana",
+   "fusionada": false,
+   "detectada": true,
+   "n_tablas_detectadas": 1,
+   "filas": [
+    7,
+    7
+   ],
+   "columnas": [
+    4,
+    4
+   ],
+   "celdas_pred": 28,
+   "celdas_gt": 28,
+   "aciertos": 28,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "estructura_jaccard": 1.0,
+   "dudosa": false,
+   "motivo_dudosa": "",
+   "s_ocr": 1.46,
+   "s_tablas": 0.08
+  },
+  {
+   "archivo": "tabla_10.png",
+   "estilo": "sin_borde",
+   "tamano": "mediana",
+   "fusionada": false,
+   "detectada": true,
+   "n_tablas_detectadas": 1,
+   "filas": [
+    7,
+    7
+   ],
+   "columnas": [
+    4,
+    4
+   ],
+   "celdas_pred": 26,
+   "celdas_gt": 28,
+   "aciertos": 24,
+   "precision": 0.9231,
+   "recall": 0.8571,
+   "f1": 0.8889,
+   "estructura_jaccard": 0.9286,
+   "dudosa": false,
+   "motivo_dudosa": "",
+   "s_ocr": 1.58,
+   "s_tablas": 0.08
+  },
+  {
+   "archivo": "tabla_11.png",
+   "estilo": "sin_borde",
+   "tamano": "grande",
+   "fusionada": false,
+   "detectada": true,
+   "n_tablas_detectadas": 1,
+   "filas": [
+    11,
+    11
+   ],
+   "columnas": [
+    5,
+    5
+   ],
+   "celdas_pred": 55,
+   "celdas_gt": 55,
+   "aciertos": 55,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "estructura_jaccard": 1.0,
+   "dudosa": false,
+   "motivo_dudosa": "",
+   "s_ocr": 1.95,
+   "s_tablas": 0.09
+  },
+  {
+   "archivo": "tabla_12.png",
+   "estilo": "sin_borde",
+   "tamano": "grande",
+   "fusionada": true,
+   "detectada": true,
+   "n_tablas_detectadas": 1,
+   "filas": [
+    11,
+    11
+   ],
+   "columnas": [
+    5,
+    5
+   ],
+   "celdas_pred": 54,
+   "celdas_gt": 54,
+   "aciertos": 53,
+   "precision": 0.9815,
+   "recall": 0.9815,
+   "f1": 0.9815,
+   "estructura_jaccard": 0.9636,
+   "dudosa": false,
+   "motivo_dudosa": "",
+   "s_ocr": 1.95,
+   "s_tablas": 0.09
+  }
+ ]
+}

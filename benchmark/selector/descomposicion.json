@@ -1,0 +1,166 @@
+{
+ "items": 172,
+ "por_config": {
+  "eq_vig": 0.0477,
+  "max_vig": 0.0487,
+  "eq_ant": 0.0572,
+  "max_ant": 0.0508,
+  "eq_v6": 0.0484,
+  "max_v6": 0.0495
+ },
+ "oraculo": {
+  "eq+maxant": 0.0428,
+  "vigentes+maxant": 0.0425,
+  "las_6": 0.0418
+ },
+ "estrato": {
+  "limpia": {
+   "n": 43,
+   "defecto": 0.026,
+   "oraculo6": 0.023,
+   "aporte_global": 0.00075
+  },
+  "leve": {
+   "n": 43,
+   "defecto": 0.0271,
+   "oraculo6": 0.0235,
+   "aporte_global": 0.0009
+  },
+  "media": {
+   "n": 43,
+   "defecto": 0.0264,
+   "oraculo6": 0.0242,
+   "aporte_global": 0.00054
+  },
+  "fuerte": {
+   "n": 43,
+   "defecto": 0.1112,
+   "oraculo6": 0.0964,
+   "aporte_global": 0.0037
+  }
+ },
+ "ganancia_total_oraculo": 0.00589,
+ "cubos_ganancia": {
+  "0-0.002": {
+   "n": 122,
+   "aporte": 0.00023
+  },
+  "0.002-0.01": {
+   "n": 32,
+   "aporte": 0.00097
+  },
+  "0.01-0.05": {
+   "n": 14,
+   "aporte": 0.00147
+  },
+  "0.05-9": {
+   "n": 4,
+   "aporte": 0.00322
+  }
+ },
+ "quien_gana_vs_eq_vig": {
+  "max_ant": {
+   "gana_n": 12,
+   "pierde_n": 26,
+   "gana_estratos": {
+    "limpia": 4,
+    "leve": 1,
+    "media": 1,
+    "fuerte": 6
+   },
+   "pierde_estratos": {
+    "limpia": 4,
+    "leve": 5,
+    "media": 4,
+    "fuerte": 13
+   },
+   "gana_dchars": 61.67,
+   "gana_dlineas": 4.42,
+   "gana_ddudosas": -1.0,
+   "pierde_dchars": -32.69,
+   "pierde_dlineas": 0.15,
+   "pierde_ddudosas": -0.35
+  },
+  "max_vig": {
+   "gana_n": 4,
+   "pierde_n": 4,
+   "gana_estratos": {
+    "limpia": 0,
+    "leve": 0,
+    "media": 0,
+    "fuerte": 4
+   },
+   "pierde_estratos": {
+    "limpia": 0,
+    "leve": 0,
+    "media": 0,
+    "fuerte": 4
+   },
+   "gana_dchars": 86.25,
+   "gana_dlineas": -0.25,
+   "gana_ddudosas": -2.25,
+   "pierde_dchars": 40.0,
+   "pierde_dlineas": 0.0,
+   "pierde_ddudosas": -0.75
+  },
+  "eq_ant": {
+   "gana_n": 11,
+   "pierde_n": 38,
+   "gana_estratos": {
+    "limpia": 4,
+    "leve": 3,
+    "media": 3,
+    "fuerte": 1
+   },
+   "pierde_estratos": {
+    "limpia": 5,
+    "leve": 7,
+    "media": 6,
+    "fuerte": 20
+   },
+   "gana_dchars": 12.18,
+   "gana_dlineas": 0.27,
+   "gana_ddudosas": -0.09,
+   "pierde_dchars": -71.61,
+   "pierde_dlineas": -3.76,
+   "pierde_ddudosas": 0.03
+  }
+ },
+ "rasgos_gana_vs_empata": {
+  "nitidez": [
+   11.753,
+   11.351
+  ],
+  "contraste": [
+   52.16,
+   48.826
+  ],
+  "ruido": [
+   2.78,
+   2.227
+  ],
+  "sombra": [
+   32.0,
+   22.01
+  ],
+  "dpi_efectivo": [
+   279.167,
+   284.238
+  ],
+  "alto_texto_px": [
+   20.667,
+   21.57
+  ],
+  "n_dudosas": [
+   2.222,
+   0.795
+  ],
+  "confianza_media": [
+   0.924,
+   0.973
+  ]
+ },
+ "n_gana_mas_de_0.01": 18,
+ "n_empata_o_<=0.002": 122,
+ "oraculo_eq_vig+eq_v6(casi_identicas)": 0.0477
+}

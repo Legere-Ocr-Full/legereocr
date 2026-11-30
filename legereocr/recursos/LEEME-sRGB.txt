@@ -1,0 +1,43 @@
+sRGB.icc — perfil ICC sRGB v2 "sRGB2014" del International Color Consortium.
+
+Procedencia
+-----------
+Origen:    https://registry.color.org/rgb-registry/profiles/sRGB2014.icc
+           (página: https://registry.color.org/rgb-registry/srgbprofiles,
+           antes https://www.color.org/srgbprofiles.xalter)
+Proyecto:  International Color Consortium (color.org)
+Nombre original del archivo: sRGB2014.icc (aquí renombrado a sRGB.icc; los
+           BYTES no se alteran — la licencia prohíbe alterar el perfil).
+Descarga:  2026-06-11
+Tamaño:    3024 bytes
+SHA-256:   384b832de3412066743b52a75ee906b6fb9fb8d9e09e936fc2c43223815c6e0a
+Cabecera verificada: ICC v2.0, clase de dispositivo 'mntr' (monitor),
+           espacio 'RGB ' (3 componentes), PCS 'XYZ ',
+           desc "sRGB2014", cprt "Copyright International Color Consortium, 2015".
+
+Licencia (texto de color.org, términos generales de perfiles ICC,
+https://registry.color.org/profile-library/ sección License)
+----------------------------------------------------------------
+"This profile is made available by the International Color Consortium, and
+may be copied, distributed, embedded, made, used, and sold without
+restriction. Altered versions of this profile shall have the original
+identification and copyright information removed and shall not be
+misrepresented as the original profile."
+
+Es decir: redistribuible y embebible sin restricción mientras no se altere el
+contenido del perfil (LegereOCR lo embebe byte a byte, sin modificarlo).
+
+Por qué ESTE perfil
+-------------------
+- PDF/A exige que el DestOutputProfile del OutputIntent sea un perfil ICC
+  válido de clase 'prtr' o 'mntr': sRGB2014 es 'mntr'. (La alternativa
+  sRGB_v4_ICC_preference.icc es clase 'spac' y NO sirve de OutputIntent;
+  su variante displayclass sí, pero pesa ~60 KB frente a 3 KB de este.)
+- Al ser ICC v2 vale tanto para PDF/A-1 como PDF/A-2/3 (v4 solo desde A-2).
+
+Uso en LegereOcr
+----------------
+Lo usa legereocr/salidas/pdf_buscable.py (pdfa=True) como DestOutputProfile
+del OutputIntent GTS_PDFA1 (N=3) en los PDF marcados PDF/A-2B, junto con el
+XMP pdfaid:part=2 / pdfaid:conformance=B. La conformidad PLENA se valida con
+veraPDF (Java), fuera de la suite.

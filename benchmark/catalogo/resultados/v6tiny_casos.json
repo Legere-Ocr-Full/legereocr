@@ -1,0 +1,62 @@
+{
+ "equilibrado_head": {
+  "c01a": "PASA",
+  "c01b": "PASA",
+  "c01c": "PASA",
+  "c02a": "PASA",
+  "c03a": "PASA",
+  "c03b": "PASA",
+  "c03c": "PASA",
+  "c04a": "PASA",
+  "c04b": "FALLA",
+  "c04c": "PASA",
+  "c04d": "FALLA",
+  "c04e": "FALLA",
+  "c05a": "PASA"
+ },
+ "equilibrado_tiny": {
+  "c01a": "PASA",
+  "c01b": "PASA",
+  "c01c": "PASA",
+  "c02a": "PASA",
+  "c03a": "PASA",
+  "c03b": "PASA",
+  "c03c": "PASA",
+  "c04a": "PASA",
+  "c04b": "FALLA",
+  "c04c": "PASA",
+  "c04d": "FALLA",
+  "c04e": "FALLA",
+  "c05a": "PASA"
+ },
+ "maximo_head": {
+  "c01a": "PASA",
+  "c01b": "PASA",
+  "c01c": "PASA",
+  "c02a": "PASA",
+  "c03a": "PASA",
+  "c03b": "PASA",
+  "c03c": "PASA",
+  "c04a": "PASA",
+  "c04b": "FALLA",
+  "c04c": "PASA",
+  "c04d": "FALLA",
+  "c04e": "FALLA",
+  "c05a": "PASA"
+ },
+ "maximo_tiny": {
+  "c01a": "PASA",
+  "c01b": "PASA",
+  "c01c": "PASA",
+  "c02a": "PASA",
+  "c03a": "PASA",
+  "c03b": "PASA",
+  "c03c": "PASA",
+  "c04a": "PASA",
+  "c04b": "FALLA",
+  "c04c": "PASA",
+  "c04d": "FALLA",
+  "c04e": "FALLA",
+  "c05a": "PASA"
+ }
+}

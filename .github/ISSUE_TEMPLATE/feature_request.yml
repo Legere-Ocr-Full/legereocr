@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: The need
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed solution
+      description: How you imagine it working. Alternatives you considered are welcome.
+  - type: textarea
+    id: eval
+    attributes:
+      label: How to measure it
+      description: A synthetic example or a public benchmark where the improvement would show.

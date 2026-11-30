@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <title>acta_sintetica.pdf</title>
+  <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+  <meta name="ocr-system" content="LegereOCR 0.0-test"/>
+  <meta name="ocr-capabilities" content="ocr_page ocr_carea ocr_par ocr_line ocrx_word"/>
+  <meta name="ocr-number-of-pages" content="2"/>
+ </head>
+ <body>
+  <div class="ocr_page" id="page_1" title="image &quot;acta_sintetica.pdf&quot;; bbox 0 0 1000 1400; ppageno 0">
+   <div class="ocr_carea" id="carea_1_1" title="bbox 100 40 560 130">
+    <p class="ocr_par" id="par_1_1" title="bbox 100 40 560 130">
+     <span class="ocr_line" id="line_1_1" title="bbox 100 100 560 130; baseline 0 -6"><span class="ocrx_word" id="word_1_1" title="bbox 100 100 260 130; x_wconf 99">Contrato</span> <span class="ocrx_word" id="word_1_2" title="bbox 270 100 320 130; x_wconf 97">No.</span> <span class="ocrx_word" id="word_1_3" title="bbox 330 100 560 130; x_wconf 95">202600000926</span></span>
+     <span class="ocr_line" id="line_1_2" title="bbox 100 40 380 75; baseline 0 -7"><span class="ocrx_word" id="word_1_4" title="bbox 100 40 380 75; x_wconf 99">ACTA DE INICIO</span></span>
+    </p>
+   </div>
+  </div>
+  <div class="ocr_page" id="page_2" title="image &quot;acta_sintetica.pdf&quot;; bbox 0 0 850 1100; ppageno 1">
+   <div class="ocr_carea" id="carea_2_1">
+    <p class="ocr_par" id="par_2_1">Cláusula primera: objeto.
+Cláusula segunda: valor.</p>
+   </div>
+  </div>
+ </body>
+</html>

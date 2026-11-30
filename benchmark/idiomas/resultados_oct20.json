@@ -1,0 +1,442 @@
+{
+ "es": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00916
+ },
+ "fr": {
+  "limpia": 0.00147,
+  "media": 0.0,
+  "fuerte": 0.01029
+ },
+ "de": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.01049
+ },
+ "pt": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00646
+ },
+ "it": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00606
+ },
+ "tr": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.01471
+ },
+ "pl": {
+  "limpia": 0.02029,
+  "media": 0.02174,
+  "fuerte": 0.04928
+ },
+ "nl": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00607
+ },
+ "ca": {
+  "limpia": 0.00176,
+  "media": 0.00176,
+  "fuerte": 0.0246
+ },
+ "en": {
+  "limpia": 0.00345,
+  "media": 0.00345,
+  "fuerte": 0.01379
+ },
+ "af": {
+  "limpia": 0.00561,
+  "media": 0.00561,
+  "fuerte": 0.01121
+ },
+ "az": {
+  "limpia": 0.09472,
+  "media": 0.09627,
+  "fuerte": 0.13199
+ },
+ "bs": {
+  "limpia": 0.00675,
+  "media": 0.00675,
+  "fuerte": 0.02698
+ },
+ "cs": {
+  "limpia": 0.00877,
+  "media": 0.00877,
+  "fuerte": 0.09298
+ },
+ "cy": {
+  "limpia": 0.00503,
+  "media": 0.00503,
+  "fuerte": 0.02345
+ },
+ "da": {
+  "limpia": 0.01049,
+  "media": 0.01499,
+  "fuerte": 0.04948
+ },
+ "et": {
+  "limpia": 0.01092,
+  "media": 0.01716,
+  "fuerte": 0.04368
+ },
+ "eu": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00946
+ },
+ "fi": {
+  "limpia": 0.0,
+  "media": 0.00585,
+  "fuerte": 0.0307
+ },
+ "ga": {
+  "limpia": 0.0,
+  "media": 0.00155,
+  "fuerte": 0.04482
+ },
+ "gl": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00779
+ },
+ "hr": {
+  "limpia": 0.00677,
+  "media": 0.00677,
+  "fuerte": 0.03046
+ },
+ "hu": {
+  "limpia": 0.00279,
+  "media": 0.00279,
+  "fuerte": 0.0195
+ },
+ "id": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00145
+ },
+ "is": {
+  "limpia": 0.01827,
+  "media": 0.01827,
+  "fuerte": 0.0897
+ },
+ "la": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00561
+ },
+ "lb": {
+  "limpia": 0.00136,
+  "media": 0.00271,
+  "fuerte": 0.03256
+ },
+ "lt": {
+  "limpia": 0.0,
+  "media": 0.0099,
+  "fuerte": 0.0396
+ },
+ "lv": {
+  "limpia": 0.00158,
+  "media": 0.00316,
+  "fuerte": 0.06804
+ },
+ "mi": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00269
+ },
+ "mt": {
+  "limpia": 0.00929,
+  "media": 0.00774,
+  "fuerte": 0.0387
+ },
+ "no": {
+  "limpia": 0.00816,
+  "media": 0.01468,
+  "fuerte": 0.03752
+ },
+ "qu": {
+  "limpia": 0.00236,
+  "media": 0.0,
+  "fuerte": 0.01418
+ },
+ "rm": {
+  "limpia": 0.0,
+  "media": 0.00316,
+  "fuerte": 0.00632
+ },
+ "sk": {
+  "limpia": 0.01528,
+  "media": 0.01358,
+  "fuerte": 0.04924
+ },
+ "sl": {
+  "limpia": 0.00176,
+  "media": 0.0,
+  "fuerte": 0.02988
+ },
+ "sq": {
+  "limpia": 0.00164,
+  "media": 0.00164,
+  "fuerte": 0.11513
+ },
+ "sv": {
+  "limpia": 0.00774,
+  "media": 0.01238,
+  "fuerte": 0.0356
+ },
+ "sw": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00184
+ },
+ "tl": {
+  "limpia": 0.00153,
+  "media": 0.00153,
+  "fuerte": 0.00306
+ },
+ "uz": {
+  "limpia": 0.0262,
+  "media": 0.02475,
+  "fuerte": 0.04367
+ },
+ "ko": {
+  "limpia": 0.0,
+  "media": 0.17431,
+  "fuerte": 0.0367
+ },
+ "ru": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00432
+ },
+ "uk": {
+  "limpia": 0.00489,
+  "media": 0.03589,
+  "fuerte": 0.07178
+ },
+ "be": {
+  "limpia": 0.01335,
+  "media": 0.03412,
+  "fuerte": 0.06231
+ },
+ "bg": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00157
+ },
+ "sr": {
+  "limpia": 0.0,
+  "media": 0.01596,
+  "fuerte": 0.0195
+ },
+ "kk": {
+  "limpia": 0.0125,
+  "media": 0.01667,
+  "fuerte": 0.08889
+ },
+ "mk": {
+  "limpia": 0.0,
+  "media": 0.00162,
+  "fuerte": 0.01459
+ },
+ "ab": {
+  "limpia": 0.08318,
+  "media": 0.10019,
+  "fuerte": 0.13422
+ },
+ "cv": {
+  "limpia": 0.12929,
+  "media": 0.13456,
+  "fuerte": 0.11873
+ },
+ "ky": {
+  "limpia": 0.00923,
+  "media": 0.01077,
+  "fuerte": 0.04462
+ },
+ "kv": {
+  "limpia": 0.00192,
+  "media": 0.02692,
+  "fuerte": 0.1
+ },
+ "mn": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.03888
+ },
+ "os": {
+  "limpia": 0.26869,
+  "media": 0.34579,
+  "fuerte": 0.36682
+ },
+ "tg": {
+  "limpia": 0.02521,
+  "media": 0.04538,
+  "fuerte": 0.07563
+ },
+ "tt": {
+  "limpia": 0.01266,
+  "media": 0.05538,
+  "fuerte": 0.09652
+ },
+ "ar": {
+  "limpia": 0.00391,
+  "media": 0.01174,
+  "fuerte": 0.12133
+ },
+ "fa": {
+  "limpia": 0.01025,
+  "media": 0.17008,
+  "fuerte": 0.26844
+ },
+ "ur": {
+  "limpia": 0.06287,
+  "media": 0.26916,
+  "fuerte": 0.39489
+ },
+ "ps": {
+  "limpia": 0.0202,
+  "media": 0.10505,
+  "fuerte": 0.24242
+ },
+ "ug": {
+  "limpia": 0.00292,
+  "media": 0.29343,
+  "fuerte": 0.45985
+ },
+ "hi": {
+  "limpia": 0.06944,
+  "media": 0.08507,
+  "fuerte": 0.08854
+ },
+ "mr": {
+  "limpia": 0.11079,
+  "media": 0.12245,
+  "fuerte": 0.18513
+ },
+ "ne": {
+  "limpia": 0.12148,
+  "media": 0.13666,
+  "fuerte": 0.19089
+ },
+ "sa": {
+  "limpia": 0.11885,
+  "media": 0.15959,
+  "fuerte": 0.24278
+ },
+ "bh": {
+  "limpia": 0.08748,
+  "media": 0.11133,
+  "fuerte": 0.09742
+ },
+ "th": {
+  "limpia": 0.00879,
+  "media": 0.03163,
+  "fuerte": 0.2355
+ },
+ "el": {
+  "limpia": 0.0,
+  "media": 0.00139,
+  "fuerte": 0.04172
+ },
+ "ta": {
+  "limpia": 0.02313,
+  "media": 0.01633,
+  "fuerte": 0.04762
+ },
+ "te": {
+  "limpia": 0.07402,
+  "media": 0.06299,
+  "fuerte": 0.14173
+ },
+ "zh": {
+  "limpia": 0.31533,
+  "media": 0.02592,
+  "fuerte": 0.02808
+ },
+ "zh-tw": {
+  "limpia": 0.12959,
+  "media": 0.06479,
+  "fuerte": 0.23974
+ },
+ "ja": {
+  "limpia": 0.0,
+  "media": 0.01089,
+  "fuerte": 0.24837
+ },
+ "vi": {
+  "limpia": 0.15732,
+  "media": 0.15732,
+  "fuerte": 0.20976
+ },
+ "oc": {
+  "limpia": 0.00837,
+  "media": 0.01255,
+  "fuerte": 0.0795
+ },
+ "ro": {
+  "limpia": 0.00629,
+  "media": 0.00839,
+  "fuerte": 0.07338
+ },
+ "ms": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00196
+ },
+ "ku": {
+  "limpia": 0.00419,
+  "media": 0.02516,
+  "fuerte": 0.08176
+ },
+ "sr-latn": {
+  "limpia": 0.01279,
+  "media": 0.01279,
+  "fuerte": 0.03581
+ },
+ "mah": {
+  "limpia": 0.0,
+  "media": 0.0,
+  "fuerte": 0.00511
+ },
+ "kaa": {
+  "limpia": 0.01761,
+  "media": 0.03327,
+  "fuerte": 0.10176
+ },
+ "sah": {
+  "limpia": 0.01896,
+  "media": 0.02133,
+  "fuerte": 0.05687
+ },
+ "tyv": {
+  "limpia": 0.02121,
+  "media": 0.01468,
+  "fuerte": 0.06036
+ },
+ "kbd": {
+  "limpia": 0.05134,
+  "media": 0.03667,
+  "fuerte": 0.05379
+ },
+ "ady": {
+  "limpia": 0.08043,
+  "media": 0.0587,
+  "fuerte": 0.09348
+ },
+ "mai": {
+  "limpia": 0.07006,
+  "media": 0.07856,
+  "fuerte": 0.15499
+ },
+ "bho": {
+  "limpia": 0.05543,
+  "media": 0.05322,
+  "fuerte": 0.0643
+ }
+}

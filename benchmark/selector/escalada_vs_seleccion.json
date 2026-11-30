@@ -1,0 +1,326 @@
+{
+ "defecto": 0.0477,
+ "variante_sola": 0.0508,
+ "umbral_prop_conf_baja>0.0": {
+  "n_paginas_gated": 95,
+  "frac": 0.552,
+  "reemplaza_siempre(actual)": [
+   0.0505,
+   [
+    -0.00323,
+    0.00954
+   ]
+  ],
+  "gana_nivel2(+lineas buenas, luego conf)": [
+   0.0481,
+   [
+    -0.00423,
+    0.00505
+   ]
+  ],
+  "mas_texto": [
+   0.0445,
+   [
+    -0.00725,
+    0.00039
+   ]
+  ],
+  "mas_texto+5%": [
+   0.0461,
+   [
+    -0.00385,
+    0.0
+   ]
+  ],
+  "mayor_conf_media": [
+   0.0494,
+   [
+    -0.00398,
+    0.00777
+   ]
+  ],
+  "menor_prop_baja": [
+   0.0493,
+   [
+    -0.00423,
+    0.0081
+   ]
+  ]
+ },
+ "umbral_prop_conf_baja>0.03": {
+  "n_paginas_gated": 59,
+  "frac": 0.343,
+  "reemplaza_siempre(actual)": [
+   0.0504,
+   [
+    -0.00297,
+    0.00942
+   ]
+  ],
+  "gana_nivel2(+lineas buenas, luego conf)": [
+   0.0476,
+   [
+    -0.00449,
+    0.00444
+   ]
+  ],
+  "mas_texto": [
+   0.0446,
+   [
+    -0.00671,
+    -9e-05
+   ]
+  ],
+  "mas_texto+5%": [
+   0.0461,
+   [
+    -0.00385,
+    0.0
+   ]
+  ],
+  "mayor_conf_media": [
+   0.049,
+   [
+    -0.00407,
+    0.00707
+   ]
+  ],
+  "menor_prop_baja": [
+   0.049,
+   [
+    -0.00416,
+    0.00722
+   ]
+  ]
+ },
+ "umbral_prop_conf_baja>0.05": {
+  "n_paginas_gated": 38,
+  "frac": 0.221,
+  "reemplaza_siempre(actual)": [
+   0.0493,
+   [
+    -0.00405,
+    0.00735
+   ]
+  ],
+  "gana_nivel2(+lineas buenas, luego conf)": [
+   0.0466,
+   [
+    -0.00532,
+    0.00322
+   ]
+  ],
+  "mas_texto": [
+   0.0447,
+   [
+    -0.00666,
+    -6e-05
+   ]
+  ],
+  "mas_texto+5%": [
+   0.0461,
+   [
+    -0.00385,
+    0.0
+   ]
+  ],
+  "mayor_conf_media": [
+   0.0489,
+   [
+    -0.00419,
+    0.00705
+   ]
+  ],
+  "menor_prop_baja": [
+   0.0488,
+   [
+    -0.0042,
+    0.00705
+   ]
+  ]
+ },
+ "umbral_prop_conf_baja>0.07": {
+  "n_paginas_gated": 23,
+  "frac": 0.134,
+  "reemplaza_siempre(actual)": [
+   0.0491,
+   [
+    -0.00412,
+    0.00723
+   ]
+  ],
+  "gana_nivel2(+lineas buenas, luego conf)": [
+   0.0464,
+   [
+    -0.00542,
+    0.003
+   ]
+  ],
+  "mas_texto": [
+   0.0446,
+   [
+    -0.00671,
+    -0.00014
+   ]
+  ],
+  "mas_texto+5%": [
+   0.0461,
+   [
+    -0.00385,
+    0.0
+   ]
+  ],
+  "mayor_conf_media": [
+   0.0488,
+   [
+    -0.00428,
+    0.00691
+   ]
+  ],
+  "menor_prop_baja": [
+   0.0488,
+   [
+    -0.00429,
+    0.00691
+   ]
+  ]
+ },
+ "umbral_prop_conf_baja>0.1": {
+  "n_paginas_gated": 19,
+  "frac": 0.11,
+  "reemplaza_siempre(actual)": [
+   0.049,
+   [
+    -0.00424,
+    0.007
+   ]
+  ],
+  "gana_nivel2(+lineas buenas, luego conf)": [
+   0.0465,
+   [
+    -0.0054,
+    0.00302
+   ]
+  ],
+  "mas_texto": [
+   0.0446,
+   [
+    -0.00671,
+    -0.00014
+   ]
+  ],
+  "mas_texto+5%": [
+   0.0461,
+   [
+    -0.00385,
+    0.0
+   ]
+  ],
+  "mayor_conf_media": [
+   0.0488,
+   [
+    -0.00428,
+    0.007
+   ]
+  ],
+  "menor_prop_baja": [
+   0.0488,
+   [
+    -0.00429,
+    0.00699
+   ]
+  ]
+ },
+ "umbral_prop_conf_baja>0.15": {
+  "n_paginas_gated": 11,
+  "frac": 0.064,
+  "reemplaza_siempre(actual)": [
+   0.0477,
+   [
+    -0.00525,
+    0.00517
+   ]
+  ],
+  "gana_nivel2(+lineas buenas, luego conf)": [
+   0.0454,
+   [
+    -0.00594,
+    0.00101
+   ]
+  ],
+  "mas_texto": [
+   0.0448,
+   [
+    -0.00654,
+    0.0
+   ]
+  ],
+  "mas_texto+5%": [
+   0.0461,
+   [
+    -0.00385,
+    0.0
+   ]
+  ],
+  "mayor_conf_media": [
+   0.0477,
+   [
+    -0.00525,
+    0.00517
+   ]
+  ],
+  "menor_prop_baja": [
+   0.0477,
+   [
+    -0.00525,
+    0.00517
+   ]
+  ]
+ },
+ "umbral_prop_conf_baja>0.25": {
+  "n_paginas_gated": 6,
+  "frac": 0.035,
+  "reemplaza_siempre(actual)": [
+   0.0476,
+   [
+    -0.0025,
+    0.00298
+   ]
+  ],
+  "gana_nivel2(+lineas buenas, luego conf)": [
+   0.0469,
+   [
+    -0.00323,
+    0.00125
+   ]
+  ],
+  "mas_texto": [
+   0.0463,
+   [
+    -0.00364,
+    0.00012
+   ]
+  ],
+  "mas_texto+5%": [
+   0.0462,
+   [
+    -0.0037,
+    0.0
+   ]
+  ],
+  "mayor_conf_media": [
+   0.0476,
+   [
+    -0.0025,
+    0.00298
+   ]
+  ],
+  "menor_prop_baja": [
+   0.0476,
+   [
+    -0.0025,
+    0.00298
+   ]
+  ]
+ }
+}

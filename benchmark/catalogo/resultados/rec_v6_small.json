@@ -1,0 +1,81 @@
+{
+ "clave": "rec_v6_small",
+ "perfil": "maximo",
+ "mb_modelo": 20.2,
+ "pico_ram_mb": 1916.8,
+ "carga_calentamiento_s": 9.1,
+ "casos_pasa": 11,
+ "casos_total": 13,
+ "estratos": {
+  "global": {
+   "n": 172,
+   "cer": 0.05001,
+   "cer_default": 0.05079,
+   "delta": -0.00079,
+   "ic95": [
+    -0.00266,
+    0.0013
+   ],
+   "p": 0.426,
+   "significativo": false,
+   "s_pag": 4.439,
+   "s_pag_mediana": 4.335
+  },
+  "limpia": {
+   "n": 43,
+   "cer": 0.0257,
+   "cer_default": 0.02602,
+   "delta": -0.00032,
+   "ic95": [
+    -0.00101,
+    0.00036
+   ],
+   "p": 0.394,
+   "significativo": false,
+   "s_pag": 4.113,
+   "s_pag_mediana": 4.201
+  },
+  "leve": {
+   "n": 43,
+   "cer": 0.02658,
+   "cer_default": 0.0272,
+   "delta": -0.00062,
+   "ic95": [
+    -0.00121,
+    -6e-05
+   ],
+   "p": 0.032,
+   "significativo": true,
+   "s_pag": 4.217,
+   "s_pag_mediana": 4.184
+  },
+  "media": {
+   "n": 43,
+   "cer": 0.02809,
+   "cer_default": 0.02733,
+   "delta": 0.00076,
+   "ic95": [
+    -0.0004,
+    0.00186
+   ],
+   "p": 0.168,
+   "significativo": false,
+   "s_pag": 4.296,
+   "s_pag_mediana": 4.184
+  },
+  "fuerte": {
+   "n": 43,
+   "cer": 0.11966,
+   "cer_default": 0.12262,
+   "delta": -0.00297,
+   "ic95": [
+    -0.01049,
+    0.00529
+   ],
+   "p": 0.448,
+   "significativo": false,
+   "s_pag": 5.13,
+   "s_pag_mediana": 5.205
+  }
+ }
+}

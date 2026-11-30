@@ -1,0 +1,1762 @@
+{
+ "es": {
+  "idioma=es": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Todos los seres humanos nacen libres e iguales en dignidad y"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Todos los seres humanos nacen libres e iguales en dignidad y"
+   },
+   "fuerte": {
+    "cer": 0.01221,
+    "muestra": "Todos los seres humanos nacen libres e iguales en dignidad y"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Todos los seres humanos nacen libres e iguales en dignidad y"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Todos los seres humanos nacen libres e iguales en dignidad y"
+   },
+   "fuerte": {
+    "cer": 0.01221,
+    "muestra": "Todos los seres humanos nacen libres e iguales en dignidad y"
+   }
+  }
+ },
+ "fr": {
+  "idioma=fr": {
+   "limpia": {
+    "cer": 0.00147,
+    "muestra": "Tous les êtres humains naissent libres et égaux en dignité e"
+   },
+   "media": {
+    "cer": 0.00441,
+    "muestra": "Tous les êtres humains naissent libres et égaux en dignité e"
+   },
+   "fuerte": {
+    "cer": 0.01029,
+    "muestra": "Tous les êtres humains naissent libres et égaux en dignité e"
+   }
+  }
+ },
+ "de": {
+  "idioma=de": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Alle Menschen sind frei und gleich an Würde und Rechten gebo"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Alle Menschen sind frei und gleich an Würde und Rechten gebo"
+   },
+   "fuerte": {
+    "cer": 0.0075,
+    "muestra": "Alle Menschen sind frei und gleich an Würde und Rechten gebo"
+   }
+  }
+ },
+ "pt": {
+  "idioma=pt": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Todos os seres humanos nascem livres e iguais em dignidade e"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Todos os seres humanos nascem livres e iguais em dignidade e"
+   },
+   "fuerte": {
+    "cer": 0.00485,
+    "muestra": "Todos os seres humanos nascem livres e iguais em dignidade e"
+   }
+  }
+ },
+ "it": {
+  "idioma=it": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Tutti gli esseri umani nascono liberi ed eguali in dignità e"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Tutti gli esseri umani nascono liberi ed eguali in dignità e"
+   },
+   "fuerte": {
+    "cer": 0.00455,
+    "muestra": "Tutti gli esseri umani nascono liberi ed eguali in dignità e"
+   }
+  }
+ },
+ "tr": {
+  "idioma=tr": {
+   "limpia": {
+    "cer": 0.03105,
+    "muestra": "Bütün insanlar hür, haysiyet ve haklar bakimindan eşit doğar"
+   },
+   "media": {
+    "cer": 0.02778,
+    "muestra": "Bütün insanlar hür, haysiyet ve haklar bakimindan eşit doğar"
+   },
+   "fuerte": {
+    "cer": 0.05065,
+    "muestra": "Bütün insanlar hür, haysiyet ve haklar bakimindan eşit doğar"
+   }
+  }
+ },
+ "pl": {
+  "idioma=pl": {
+   "limpia": {
+    "cer": 0.01884,
+    "muestra": "Wszyscy ludzie rodza się wolni i równi pod względem swej god"
+   },
+   "media": {
+    "cer": 0.02319,
+    "muestra": "Wszyscy ludzie rodza się wolni i równi pod względem swej god"
+   },
+   "fuerte": {
+    "cer": 0.04638,
+    "muestra": "Wszyscy ludzie rodza sig woini i równi pod wzgledem swej god"
+   }
+  }
+ },
+ "nl": {
+  "idioma=nl": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Alle mensen worden vrij en gelijk in waardigheid en rechten "
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Alle mensen worden vrij en gelijk in waardigheid en rechten "
+   },
+   "fuerte": {
+    "cer": 0.00303,
+    "muestra": "Alle mensen worden vrij en gelijk in waardigheid en rechten "
+   }
+  }
+ },
+ "ca": {
+  "idioma=ca": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Tots els éssers humans neixen lliures i iguals en dignitat i"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Tots els éssers humans neixen lliures i iguals en dignitat i"
+   },
+   "fuerte": {
+    "cer": 0.02109,
+    "muestra": "Tots els éssers humans neixen lliures l iguals en dignitat i"
+   }
+  }
+ },
+ "en": {
+  "idioma=en": {
+   "limpia": {
+    "cer": 0.00345,
+    "muestra": "All human beings are born free and equal in dignity and righ"
+   },
+   "media": {
+    "cer": 0.00345,
+    "muestra": "All human beings are born free and equal in dignity and righ"
+   },
+   "fuerte": {
+    "cer": 0.01207,
+    "muestra": "All human beings are bom free and equal in dignity and right"
+   }
+  }
+ },
+ "af": {
+  "idioma=af": {
+   "limpia": {
+    "cer": 0.00561,
+    "muestra": "Alle menslike wesens word vry, met gelyke waardigheid en reg"
+   },
+   "media": {
+    "cer": 0.00561,
+    "muestra": "Alle menslike wesens word vry, met gelyke waardigheid en reg"
+   },
+   "fuerte": {
+    "cer": 0.00748,
+    "muestra": "Alle menslike wesens word vry, met gelyke waardigheid en reg"
+   }
+  }
+ },
+ "az": {
+  "idioma=az": {
+   "limpia": {
+    "cer": 0.13354,
+    "muestra": "Bütün insanlar leyaqet va hüquqlarina göre azad va beraber d"
+   },
+   "media": {
+    "cer": 0.13199,
+    "muestra": "Bütün insanlar leyaget ve hüquqlarina göre azad ve beraber d"
+   },
+   "fuerte": {
+    "cer": 0.15683,
+    "muestra": "Botün insanlar leyaqet ve hüquqlarina göre azad ve beraber d"
+   }
+  }
+ },
+ "bs": {
+  "idioma=bs": {
+   "limpia": {
+    "cer": 0.00675,
+    "muestra": "Sva Ijudska bića radaju se slobodna i jednaka u dostojanstvu"
+   },
+   "media": {
+    "cer": 0.00675,
+    "muestra": "Sva Ijudska bića radaju se slobodna i jednaka u dostojanstvu"
+   },
+   "fuerte": {
+    "cer": 0.02698,
+    "muestra": "Sva judska bića radaju se slobodna i jednaka u dostojanstvu "
+   }
+  }
+ },
+ "cs": {
+  "idioma=cs": {
+   "limpia": {
+    "cer": 0.00877,
+    "muestra": "Všichni lidé rodí se svobodní a sobě rovní co do dústojnosti"
+   },
+   "media": {
+    "cer": 0.00877,
+    "muestra": "Všichni lidé rodí se svobodní a sobě rovní co do dústojnosti"
+   },
+   "fuerte": {
+    "cer": 0.09123,
+    "muestra": "Vsichni lidè rodi se svobodni a sobè rovni co do dústojnosti"
+   }
+  }
+ },
+ "cy": {
+  "idioma=cy": {
+   "limpia": {
+    "cer": 0.00168,
+    "muestra": "Genir pawb yn rhydd ac yn gydradd â’i gilydd mewn urddas a h"
+   },
+   "media": {
+    "cer": 0.00335,
+    "muestra": "Genir pawb yn rhydd ac yn gydradd â’i gilydd mewn urddas a h"
+   },
+   "fuerte": {
+    "cer": 0.0268,
+    "muestra": "Genir pawb yn rhydd ac yn gydradd a' gilydd mewn urddas a ha"
+   }
+  }
+ },
+ "da": {
+  "idioma=da": {
+   "limpia": {
+    "cer": 0.01049,
+    "muestra": "Alle mennesker er født frie og lige i værdighed og rettighed"
+   },
+   "media": {
+    "cer": 0.01349,
+    "muestra": "Alle mennesker er født frie og lige i værdighed og rettighed"
+   },
+   "fuerte": {
+    "cer": 0.05097,
+    "muestra": "Alle mennesker er fedt frie og lige i vaerdighed og rettighe"
+   }
+  }
+ },
+ "et": {
+  "idioma=et": {
+   "limpia": {
+    "cer": 0.01248,
+    "muestra": "Kōik inimesed sünnivad vabadena ja vōrdsetena oma väärikusel"
+   },
+   "media": {
+    "cer": 0.01404,
+    "muestra": "Kōik inimesed sünnivad vabadena ja vōrdsetena oma väärikusel"
+   },
+   "fuerte": {
+    "cer": 0.04212,
+    "muestra": "Koik inimesed sünnivad vabadena ja vórdsetena oma väarikusel"
+   }
+  }
+ },
+ "eu": {
+  "idioma=eu": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Gizon-emakume guztiak aske jaiotzen dira, duintasun eta esku"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Gizon-emakume guztiak aske jaiotzen dira, duintasun eta esku"
+   },
+   "fuerte": {
+    "cer": 0.00946,
+    "muestra": "Gizon-emakume guztiak aske jaiotzen dira, duintasun eta esku"
+   }
+  }
+ },
+ "fi": {
+  "idioma=fi": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Kaikki ihmiset syntyvät vapaina ja tasavertaisina arvoltaan "
+   },
+   "media": {
+    "cer": 0.00877,
+    "muestra": "Kaikki ihmiset syntyvät vapaina ja tasavertaisina arvoltaan "
+   },
+   "fuerte": {
+    "cer": 0.02778,
+    "muestra": "Kaikki ihmiset syntyvät vapaina ja tasavertaisina arvoltaan "
+   }
+  }
+ },
+ "ga": {
+  "idioma=ga": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Saoláitear na daoine uile saor agus comhionann ina ndínit ag"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Saoláitear na daoine uile saor agus comhionann ina ndínit ag"
+   },
+   "fuerte": {
+    "cer": 0.04328,
+    "muestra": "Saoláitear na daoine uile saor agus comhionann ina ndinit ag"
+   }
+  }
+ },
+ "gl": {
+  "idioma=gl": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Tódolos seres humanos nacen libres e iguais en dignidade e d"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Tódolos seres humanos nacen libres e iguais en dignidade e d"
+   },
+   "fuerte": {
+    "cer": 0.0109,
+    "muestra": "Tódolos seres humanos nacen libres e iguais en dignidade e d"
+   }
+  }
+ },
+ "hr": {
+  "idioma=hr": {
+   "limpia": {
+    "cer": 0.00677,
+    "muestra": "Sva Ijudska bića radaju se slobodna i jednaka u dostojanstvu"
+   },
+   "media": {
+    "cer": 0.00677,
+    "muestra": "Sva Ijudska bića radaju se slobodna i jednaka u dostojanstvu"
+   },
+   "fuerte": {
+    "cer": 0.02707,
+    "muestra": "Sva judska bića radaju se slobodna i jednaka u dostojanstvu "
+   }
+  }
+ },
+ "hu": {
+  "idioma=hu": {
+   "limpia": {
+    "cer": 0.00279,
+    "muestra": "Minden. emberi lény szabadon születik és egyenlö méltósága é"
+   },
+   "media": {
+    "cer": 0.00279,
+    "muestra": "Minden. emberi lény szabadon születik és egyenlõ méltósága é"
+   },
+   "fuerte": {
+    "cer": 0.0195,
+    "muestra": "Minden. emberi lény szabadon születik és egyenló méltósága é"
+   }
+  }
+ },
+ "id": {
+  "idioma=id": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Semua orang dilahirkan merdeka dan mempunyai martabat dan ha"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Semua orang dilahirkan merdeka dan mempunyai martabat dan ha"
+   },
+   "fuerte": {
+    "cer": 0.0029,
+    "muestra": "Semua orang dilahirkan merdeka dan mempunyai martabat dan ha"
+   }
+  }
+ },
+ "is": {
+  "idioma=is": {
+   "limpia": {
+    "cer": 0.02824,
+    "muestra": "Hver maður er borinn frjáls og jafn örum að virðingu og rétt"
+   },
+   "media": {
+    "cer": 0.03488,
+    "muestra": "Hver maður er borinn frjáls og jafn öôrum að viröingu og rét"
+   },
+   "fuerte": {
+    "cer": 0.10797,
+    "muestra": "Hver maôur er borinn frjáls og jafn öôrum ad viröingu og rét"
+   }
+  }
+ },
+ "la": {
+  "idioma=la": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Omnes homines dignitate et iure liberi et pares nascuntur, r"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Omnes homines dignitate et iure liberi et pares nascuntur, r"
+   },
+   "fuerte": {
+    "cer": 0.00561,
+    "muestra": "Omnes homines dignitate et iure liberi et pares nascuntur, r"
+   }
+  }
+ },
+ "lb": {
+  "idioma=lb": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "All Mënsch kënnt fräi a mat deer selwechter Dignitéit an den"
+   },
+   "media": {
+    "cer": 0.00271,
+    "muestra": "All Mënsch kënnt fräi a mat deer selwechter Dignitéit an den"
+   },
+   "fuerte": {
+    "cer": 0.02307,
+    "muestra": "All Mänsch kênnt fräi a mat deer selwechter Dignitéit an den"
+   }
+  }
+ },
+ "lt": {
+  "idioma=lt": {
+   "limpia": {
+    "cer": 0.03135,
+    "muestra": "Visi žmonès gimsta laisvi ir lygūs savo orumu ir teisèmis. J"
+   },
+   "media": {
+    "cer": 0.033,
+    "muestra": "Visi žmonés gimsta laisvi ir lygūs savo orumu ir teisémis. J"
+   },
+   "fuerte": {
+    "cer": 0.05611,
+    "muestra": "Visi Zmones gimsta laisvi ir lygús savo orumu ir teisémis. J"
+   }
+  }
+ },
+ "lv": {
+  "idioma=lv": {
+   "limpia": {
+    "cer": 0.11076,
+    "muestra": "Visi cilvki piedzimst brvi un vienldzgi sav pašcienã un ties"
+   },
+   "media": {
+    "cer": 0.11076,
+    "muestra": "Visi cilvki piedzimst brivi un vienldzgi savã pašcienã un ti"
+   },
+   "fuerte": {
+    "cer": 0.12342,
+    "muestra": "Visi cilvêki piedzimst brivi un vienlidzigi savà pašcienà un"
+   }
+  }
+ },
+ "mi": {
+  "idioma=mi": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Ko te katoa o nga tangata i te whanaungatanga mai e watea an"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Ko te katoa o nga tangata i te whanaungatanga mai e watea an"
+   },
+   "fuerte": {
+    "cer": 0.00448,
+    "muestra": "Ko te katoa o nga tangata i te whanaungatanga mai e watea an"
+   }
+  }
+ },
+ "mt": {
+  "idioma=mt": {
+   "limpia": {
+    "cer": 0.06037,
+    "muestra": "Il-bnedmin kollha jitwieldu hielsa u ugwali fid-dinjità u d-"
+   },
+   "media": {
+    "cer": 0.06037,
+    "muestra": "Il-bnedmin kollha jitwieldu hielsa u ugwali fid-dinjità u d-"
+   },
+   "fuerte": {
+    "cer": 0.0805,
+    "muestra": "Il-bnedmin kolliha jitwieldu hielsa u ugwali fid-dinjità u d"
+   }
+  }
+ },
+ "no": {
+  "idioma=no": {
+   "limpia": {
+    "cer": 0.00979,
+    "muestra": "Alle mennesker er født frie og med samme menneskeverd og men"
+   },
+   "media": {
+    "cer": 0.01468,
+    "muestra": "Alle mennesker er født frie og med samme menneskeverd og men"
+   },
+   "fuerte": {
+    "cer": 0.03752,
+    "muestra": "Alle mennesker er fedt frie og med samme menneskeverd og men"
+   }
+  }
+ },
+ "qu": {
+  "idioma=qu": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Llapa runan kay pachapi paqarin qispisqa, \"libre\" flisqa, al"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Llapa runan kay pachapi paqarin qispisqa, \"libre\" flisqa, al"
+   },
+   "fuerte": {
+    "cer": 0.00236,
+    "muestra": "Liapa runan kay pachapi paqarin qispisqa, \"libre\" flisqa, al"
+   }
+  }
+ },
+ "rm": {
+  "idioma=rm": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Tuots umans naschan libers ed eguals in dignità e drets. Els"
+   },
+   "media": {
+    "cer": 0.00158,
+    "muestra": "Tuots umans naschan libers ed eguals in dignità e drets. Els"
+   },
+   "fuerte": {
+    "cer": 0.0079,
+    "muestra": "Tuots umans naschan libers ed eguals in dignità e drets. Els"
+   }
+  }
+ },
+ "sk": {
+  "idioma=sk": {
+   "limpia": {
+    "cer": 0.01698,
+    "muestra": "Všetci l’udia sa rodia slobodní a sebe rovní , čo sa týka ic"
+   },
+   "media": {
+    "cer": 0.01528,
+    "muestra": "Všetci l’udia sa rodia slobodní a sebe rovní , čo sa týka ic"
+   },
+   "fuerte": {
+    "cer": 0.04754,
+    "muestra": "Vsetci fudia sa rodia slobodnl a sebe rovni . Co sa tyka ich"
+   }
+  }
+ },
+ "sl": {
+  "idioma=sl": {
+   "limpia": {
+    "cer": 0.00176,
+    "muestra": "Vsi Ijudje se rodijo svobodni in imajo enako dostojanstvo in"
+   },
+   "media": {
+    "cer": 0.00176,
+    "muestra": "Vsi Ijudje se rodijo svobodni in imajo enako dostojanstvo in"
+   },
+   "fuerte": {
+    "cer": 0.02988,
+    "muestra": "Vsi ljudje se rodijo svobodni in imajo enako dostojanstvo in"
+   }
+  }
+ },
+ "sq": {
+  "idioma=sq": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Të gjithë njerëzit lindin të lirë dhe të barabartë në dinjit"
+   },
+   "media": {
+    "cer": 0.00493,
+    "muestra": "Të gjithë njerëzit lindin të lirë dhe të barabartë në dinjit"
+   },
+   "fuerte": {
+    "cer": 0.10691,
+    "muestra": "Te gjithê njerezit lindin ta lire dhe té barabarté nê dinjit"
+   }
+  }
+ },
+ "sv": {
+  "idioma=sv": {
+   "limpia": {
+    "cer": 0.00774,
+    "muestra": "Alla människor äro födda fria och lika i värde och rättighet"
+   },
+   "media": {
+    "cer": 0.01393,
+    "muestra": "Alla människor äro födda fria och lika i värde och rättighet"
+   },
+   "fuerte": {
+    "cer": 0.04025,
+    "muestra": "Alla mânniskor áro födda fria och lika i värde och rättighet"
+   }
+  }
+ },
+ "sw": {
+  "idioma=sw": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Watu wote wamezaliwa huru, hadhi na haki zao ni sawa. Wote w"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Watu wote wamezaliwa huru, hadhi na haki zao ni sawa. Wote w"
+   },
+   "fuerte": {
+    "cer": 0.00552,
+    "muestra": "Wafu wote wamezaliwa huru, hadhi na haki zao ni sawa. Wote w"
+   }
+  }
+ },
+ "tl": {
+  "idioma=tl": {
+   "limpia": {
+    "cer": 0.00153,
+    "muestra": "Ang lahat ng tao'y isinilang na malaya at pantay-pantay sa k"
+   },
+   "media": {
+    "cer": 0.00153,
+    "muestra": "Ang lahat ng tao'y isinilang na malaya at pantay-pantay sa k"
+   },
+   "fuerte": {
+    "cer": 0.00306,
+    "muestra": "Ang lahat ng tao'y isinilang na malaya at pantay-pantay sa k"
+   }
+  }
+ },
+ "uz": {
+  "idioma=uz": {
+   "limpia": {
+    "cer": 0.0262,
+    "muestra": "Barcha odamlar erkin, qadr-qimmat va huquqlarda teng bo’lib "
+   },
+   "media": {
+    "cer": 0.02475,
+    "muestra": "Barcha odamlar erkin, qadr-qimmat va huquqlarda teng bo’lib "
+   },
+   "fuerte": {
+    "cer": 0.03785,
+    "muestra": "Barcha odamlar erkin, qadr-qimmat va huqugiarda teng bo'lib "
+   }
+  }
+ },
+ "vi": {
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.22423,
+    "muestra": "Tât cà mçi nguòi sinh ra du duçc tu do và bình dng vê nhân p"
+   },
+   "media": {
+    "cer": 0.23146,
+    "muestra": "Tát cá moi nguòi sinh ra dèu duçc tu do và binh dng vè nhân "
+   },
+   "fuerte": {
+    "cer": 0.27125,
+    "muestra": "Tát cà moi ngurór sinh ra dèu duroc tu do và binh dáng vè nh"
+   }
+  }
+ },
+ "ko": {
+  "idioma=ko": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "모든 인간은 태어날 때부터 자유로우며 그 존엄과 권리에 있어 동등하다.인간은 천부적으로 이성과 양심을 부여받"
+   },
+   "media": {
+    "cer": 0.17431,
+    "muestra": "모든 인간은 태어날때부터 자유로우며 그존엄과 권리에 있어동등하다.인간은 천부적으로이성고 양심을부요 받았으 서"
+   },
+   "fuerte": {
+    "cer": 0.0367,
+    "muestra": "모든 인간운 태어날 때부터 자유로우며 그 존엄과 권리에 있어 동통하다.인간은 천부적으로 이성과 양심을 부여받"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.98165,
+    "muestra": "., H . O . E |         ,        ,   .   "
+   },
+   "media": {
+    "cer": 0.98471,
+    "muestra": "0| 0 O 0 0 .0 7H10 |20 7 L 5 c} E ol 4 0 E 8E D 27 EO 20 0 L"
+   },
+   "fuerte": {
+    "cer": 0.99083,
+    "muestra": "2 28 9 4E 4889 3 82 229 21 888. 22 4. 4 , 8 2 2 0 9 2 0 8 2 "
+   }
+  }
+ },
+ "ru": {
+  "idioma=ru": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Все люди рождаются свободными и равными в своем достоинстве "
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Все люди рождаются свободными и равными в своем достоинстве "
+   },
+   "fuerte": {
+    "cer": 0.00432,
+    "muestra": "Все люди рождаются свободными и равными в своем достоинстве "
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.98847,
+    "muestra": "з з з з з з з з                                             "
+   },
+   "media": {
+    "cer": 0.99135,
+    "muestra": "з з з з з з                                                 "
+   },
+   "fuerte": {
+    "cer": 0.98559,
+    "muestra": "з з , - з. , , з                                            "
+   }
+  },
+  "rec=rec_cyrillic": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Все люди рождаются свободными и равными в своем достоинстве "
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Все люди рождаются свободными и равными в своем достоинстве "
+   },
+   "fuerte": {
+    "cer": 0.00288,
+    "muestra": "Все люди рождаются свободными и равными в своем достоинстве "
+   }
+  }
+ },
+ "uk": {
+  "idioma=uk": {
+   "limpia": {
+    "cer": 0.00489,
+    "muestra": "Всі люди народжуються вільними і рівними у своій гідності та"
+   },
+   "media": {
+    "cer": 0.03589,
+    "muestra": "Всі люди народжуються вільними i рівними у своїй гідності та"
+   },
+   "fuerte": {
+    "cer": 0.07178,
+    "muestra": "Всі люди народжуються вильними i рівними у своій пдности та "
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.99021,
+    "muestra": "з зз з з                                              ,     "
+   },
+   "media": {
+    "cer": 0.98695,
+    "muestra": "з , , , зз з з                                              "
+   },
+   "fuerte": {
+    "cer": 0.9739,
+    "muestra": ", з , , , , , , a . , , з, , - y                            "
+   }
+  },
+  "rec=rec_cyrillic": {
+   "limpia": {
+    "cer": 0.00326,
+    "muestra": "Всі люди народжуються вільними і рівними у своій гідності та"
+   },
+   "media": {
+    "cer": 0.00163,
+    "muestra": "Всі люди народжуються вільними і рівними у своїй гідності та"
+   },
+   "fuerte": {
+    "cer": 0.01142,
+    "muestra": "Всі люди народжуються вільними і рівними у своій гідності та"
+   }
+  }
+ },
+ "be": {
+  "idioma=be": {
+   "limpia": {
+    "cer": 0.01335,
+    "muestra": "Усе людзі нараджаюцца свабоднымі і роўнымі ў сваёй годнасці "
+   },
+   "media": {
+    "cer": 0.03412,
+    "muestra": "Усе людзі нараджаюцца свабоднымі і роўнымі ў сваёй годнасці "
+   },
+   "fuerte": {
+    "cer": 0.06231,
+    "muestra": "Усе людзи нараджаюцца свабодными i роуными у сваей годнасці "
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.9822,
+    "muestra": "з з з з з з , , з з з з                                    "
+   },
+   "media": {
+    "cer": 0.97923,
+    "muestra": "з з з з з з , , з , з з з з                                 "
+   },
+   "fuerte": {
+    "cer": 0.96291,
+    "muestra": "e з з з з , , y , , y, , , , Maara, ra a ra uu. Anpua r, e a"
+   }
+  }
+ },
+ "bg": {
+  "idioma=bg": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Всички хора се раждат свободни и равни по достойнство и прав"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Всички хора се раждат свободни и равни по достойнство и прав"
+   },
+   "fuerte": {
+    "cer": 0.00157,
+    "muestra": "Всички хора се раждат свободни и равни по достойнство и прав"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.98116,
+    "muestra": "з з з з з з з з з з з з                               "
+   },
+   "media": {
+    "cer": 0.98116,
+    "muestra": "з з з з з з з з з з з з                               "
+   },
+   "fuerte": {
+    "cer": 0.98587,
+    "muestra": "з . з з з з з з з                                        "
+   }
+  },
+  "rec=rec_eslav": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Всички хора се раждат свободни и равни по достойнство и прав"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Всички хора се раждат свободни и равни по достойнство и прав"
+   },
+   "fuerte": {
+    "cer": 0.01099,
+    "muestra": "Всички хора се раждат свободни и равни по достойнство и прав"
+   }
+  }
+ },
+ "sr": {
+  "idioma=sr": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Сва људска бића рађају се слободна и једнака у достојанству "
+   },
+   "media": {
+    "cer": 0.01596,
+    "muestra": "Сва лудска бића рађају се слободна и једнака у достојанству "
+   },
+   "fuerte": {
+    "cer": 0.0195,
+    "muestra": "Сва људска бића рађају се слободна и једнака у достојанству "
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.98759,
+    "muestra": "з з з з з з з                                             "
+   },
+   "media": {
+    "cer": 0.98759,
+    "muestra": "з з з з з з з Ma KO                                         "
+   },
+   "fuerte": {
+    "cer": 0.98404,
+    "muestra": "з j y eз з y , , jз з, ,                                    "
+   }
+  }
+ },
+ "kk": {
+  "idioma=kk": {
+   "limpia": {
+    "cer": 0.0125,
+    "muestra": "Барлық адамдар тумысынан азат және қадір-қасиеті мен кұқықта"
+   },
+   "media": {
+    "cer": 0.01667,
+    "muestra": "Барлық адамдар тумысынан азат және қадір-қасиеті мен кұқықта"
+   },
+   "fuerte": {
+    "cer": 0.08889,
+    "muestra": "Барлык адамдар тумысынан азат және кадір-касиеті мен кукыкта"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.99028,
+    "muestra": "з з з з зз з                                                "
+   },
+   "media": {
+    "cer": 0.99028,
+    "muestra": "з з з з зз з                                -               "
+   },
+   "fuerte": {
+    "cer": 0.96806,
+    "muestra": "з e . -, - , - - , H, -, . , , b- , , t n, -I, , з , , , з-з"
+   }
+  }
+ },
+ "mk": {
+  "idioma=mk": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Сите човечки суштества се раѓаат слободни и еднакви по досто"
+   },
+   "media": {
+    "cer": 0.00162,
+    "muestra": "Сите човечки суштества се рааат слободни и еднакви по достои"
+   },
+   "fuerte": {
+    "cer": 0.01459,
+    "muestra": "Сите човечки суштества се рагаат слободни и еднакви по досто"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.98055,
+    "muestra": "з з з з з з з з з з з з                                     "
+   },
+   "media": {
+    "cer": 0.98055,
+    "muestra": "з з з з з з з з з з з з                                     "
+   },
+   "fuerte": {
+    "cer": 0.96596,
+    "muestra": ". з з з, : , , , з , , , , з , з з з, ,                     "
+   }
+  }
+ },
+ "ab": {
+  "idioma=ab": {
+   "limpia": {
+    "cer": 0.0775,
+    "muestra": "Дарбанзаалак ауағы дшоуп ихы дақәитны. Ауаа зегь зинлеи пату"
+   },
+   "media": {
+    "cer": 0.09263,
+    "muestra": "Дарбанзаалак ауафы дшоуп ихы дақәитны. Ауаа зегь зинлеи пату"
+   },
+   "fuerte": {
+    "cer": 0.13422,
+    "muestra": "Дарбанзвалак ауавы дшоуп ихы дакаитны. Ауза зегь зинлеи пату"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.96219,
+    "muestra": "з з з зз з з з з з ззз з з з з з з з з         "
+   },
+   "media": {
+    "cer": 0.9603,
+    "muestra": "з з з зз з з з з ззз з зз, з з з з з з         "
+   },
+   "fuerte": {
+    "cer": 0.96219,
+    "muestra": "з зз з з , , ззз з з, з, з, з з .         "
+   }
+  }
+ },
+ "cv": {
+  "idioma=cv": {
+   "limpia": {
+    "cer": 0.12929,
+    "muestra": "Пур халх та уйрм пурнма пр тан правалл. Çак правапа ус курса"
+   },
+   "media": {
+    "cer": 0.1372,
+    "muestra": "Пур халх та уйрм пурнма пр тан правалл. Çак правапа ус курса"
+   },
+   "fuerte": {
+    "cer": 0.11873,
+    "muestra": "Пур халах та уйрам пуранма пёр тан правалла. Сак правапа уса"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 1.0,
+    "muestra": "                                                            "
+   },
+   "media": {
+    "cer": 0.99736,
+    "muestra": "x p ě .                                                     "
+   },
+   "fuerte": {
+    "cer": 0.98945,
+    "muestra": "y xx a nya ηp . Ca na y κya . y ç . y xxe np a pc nxnna.    "
+   }
+  }
+ },
+ "ky": {
+  "idioma=ky": {
+   "limpia": {
+    "cer": 0.00923,
+    "muestra": "Бардык адамдар өз беделинде жана укуктарында эркин жана тең "
+   },
+   "media": {
+    "cer": 0.01077,
+    "muestra": "Бардык адамдар өз беделинде жана укуктарында эркин жана тең "
+   },
+   "fuerte": {
+    "cer": 0.04462,
+    "muestra": "Бардык адамдар өз беделинде жана укуктарында эркин жана тен "
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.98769,
+    "muestra": "з з з з з з з з                                          "
+   },
+   "media": {
+    "cer": 0.98769,
+    "muestra": "з з з з з з з з                                         "
+   },
+   "fuerte": {
+    "cer": 0.98615,
+    "muestra": "з з - , , , , - з N з - з                     "
+   }
+  }
+ },
+ "kv": {
+  "idioma=kv": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Быдӧс отирыс чужӧны вольнӧйезӧн да ӧткоддезӧн достоинствоын "
+   },
+   "media": {
+    "cer": 0.01731,
+    "muestra": "Быдӧс отирыс чужӧны вольнойезӧн да ӧткоддезӧн достоинствоын "
+   },
+   "fuerte": {
+    "cer": 0.10769,
+    "muestra": "Быдос отирыс чужоны вольнойезон да откоддезон достоинствоын "
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.975,
+    "muestra": "з з з з з з з з з з з з з                "
+   },
+   "media": {
+    "cer": 0.97692,
+    "muestra": "з з з з з з з з з з з з                        "
+   },
+   "fuerte": {
+    "cer": 0.98269,
+    "muestra": ". з , , , 3         .                           ,    ,      "
+   }
+  }
+ },
+ "mn": {
+  "idioma=mn": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Хүн бүр төрж мэндлэхэд эрх чөлөөтэй, адилхан нэр төртэй, ижи"
+   },
+   "media": {
+    "cer": 0.0,
+    "muestra": "Хүн бүр төрж мэндлэхэд эрх чөлөөтэй, адилхан нэр төртэй, ижи"
+   },
+   "fuerte": {
+    "cer": 0.03888,
+    "muestra": "Хүн бүр төрж мэндлэхэд эрх чөлөөтэй, адилхан нэр төртэй, ижи"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.99067,
+    "muestra": "з з з з з з                                                 "
+   },
+   "media": {
+    "cer": 0.99378,
+    "muestra": "з з é з з                                                   "
+   },
+   "fuerte": {
+    "cer": 0.986,
+    "muestra": "з з , , з r з з 6aa, ér nrax yn á.                          "
+   }
+  }
+ },
+ "os": {
+  "idioma=os": {
+   "limpia": {
+    "cer": 0.28271,
+    "muestra": "Адаеймаегта се 'ппат дар райгуырынц саерибараей гмае гмхуызо"
+   },
+   "media": {
+    "cer": 0.35047,
+    "muestra": "Адаеймаегтае се 'ппает даер райгуырынцсаерибараей аемае земх"
+   },
+   "fuerte": {
+    "cer": 0.35514,
+    "muestra": "Адавймавгтае се 'ппавт давр райгуырынц саврибараей земае авм"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.9743,
+    "muestra": "αα α α αα α αзα α αα з α, αз α α α, α α αα зα, з з з з      "
+   },
+   "media": {
+    "cer": 0.96729,
+    "muestra": "αα α α з з , з α yoé æc з α œα, α, α зαα, з з з a , æ з     "
+   },
+   "fuerte": {
+    "cer": 0.98364,
+    "muestra": "з з з. з з з                  "
+   }
+  }
+ },
+ "tg": {
+  "idioma=tg": {
+   "limpia": {
+    "cer": 0.02521,
+    "muestra": "Тамоми одамон озод ва аз лиҳози шарафу ҳуқуқ ба ҳам баробар "
+   },
+   "media": {
+    "cer": 0.04538,
+    "muestra": "Тамоми одамон озод ва аз лихози шарафу хукук ба ҳам баробар "
+   },
+   "fuerte": {
+    "cer": 0.07563,
+    "muestra": "Тамоми одамон озод ва аз лихози шарафу хукук ба хам баробар "
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.97647,
+    "muestra": "з з з з з з ë aз з з з з ë з з oOByTe з                     "
+   },
+   "media": {
+    "cer": 0.98151,
+    "muestra": "з з з e, axy a3 з з з з з з oByTe з                         "
+   },
+   "fuerte": {
+    "cer": 0.98151,
+    "muestra": "з з з з з з з з з rya uasa,.                                "
+   }
+  }
+ },
+ "tt": {
+  "idioma=tt": {
+   "limpia": {
+    "cer": 0.00475,
+    "muestra": "Барлык кешеләр дә азат һәм үз абруйлары һәм хокуклары ягынна"
+   },
+   "media": {
+    "cer": 0.06962,
+    "muestra": "Барлык кешелөр дө азат һөм үз абруйлары һөм хокуклары ягынна"
+   },
+   "fuerte": {
+    "cer": 0.09968,
+    "muestra": "Барлык кешелөр дө азат һөм үз абруйлары һем хокуклары ягынна"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.99051,
+    "muestra": "з з з зз                                                    "
+   },
+   "media": {
+    "cer": 0.98734,
+    "muestra": "з з з зз penepre penpre,           ,                        "
+   },
+   "fuerte": {
+    "cer": 0.97943,
+    "muestra": "з . - [] . з , . , з ykepenepre [yxepenepre] Tueuu Tyren.   "
+   }
+  }
+ },
+ "ar": {
+  "idioma=ar": {
+   "limpia": {
+    "cer": 0.00391,
+    "muestra": "يولد جميع الناس أحرارًا متساوين في الكرامة والحقوق .وقد وهبو"
+   },
+   "media": {
+    "cer": 0.00978,
+    "muestra": "يولد جميع الناس أحرارّا متساوين في الكرامة والحقوق،وقد وهبوا"
+   },
+   "fuerte": {
+    "cer": 0.12524,
+    "muestra": "بولد جميع الناس أحرارا منساوين في الكرامة والحفوق وقد وهبوا "
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.99609,
+    "muestra": "l apleg Iuadgec Igrog ggezllg aolsl gluio Ilolillgnaz g. ösg"
+   },
+   "media": {
+    "cer": 0.99413,
+    "muestra": "ilaplegIuaogecIgagg.gerlgaol,slgluioIliwli&az g sylgl blg g "
+   },
+   "fuerte": {
+    "cer": 0.99804,
+    "muestra": "lapleg Saag ac Igag ggaellg aolSlgluio Ilwl gaa> g all llg g"
+   }
+  }
+ },
+ "fa": {
+  "idioma=fa": {
+   "limpia": {
+    "cer": 0.01025,
+    "muestra": "تمام افراد بشر آزاد بدنیا میایند و از لحاظ حیثیت و حقوق با ه"
+   },
+   "media": {
+    "cer": 0.17213,
+    "muestra": "تمام افراد بشر آزاد بدنيا ميايند و از لحاظ حيثيت و حقوق با ه"
+   },
+   "fuerte": {
+    "cer": 0.26639,
+    "muestra": "نمام افراد بشر أزاد بدنيا ميابند واز لحاط حينيت وحفوق با هم "
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.99795,
+    "muestra": "9 Jec syls aao tyly ao b gez g be jl g o i sj n sl olai g il"
+   },
+   "media": {
+    "cer": 0.9959,
+    "muestra": "9Jc sl,ls aadyly ao6 g> 9ubbe jl giloW sj sllolai igilgo s.i"
+   },
+   "fuerte": {
+    "cer": 1.0,
+    "muestra": "9Jacsi,ls aap pb gage bg lo slsl ala bw oogaoag olagoglagloa"
+   }
+  }
+ },
+ "ur": {
+  "idioma=ur": {
+   "limpia": {
+    "cer": 0.05697,
+    "muestra": "تمام انسان آزاد اور حقوق و عزت کے اعتبار سے برابر پیدا بوئے "
+   },
+   "media": {
+    "cer": 0.26719,
+    "muestra": "تمام انسان آزاد اور حقوق و عزت كے اعتبار سے برابر پيدا بوئے "
+   },
+   "fuerte": {
+    "cer": 0.39096,
+    "muestra": "نمام انسان أزاد اور حفوق وعزت كي اعنبار س برابر بيدا بوني بي"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 1.0,
+    "muestra": "Jec el mao unil -un ig xly w hacljc g gez l sij luil ola bsS"
+   },
+   "media": {
+    "cer": 1.0,
+    "muestra": "Jecluadutil - aL lywhacljgggl sljUluil plai 6sSgLw bbil pilw"
+   },
+   "fuerte": {
+    "cer": 1.0,
+    "muestra": "bsSglilgag g el ggllay Jacylggl pla  gogabbglaa ley Slobe og"
+   }
+  }
+ },
+ "ps": {
+  "idioma=ps": {
+   "limpia": {
+    "cer": 0.0202,
+    "muestra": "د بشر ټول افراد ازاد نړى ته راځي او د حيثيت او د حقوقو له پل"
+   },
+   "media": {
+    "cer": 0.09697,
+    "muestra": "د بشر تول افراد ازاد نرى ته راخي او د حيثيت او د حقوقو له پل"
+   },
+   "fuerte": {
+    "cer": 0.23232,
+    "muestra": "د بشر بول افراد ازاد نرى نه راخى او د حينيت أو د حفوقو له بل"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.99596,
+    "muestra": "Jec s Jg ss uly ow ogl a gge s gl us gl l a Sy sljl slol Jg "
+   },
+   "media": {
+    "cer": 0.99596,
+    "muestra": "Lc s Jgissyly ow oglagge> >gl u>gll, a Sysljl sl,l Jgis Sgb "
+   },
+   "fuerte": {
+    "cer": 0.99596,
+    "muestra": "Jac > g y ogl a gg>> gl > gl l, a 5y sy , Jg > Sgs 0ag 45> 0"
+   }
+  }
+ },
+ "ug": {
+  "idioma=ug": {
+   "limpia": {
+    "cer": 0.00146,
+    "muestra": "ھەممە ئادەم زانىدىنلا ئەركىن، ئىززەت-ھۆرمەت ۋە ھوقۇقتا باپبا"
+   },
+   "media": {
+    "cer": 0.26715,
+    "muestra": "ههممه ئادهم زانيدنلا ئهركين، نززەت هؤرمهت ۋه هوقؤقتا باپبارا"
+   },
+   "fuerte": {
+    "cer": 0.46715,
+    "muestra": "ههممه تادهم رانيديتلا ثمركتن،تبزهت هؤرمهت وه هوقؤفتا بابيارا"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.99416,
+    "muestra": "Ugs .lgeg g ogllul lggo og Caoo-ojjs sa lulj posl aaoao al g"
+   },
+   "media": {
+    "cer": 0.9927,
+    "muestra": "g.g oglul Lgg ogaog-ojis,a l posl aaoa calug uwbs aswgwligog"
+   },
+   "fuerte": {
+    "cer": 1.0,
+    "muestra": "Ugalgggg gal ol a algl aSgabgo l a oaa ai llgogla gg lanlo o"
+   }
+  }
+ },
+ "hi": {
+  "idioma=hi": {
+   "limpia": {
+    "cer": 0.05382,
+    "muestra": "सभी मनुष्यों को गरव और अधिकारों के मामले में जन्मजात स्वतन्त"
+   },
+   "media": {
+    "cer": 0.07465,
+    "muestra": "सभी मनुष्यों की गोरव और अधिकारों के मामले में जन्मजात स्वतन्"
+   },
+   "fuerte": {
+    "cer": 0.09375,
+    "muestra": "सभी मनु्यों को गोरव और अधिकारों के मामले में अ्मजात ख्तन्ता "
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.99826,
+    "muestra": "R RR                      ,                "
+   },
+   "media": {
+    "cer": 0.99826,
+    "muestra": "lKhbh lkEPh hIPEIhh K Ih E1 IIb ItKPHIh Ih1lla Ih1 1 K h 2 p"
+   },
+   "fuerte": {
+    "cer": 1.0,
+    "muestra": "f q astà afra u é gs n gm                      "
+   }
+  }
+ },
+ "mr": {
+  "idioma=mr": {
+   "limpia": {
+    "cer": 0.10787,
+    "muestra": "सव मानवी व्योक्त जन्मतःच स्वत्र आहेत व त्याना समान प्रति्ा व"
+   },
+   "media": {
+    "cer": 0.1137,
+    "muestra": "सवे मानवी व्योक्त जन्मतःच स्वतंत्र आहेित वे त्याना समान प्रत"
+   },
+   "fuerte": {
+    "cer": 0.17347,
+    "muestra": "सर्व मानवी व्यक्त जन्मत:च खतेत्र आहेत व त्याना समान प्रतिश्ा"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 1.0,
+    "muestra": "P lkk hJ bHh Khn HE LEEhbIHE ob IHE K I E H 'IhlEK Il IhlE I"
+   },
+   "media": {
+    "cer": 1.0,
+    "muestra": "I1bl2tPlnbllnh2hle Bk h Iε @blbHlhbh IhKhln IH LHE EAllE Phl"
+   },
+   "fuerte": {
+    "cer": 0.99854,
+    "muestra": "ada e , g un aa i uonei hi aod g a aa a ua e e ( aa aa A d c"
+   }
+  }
+ },
+ "ne": {
+  "idioma=ne": {
+   "limpia": {
+    "cer": 0.08243,
+    "muestra": "सब व्योक्त हरू जन्मजात स्वतन्त हुन ती सबेको समान अधिकार र मह"
+   },
+   "media": {
+    "cer": 0.11931,
+    "muestra": "सबे व्यक्त हरू जन्मजात स्वतन्त हुन ती सबेको समान अधिकार र मह"
+   },
+   "fuerte": {
+    "cer": 0.19523,
+    "muestra": "सब व्याक्त हरू जन्मजात स्वतन्त हुन ती सबका समान आधिकारें रे "
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.99349,
+    "muestra": "quf, , tIhall lh blt 3 Hh IHllnhk. 3cRda 3 - φ 3R 2g PpbH &,"
+   },
+   "media": {
+    "cer": 1.0,
+    "muestra": "1blh2h2E Ib hlk ll IHhe lh g hhIatKPHllh bpla blke PplpE Ihl"
+   },
+   "fuerte": {
+    "cer": 1.0,
+    "muestra": "1b hlke ppl-e Iegppite 1lghe eg 1hh Ipiaftn Phlalh 1e pap-ßi"
+   }
+  }
+ },
+ "sa": {
+  "idioma=sa": {
+   "limpia": {
+    "cer": 0.13243,
+    "muestra": "सर्व मानवाः स्वतन्ताः समुत्पत्राः वर्तन्त औ् च, गरवदहशा अधका"
+   },
+   "media": {
+    "cer": 0.16469,
+    "muestra": "सव मानवा: स्वतन्लाः समुत्पत्राः वत्तन्त अप च, गोरवहशा अधिकार"
+   },
+   "fuerte": {
+    "cer": 0.21732,
+    "muestra": "सर्व मानवाः स्तन्ा: समुत्पत्रा: वर्त्ते अपि च, गौरवटशा अचिका"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.98302,
+    "muestra": "ha haK haoPb b hah ha-lKlke hakbt Phl --- -Job- 'h-b b hllbh"
+   },
+   "media": {
+    "cer": 0.97963,
+    "muestra": "|hll2hSEnlBl-aP-hl-lHlk-pb hl2 halaK haopb b ha-Pllhe hap-ll"
+   },
+   "fuerte": {
+    "cer": 0.98642,
+    "muestra": "Pnbl t2e bS k Iinp auep-lhekl ll ll- 1 ba2 bla2n hboPio e h-"
+   }
+  }
+ },
+ "bh": {
+  "idioma=bh": {
+   "limpia": {
+    "cer": 0.03976,
+    "muestra": "सबहि लोकानि आजादे जम्मेला आओर ओखिनियो के बराबर सम्मान आओर अध"
+   },
+   "media": {
+    "cer": 0.0994,
+    "muestra": "सबहि लोकानि आजाद जम्मैला आओर आखीनियों के बराबर सम्मान आओर धि"
+   },
+   "fuerte": {
+    "cer": 0.07356,
+    "muestra": "सबहि लोकानि आजादे जम्मेला आओर ओखिनियो के बराबर सम्मान आओर अध"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.99801,
+    "muestra": "h lh HH blH HTSART 8$ adgR 82 8 3 STHR 'IPhalh RTEAT ∞$$ lnh"
+   },
+   "media": {
+    "cer": 1.0,
+    "muestra": "hb Pkh222 hlhhlhh blh2th2 hDllhlIPhIPhlh 2lE Ihh Kßllelle El"
+   },
+   "fuerte": {
+    "cer": 0.99602,
+    "muestra": "1ta2eihtp lab glke Ejeee h 22 h2 Lh ne ey be ee t - th 2 e e"
+   }
+  }
+ },
+ "th": {
+  "idioma=th": {
+   "limpia": {
+    "cer": 0.01406,
+    "muestra": "มนุษย์ทั้งหลายเกิดมามีอิสระและเสมอภาคกันในเกียรติศ์กด[เกียรต"
+   },
+   "media": {
+    "cer": 0.00879,
+    "muestra": "มนุษย์ทั้งหลายเกิดมามีอิสระและเสมอภาคกันในเกียรติศักด[เกียรต"
+   },
+   "fuerte": {
+    "cer": 0.21793,
+    "muestra": "มนุษปำทั้งพลายเกิดมามิอิสระฉละเสมอภาคกันในเก็นรติศักด[เก็บาต"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 1.0,
+    "muestra": "l q                           "
+   },
+   "media": {
+    "cer": 1.0,
+    "muestra": "li nna q ou q l l q              "
+   },
+   "fuerte": {
+    "cer": 1.0,
+    "muestra": "nhiaunasaumriuusn(udnjuas eguaua: ubssu nrsigusiariudhurasum"
+   }
+  }
+ },
+ "el": {
+  "idioma=el": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "Όλοι οι άνθρωποι γεννιούνται ελεύθεροι και ίσοι στην αξιοπρέ"
+   },
+   "media": {
+    "cer": 0.00139,
+    "muestra": "Όλοι οι άνθρωποι γεννιούνται ελεύθεροι και ίσοι στην αξιοπρέ"
+   },
+   "fuerte": {
+    "cer": 0.04172,
+    "muestra": "Όλαι οι άνθρωποι γεννιούνται ελεύθεροι και ισοι στην αξιοπρέ"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.67733,
+    "muestra": "νρωτ ενννι εεε ι σ τν αττα ι α ιαα νι τρομνι με αι σνεηση, κ"
+   },
+   "media": {
+    "cer": 0.79416,
+    "muestra": "νωτ εε σ ν αττεα ι α αα. ν νι με και σνεηη, εν να ατφ εα ς ε"
+   },
+   "fuerte": {
+    "cer": 0.86509,
+    "muestra": "OλOI avpuTOI VvvVaI εI κI I aV aIprεIa κaI a a. Eva μv p : ν"
+   }
+  }
+ },
+ "ta": {
+  "idioma=ta": {
+   "limpia": {
+    "cer": 0.02313,
+    "muestra": "மனிதப் பிறிவியினர் சகலரும் சுதந்திரமாகேவே பிறக்கின்றனர்; அவர"
+   },
+   "media": {
+    "cer": 0.01633,
+    "muestra": "மனிதப் பிறிவியினர் சகலரும் சுதந்திரமாகவே பிறக்கின்றனர்; அவர்"
+   },
+   "fuerte": {
+    "cer": 0.04762,
+    "muestra": "மனிதப் பிறிவியினர் சகலரும் சுதந்திரமாகவே பிறக்கின்றனர். அவர்"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.98639,
+    "muestra": "u j FCτgJ 00 bI666 IOOT. OT , , 09l 09096 C6IMI 6060L0, 9606"
+   },
+   "media": {
+    "cer": 0.97959,
+    "muestra": "Oflu6T 6Lπ8660; 6T@60 26006 ,, J6 66C6I8(I60L60LD, W66] F D,"
+   },
+   "fuerte": {
+    "cer": 0.99048,
+    "muestra": "1oefgúlmlelusler #8e &BguonaCeumermer: Bg enu Ge @0G6 #G BLB"
+   }
+  }
+ },
+ "te": {
+  "idioma=te": {
+   "limpia": {
+    "cer": 0.05827,
+    "muestra": "ప్రతిపత్తిస్వత్వముల విషయమున మానవులెల్లరును జన్మతః స్వతంతులున"
+   },
+   "media": {
+    "cer": 0.07244,
+    "muestra": "(పతిపత్తిస్యత్యముల విషయమున మానవులెల్లరును జన్మతః స్యతంతులును"
+   },
+   "fuerte": {
+    "cer": 0.12913,
+    "muestra": "పతిపత్తిన్యత్వముల విపయమున మానవలెలరును జన్మత స్యతంతులును సమాన"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.97638,
+    "muestra": ". - . ,, , , , .,,, 02 2 2S 5S w  :      ,      ,    ,      "
+   },
+   "media": {
+    "cer": 0.97795,
+    "muestra": ",, ,, ,, eaw)gggw Ssašs .,,, 2 5S w .    ,   S,  , ."
+   },
+   "fuerte": {
+    "cer": 0.97953,
+    "muestra": "b3 5 45w 0 a, 5w, 6w, 2á, vn rDu, 8s rw n, w , w, s, S5. w5 "
+   }
+  }
+ },
+ "zh": {
+  "idioma=zh": {
+   "limpia": {
+    "cer": 0.31533,
+    "muestra": "鉴 对 人类家庭 所有成员的 古 有尊严及 平等的 和 移的 的承认，乃是 世界自 日、1 义与 平的基础 ，鉴 对 人"
+   },
+   "media": {
+    "cer": 0.02592,
+    "muestra": "鉴于对人类家庭所有成员的固有尊严及其平等的和不移的权利的承认，乃是世界自 由、正义与和平的基础，鉴于对人权的无视和侮蔑已"
+   },
+   "fuerte": {
+    "cer": 0.02808,
+    "muestra": "鉴于对人类家庭所有成员的固有尊产及其平等的和不移的权利的承认，乃是世界自 由、正义与和平的基础，鉴于对人权的无视和侮蔑已"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 1.0,
+    "muestra": "x$ Ital El X a. 1 EX5 El x$ A 5 at 2 1 51 in 25 1 B H] H] a "
+   },
+   "media": {
+    "cer": 0.99568,
+    "muestra": ", J 0 OEE 3$ eD J, 10 ,L —↑ N E 、 ,         、         B  □ s"
+   },
+   "fuerte": {
+    "cer": 0.99784,
+    "muestra": "9 7 L 、               cob"
+   }
+  },
+  "rec=rec_zh (mobile)": {
+   "limpia": {
+    "cer": 0.35421,
+    "muestra": "鉴 双 人类家庭 所有成员的 七 有尊产及 等的 1 多的 的承认，乃是 世界自 、1 义与 的基码 ，鉴 双 人 又的"
+   },
+   "media": {
+    "cer": 0.03456,
+    "muestra": "鉴于对人类家庭所有成员的固有尊严及其平等的和不移的权利的承认，乃是世界自 由、正义与和平的基础，鉴于对人权的无视和侮蔑已"
+   },
+   "fuerte": {
+    "cer": 0.05832,
+    "muestra": "鉴于对人类家庭所有成员的国有尊产及其平等的和不移的权利的承认，乃是世界自 由、正义与和平的基础，鉴于对人权的无视和侮蔑已"
+   }
+  }
+ },
+ "zh-tw": {
+  "idioma=zh-tw": {
+   "limpia": {
+    "cer": 0.12959,
+    "muestra": "鑑於對人類家庭所有成員的固有尊嚴及其平等的和不移的權利的承認·乃是世界自 由、正義與和平的基礎·鑑於對人權的無視和侮蔑已"
+   },
+   "media": {
+    "cer": 0.06479,
+    "muestra": "於對人類家庭所有成員的固有尊嚴及其平等的和不移的權利的承認·乃是世界自 由、正義與和平的基礎·於對人權的無視和侮蔑已發展"
+   },
+   "fuerte": {
+    "cer": 0.23974,
+    "muestra": "建人難家庭所有成員的图有导能及其平等的和不移的權利的承能，乃是世界自 由正義與和平的基硬，於對人權的無视和侮藏已發展野暴"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.99568,
+    "muestra": "7— 7 .$ x A x E 1tb 1 7 0 É 0 7 L 1A [io\" 0 0 ( 、        :  "
+   },
+   "media": {
+    "cer": 0.99568,
+    "muestra": "(、 ·— 、 — —、 (; 、   、        、         "
+   },
+   "fuerte": {
+    "cer": 1.0,
+    "muestra": "7      *       "
+   }
+  },
+  "rec=rec_zh (mobile)": {
+   "limpia": {
+    "cer": 0.14687,
+    "muestra": "鑑於對人類家庭所有成員的固有尊嚴及其平等的和不移的權利的承認·乃是世界自 由·正義與和平的基礎·鑑於對人權的無視和侮茂已"
+   },
+   "media": {
+    "cer": 0.0432,
+    "muestra": "鑑於對人類家庭所有成員的固有尊嚴及其平等的和不移的權利的承認·乃是世界自 由、正義與和平的基礎·鑑於對人權的無視和侮蔑已"
+   },
+   "fuerte": {
+    "cer": 0.41901,
+    "muestra": "盖数人家庭所有成典的国有导及具平等的和不核的檬利的承您，乃是世界自 由正具和平的基碰：邀於對人檬的無视和已兴為野器行适签"
+   }
+  }
+ },
+ "ja": {
+  "idioma=ja": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "人類社会のすべての構成員の固有の尊厳と平等で譲ることのできない権利とを承 認することは、世界における自由、正義及び平和の"
+   },
+   "media": {
+    "cer": 0.01089,
+    "muestra": "人類社会のすべての構成員の固有の尊厳と平等で譲ることのできない権利とを承 認することは、世界における自由、正義及び平和の"
+   },
+   "fuerte": {
+    "cer": 0.24837,
+    "muestra": "人類社会のすべの成の固有の尊と平等でるこのできいとを承 認することは世界おける自由正及び平和のであるので、人横の無視 及"
+   }
+  },
+  "rec_latin (sin idioma)": {
+   "limpia": {
+    "cer": 0.94771,
+    "muestra": "、、、 、 、U 、、 、 O 5、 Z 、、[ ①、[、、 [O、、 、、[ C、 、U、 BZO、 7、、. "
+   },
+   "media": {
+    "cer": 0.94771,
+    "muestra": "、、 U①、 U、 L、U U 、①①L 33 3 ①、①、 ①、、、U① B 、 、 、 、 L C、U UL ①、U"
+   },
+   "fuerte": {
+    "cer": 1.0,
+    "muestra": "AOOOORSOA U U, AL RU UL 46, O U 0 8. OCAM 0  0  "
+   }
+  },
+  "rec=rec_zh (mobile)": {
+   "limpia": {
+    "cer": 0.0,
+    "muestra": "人類社会のすべての構成員の固有の尊厳と平等で譲ることのできない権利とを承 認することは、世界における自由、正義及び平和の"
+   },
+   "media": {
+    "cer": 0.02832,
+    "muestra": "人類社会のすべての構成員の固有の尊厳と平等で譲ることのできない権利とを承 認することは、世界における自由、正義及び平和の"
+   },
+   "fuerte": {
+    "cer": 0.32244,
+    "muestra": "人社会すべての構成員の因有のと平でることのない利とを すことは世界におけ自由年義及び平和のであるので、人様の視 友が人の"
+   }
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "etiqueta": "l",
+ "particion": "ajuste",
+ "paginas": 62,
+ "paginas_con_tabla": 13,
+ "falsas_tablas": 5,
+ "paginas_sin_tabla_con_tabla_detectada": 4,
+ "paginas_sin_tabla": 49,
+ "s_tablas_por_pagina": 1.04,
+ "teds": 0.651052072889111,
+ "teds_estructura": 0.6967220210435291,
+ "por_tabla": {
+  "page-14a6b411-9097-4eec-86da-92075868d243.png_[0]": {
+   "TEDS": 0.006861276517084458,
+   "TEDS_structure_only": 0.03396226415094339
+  },
+  "page-0cbdcfa9-3248-4e54-8704-2bc73e6d29e7.png_[0]": {
+   "TEDS": 0.8457338393314003,
+   "TEDS_structure_only": 0.8686679174484052
+  },
+  "page-458ab820-615f-42fe-af33-3a8fb15ad691.png_[0]": {
+   "TEDS": 0.9928342601611683,
+   "TEDS_structure_only": 1.0
+  },
+  "page-38fc7c6b-80ed-46be-bb53-29986a63ad3e.png_[0]": {
+   "TEDS": 0.7547874676530728,
+   "TEDS_structure_only": 0.97
+  },
+  "docstructbench_llm-raw-scihub-o.O-ceat.200600410.pdf_5.jpg_[0]": {
+   "TEDS": 0.9952485380116959,
+   "TEDS_structure_only": 1.0
+  },
+  "docstructbench_llm-raw-scihub-o.O-ceat.200600410.pdf_5.jpg_[1]": {
+   "TEDS": 0.9939637320728508,
+   "TEDS_structure_only": 1.0
+  },
+  "yanbaopptmerge_d346b889f1d85c61950a71d4b0ac2752.pdf_89.jpg_[0]": {
+   "TEDS": 1.0,
+   "TEDS_structure_only": 1.0
+  },
+  "docstructbench_enbook-zlib-o.O-17761417.pdf_894.jpg_[0]": {
+   "TEDS": 0.8156899387022607,
+   "TEDS_structure_only": 0.8775510204081632
+  },
+  "docstructbench_llm-raw-the-eye-o.O-1995_2418.pdf_1.jpg_[0]": {
+   "TEDS": 0.49807776024378303,
+   "TEDS_structure_only": 0.6
+  },
+  "jiaocaineedrop_chap02.pdf_16.jpg_[0]": {
+   "TEDS": 1.0,
+   "TEDS_structure_only": 1.0
+  },
+  "newspaper_2a6b4fa088699701a6fa9ccecfb5c25d_18.jpg_[0]": {
+   "TEDS": 0.13615752937330539,
+   "TEDS_structure_only": 0.18840579710144922
+  },
+  "newspaper_2a6b4fa088699701a6fa9ccecfb5c25d_18.jpg_[1]": {
+   "TEDS": 0.8012943108277794,
+   "TEDS_structure_only": 0.8448275862068966
+  },
+  "scihub_s11661-013-1726-7.pdf_2.jpg_[0]": {
+   "TEDS": 0.9007575757575758,
+   "TEDS_structure_only": 1.0
+  },
+  "scihub_j.1528-1167.2008.01552.x.pdf_3.jpg_[0]": {
+   "TEDS": 0.02437486468468897,
+   "TEDS_structure_only": 0.0674157303370787
+  },
+  "newspaper_The Times UK_0801@magazinesclubnew_page_031.png_[0]": {
+   "TEDS": 0.0,
+   "TEDS_structure_only": 0.0
+  }
+ },
+ "tablas_de_verdad_por_recorte": {
+  "bien recortada (>=0.7)": 12,
+  "mal recortada (0.1-0.7)": 2,
+  "no detectada (IoU<0.1)": 1
+ }
+}

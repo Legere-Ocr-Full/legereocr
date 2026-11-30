@@ -1,0 +1,16 @@
+# Imagen GEMELA de Legere para la batería de entrada hostil: misma base, mismos topes al correr.
+# Contexto de construcción (lo arma orquestar.sh): la rueda de `python -I -m build --wheel`,
+# servicios/legere/constraints.txt y los ONNX de modelos/ (sin fórmulas ni LM, que el
+# perfil por defecto no carga).
+FROM python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+ENV PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+COPY constraints.txt /opt/req/
+COPY rueda/ /opt/rueda/
+RUN PIP_CONSTRAINT=/opt/req/constraints.txt pip install "$(ls /opt/rueda/*.whl)[excel]" \
+    && pip freeze > /opt/req/freeze_imagen.txt
+COPY modelos/ /modelos/
+COPY correr_uno.py trabajador.py /app/
+RUN useradd --create-home --uid 10001 bateria
+USER bateria
+ENV HOME=/tmp/home LEGERE_MODELOS=/modelos
+ENTRYPOINT ["python", "-I", "/app/correr_uno.py"]

@@ -1,0 +1,122 @@
+[build-system]
+requires = ["setuptools>=77"]  # PEP 639: license como expresión SPDX
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legereocr"
+version = "0.3.0"
+description = "General-purpose multilingual OCR on ONNX Runtime, with text, table and searchable-PDF outputs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0 AND MIT"
+license-files = ["LICENSE", "NOTICE", "licencias/*.txt"]
+authors = [{ name = "Cristian Camilo Robledo Cuellar", email = "cristiancamilorobledo@gmail.com" }]
+keywords = ["ocr", "onnx", "onnxruntime", "document-ai", "pdf", "searchable-pdf", "table-extraction", "paddleocr", "scanned-documents", "llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Topic :: Text Processing",
+    "Topic :: Multimedia :: Graphics :: Capture :: Scanners",
+]
+# Mínimos de seguridad: pip NO actualiza una dependencia que ya cumple el requisito, así que
+# sin mínimo un entorno con una versión vieja la conserva. Cada mínimo es la versión que
+# corrige un CVE conocido alcanzable desde la entrada (tests/test_seguridad_cadena.py los exige).
+dependencies = [
+    # ORT 1.30+ exige Python >= 3.11 y no publica rueda para Mac Intel: allí queda la última que pip encuentre.
+    "onnxruntime>=1.31; python_version >= '3.11' and (sys_platform != 'darwin' or platform_machine == 'arm64')",
+    "onnxruntime; python_version < '3.11' or (sys_platform == 'darwin' and platform_machine != 'arm64')",
+    # Cirugía del grafo (motores/grafo.py): sin `onnx` el rec se carga sin plegar, ~1.5x más lento.
+    "onnx>=1.23",
+    # PYSEC-2021-855 (CVE-2021-34141).
+    "numpy>=1.22",
+    # cv2.imdecode decodifica la imagen hostil: < 4.8.1.78 trae la libwebp de CVE-2023-4863.
+    "opencv-python-headless>=4.8.1.78",
+    "pypdfium2",
+    # < 2.10 resolvía entidades XML del XMP (XXE, CVE-2021-29421); el XMP del PDF de entrada se abre.
+    "pikepdf>=2.10.0",
+    # Pillow decodifica la entrada hostil: 12.2.0 tenía 25 CVEs.
+    "pillow>=12.3.0",
+    "py-cpuinfo",
+    # Similitud de texto lineal (páginas duplicadas, relectura de foto); sin él, respaldo exacto en Python puro. MIT.
+    "rapidfuzz>=3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/legere-ocr-full/legereocr"
+Repository = "https://github.com/legere-ocr-full/legereocr"
+Issues = "https://github.com/legere-ocr-full/legereocr/issues"
+Changelog = "https://github.com/legere-ocr-full/legereocr/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+# pip-audit (CVEs de dependencias) y bandit (análisis estático) los usa scripts/auditar_seguridad.ps1.
+# urllib3 y msgpack los arrastra pip-audit: mínimos sin CVEs.
+dev = ["pytest", "pip-audit", "bandit", "build", "urllib3>=2.8.0", "msgpack>=1.2.1"]
+# Métricas del harness de benchmark (CER/WER, alineación de líneas): rapidfuzz ya es dependencia base,
+# el extra se conserva vacío para que `pip install "legereocr[benchmark] @ git+..."` siga funcionando.
+benchmark = []
+# Decodificación beam + hotwords. kenlm NO va aquí: se instala aparte (se compila; en Windows
+# pide las herramientas de C++ de Visual Studio); sin kenlm el beam degrada a hotwords
+# sin LM con aviso. Ningún LM va incluido: cada uno aporta el suyo (`lm_ruta=`).
+beam = ["pyctcdecode"]
+# Traducción local opt-in (`Legere().traducir`, `legere traducir`): Opus-MT en ONNX Runtime +
+# sentencepiece, SIN torch ni transformers. Los ONNX se preparan con scripts/convertir_traduccion.py
+# (extra de desarrollo `traducir-conversion`, nunca de ejecución). Avisos de licencia CC-BY 4.0:
+# legereocr/recursos/AVISOS-TRADUCCION.txt.
+traducir = ["sentencepiece>=0.2.0"]
+traducir-conversion = ["optimum[onnxruntime]", "torch", "transformers", "sentencepiece>=0.2.0"]
+# Exportación de tablas a Excel (.xlsx con celdas combinadas). Sin openpyxl el
+# resto de la librería funciona; solo `legere excel` / salidas.excel lo exigen.
+excel = ["openpyxl"]
+# Reconstrucción a Word (.docx con tablas nativas). Solo `legere word` /
+# salidas.word lo exigen; el resto de la librería funciona sin python-docx.
+word = ["python-docx"]
+# QR y códigos de barras (QR, Data Matrix, PDF417, EAN/UPC, Code 128…): `legere ocr --codigos`.
+# Sin él, solo QR por cv2.QRCodeDetector. El contenido leído es texto NO confiable (SEGURIDAD.md).
+codigos = ["zxing-cpp>=3.1"]
+# Motor OpenVINO (f32) para det/rec/orientación/tablas: ~1.2x más rápido que ONNX Runtime
+# (0.695 frente a 0.844 s/pág, perfil equilibrado) en CPUs x86 modernas con texto idéntico. Instalado, se usa por defecto (LEGERE_MOTOR=auto);
+# LEGERE_MOTOR=openvino lo exige y LEGERE_MOTOR=ort lo apaga. Fuerza f32. +85 MB de wheel.
+rapido = ["openvino>=2026.4"]
+# Fotos de iPhone (HEIC/HEIF). Sin el paquete, o con LEGERE_HEIC=0, esas imágenes se
+# rechazan con un error claro; el resto de formatos no lo necesita.
+heic = ["pillow-heif>=1.3.0"]   # < 1.3.0: PYSEC-2026-2258
+# GPU opcional (LEGERE_DISPOSITIVO=auto|cpu|cuda|directml). Estas ruedas REEMPLAZAN al
+# onnxruntime de CPU (mismo módulo `onnxruntime`; no conviven): instalar con
+#   pip uninstall onnxruntime && pip install onnxruntime-directml   (o onnxruntime-gpu fuera de Windows)
+# Windows: DirectML (cualquier GPU DX12); otros SO: CUDA (NVIDIA). Sin GPU o sin este extra
+# todo corre en CPU, igual que siempre.
+gpu = ["onnxruntime-directml; sys_platform == 'win32'",
+       "onnxruntime-gpu; sys_platform != 'win32'"]
+# Gráficos: modelo PP-Chart2Table (modo híbrido opt-in, `graficos="hibrido"`). Estas dependencias SOLO se usan para
+# instalar el modelo (`python -m legereocr.graficos.c2t_modelo`: exporta los safetensors oficiales a ONNX, ~12 GB de RAM
+# una vez); leer gráficos solo necesita onnxruntime/onnx/pillow, que ya son del núcleo.
+graficos-modelo = ["torch>=2.4", "transformers>=4.57,<5", "safetensors>=0.4"]
+# Servicio HTTP con cola (`legere-servicio` / `python -m legereocr.servicio`): Starlette y
+# uvicorn, ambos BSD-3 (starlette >= 1.3.1 por cinco CVE de 2026). El servidor MCP
+# (`legere-mcp`) no lo necesita: usa solo la biblioteca estándar. Seguridad: SEGURIDAD.md §VECTOR 7.
+servicio = ["starlette>=1.3.1", "uvicorn>=0.30"]
+
+[project.scripts]
+legere = "legereocr.cli:main"
+legere-servicio = "legereocr.servicio.__main__:main"
+legere-mcp = "legereocr.servicio.mcp_stdio:main"
+
+[tool.setuptools.packages.find]
+include = ["legereocr*"]
+
+[tool.setuptools.package-data]
+# recursos empaquetados en el wheel: fuente glyphless pdf.ttf, perfil ICC
+# sRGB (OutputIntent PDF/A) y sus archivos de procedencia
+legereocr = ["recursos/*.ttf", "recursos/*.txt", "recursos/*.icc", "recursos/*.npz", "recursos/fuentes_manifiesto.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,698 @@
+[
+ {
+  "celda": "legere-equilibrado-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   4.462
+  ],
+  "cpu_proceso_s": [
+   15.016
+  ],
+  "ram_pico_ws_mb": [
+   341.6
+  ],
+  "commit_pico_mb": [
+   1065.0
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 2.771,
+  "s_pag_media": 2.771,
+  "cpu_s_pag_mediana": 13.344,
+  "paginas_por_min": 21.66,
+  "modo": "frio",
+  "ronda": 1,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "legere-maximo-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   6.407
+  ],
+  "cpu_proceso_s": [
+   27.312
+  ],
+  "ram_pico_ws_mb": [
+   1285.7
+  ],
+  "commit_pico_mb": [
+   1999.0
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 4.74,
+  "s_pag_media": 4.74,
+  "cpu_s_pag_mediana": 25.75,
+  "paginas_por_min": 12.66,
+  "modo": "frio",
+  "ronda": 1,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "legere-equilibrado-ov",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   3.418
+  ],
+  "cpu_proceso_s": [
+   6.562
+  ],
+  "ram_pico_ws_mb": [
+   785.6
+  ],
+  "commit_pico_mb": [
+   2034.1
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 1.564,
+  "s_pag_media": 1.564,
+  "cpu_s_pag_mediana": 4.828,
+  "paginas_por_min": 38.36,
+  "modo": "frio",
+  "ronda": 1,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "legere-maximo-ov",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   4.68
+  ],
+  "cpu_proceso_s": [
+   13.859
+  ],
+  "ram_pico_ws_mb": [
+   1337.5
+  ],
+  "commit_pico_mb": [
+   2056.9
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 2.828,
+  "s_pag_media": 2.828,
+  "cpu_s_pag_mediana": 12.203,
+  "paginas_por_min": 21.22,
+  "modo": "frio",
+  "ronda": 1,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "paddle-v5mobile-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   4.427
+  ],
+  "cpu_proceso_s": [
+   13.906
+  ],
+  "ram_pico_ws_mb": [
+   981.1
+  ],
+  "commit_pico_mb": [
+   1900.6
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 1.453,
+  "s_pag_media": 1.453,
+  "cpu_s_pag_mediana": 10.938,
+  "paginas_por_min": 41.29,
+  "modo": "frio",
+  "ronda": 1,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "paddle-v5server-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   10.73
+  ],
+  "cpu_proceso_s": [
+   46.094
+  ],
+  "ram_pico_ws_mb": [
+   2235.0
+  ],
+  "commit_pico_mb": [
+   3566.8
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 5.622,
+  "s_pag_media": 5.622,
+  "cpu_s_pag_mediana": 41.141,
+  "paginas_por_min": 10.67,
+  "modo": "frio",
+  "ronda": 1,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "paddle-v6-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   11.62
+  ],
+  "cpu_proceso_s": [
+   52.281
+  ],
+  "ram_pico_ws_mb": [
+   1684.5
+  ],
+  "commit_pico_mb": [
+   2963.8
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 6.276,
+  "s_pag_media": 6.276,
+  "cpu_s_pag_mediana": 47.422,
+  "paginas_por_min": 9.56,
+  "modo": "frio",
+  "ronda": 1,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "paddle-v6-nativo",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   66.133
+  ],
+  "cpu_proceso_s": [
+   437.906
+  ],
+  "ram_pico_ws_mb": [
+   1838.0
+  ],
+  "commit_pico_mb": [
+   2651.4
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 60.833,
+  "s_pag_media": 60.833,
+  "cpu_s_pag_mediana": 433.172,
+  "paginas_por_min": 0.99,
+  "modo": "frio",
+  "ronda": 1,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "legere-equilibrado-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   6.816
+  ],
+  "cpu_proceso_s": [
+   22.125
+  ],
+  "ram_pico_ws_mb": [
+   334.4
+  ],
+  "commit_pico_mb": [
+   1064.7
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 4.737,
+  "s_pag_media": 4.737,
+  "cpu_s_pag_mediana": 20.266,
+  "paginas_por_min": 12.67,
+  "modo": "frio",
+  "ronda": 2,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "legere-maximo-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   10.026
+  ],
+  "cpu_proceso_s": [
+   39.891
+  ],
+  "ram_pico_ws_mb": [
+   1285.7
+  ],
+  "commit_pico_mb": [
+   1998.9
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 7.764,
+  "s_pag_media": 7.764,
+  "cpu_s_pag_mediana": 37.641,
+  "paginas_por_min": 7.73,
+  "modo": "frio",
+  "ronda": 2,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "legere-equilibrado-ov",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   4.885
+  ],
+  "cpu_proceso_s": [
+   9.797
+  ],
+  "ram_pico_ws_mb": [
+   788.3
+  ],
+  "commit_pico_mb": [
+   2038.9
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 2.821,
+  "s_pag_media": 2.821,
+  "cpu_s_pag_mediana": 7.812,
+  "paginas_por_min": 21.26,
+  "modo": "frio",
+  "ronda": 2,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "legere-maximo-ov",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   6.648
+  ],
+  "cpu_proceso_s": [
+   19.109
+  ],
+  "ram_pico_ws_mb": [
+   1338.8
+  ],
+  "commit_pico_mb": [
+   2058.5
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 4.245,
+  "s_pag_media": 4.245,
+  "cpu_s_pag_mediana": 16.766,
+  "paginas_por_min": 14.13,
+  "modo": "frio",
+  "ronda": 2,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "paddle-v5mobile-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   7.481
+  ],
+  "cpu_proceso_s": [
+   23.641
+  ],
+  "ram_pico_ws_mb": [
+   981.7
+  ],
+  "commit_pico_mb": [
+   1901.2
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 2.447,
+  "s_pag_media": 2.447,
+  "cpu_s_pag_mediana": 18.5,
+  "paginas_por_min": 24.52,
+  "modo": "frio",
+  "ronda": 2,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "paddle-v5server-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   9.063
+  ],
+  "cpu_proceso_s": [
+   35.969
+  ],
+  "ram_pico_ws_mb": [
+   2232.5
+  ],
+  "commit_pico_mb": [
+   3564.6
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 4.138,
+  "s_pag_media": 4.138,
+  "cpu_s_pag_mediana": 30.828,
+  "paginas_por_min": 14.51,
+  "modo": "frio",
+  "ronda": 2,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "paddle-v6-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   11.256
+  ],
+  "cpu_proceso_s": [
+   49.453
+  ],
+  "ram_pico_ws_mb": [
+   1693.4
+  ],
+  "commit_pico_mb": [
+   2965.0
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 5.901,
+  "s_pag_media": 5.901,
+  "cpu_s_pag_mediana": 44.672,
+  "paginas_por_min": 10.17,
+  "modo": "frio",
+  "ronda": 2,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "paddle-v6-nativo",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   64.024
+  ],
+  "cpu_proceso_s": [
+   415.109
+  ],
+  "ram_pico_ws_mb": [
+   1835.7
+  ],
+  "commit_pico_mb": [
+   2649.3
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 58.766,
+  "s_pag_media": 58.766,
+  "cpu_s_pag_mediana": 409.953,
+  "paginas_por_min": 1.02,
+  "modo": "frio",
+  "ronda": 2,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "legere-equilibrado-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   5.473
+  ],
+  "cpu_proceso_s": [
+   17.016
+  ],
+  "ram_pico_ws_mb": [
+   333.9
+  ],
+  "commit_pico_mb": [
+   1065.1
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 3.342,
+  "s_pag_media": 3.342,
+  "cpu_s_pag_mediana": 14.969,
+  "paginas_por_min": 17.95,
+  "modo": "frio",
+  "ronda": 3,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "legere-maximo-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   9.558
+  ],
+  "cpu_proceso_s": [
+   36.094
+  ],
+  "ram_pico_ws_mb": [
+   1285.8
+  ],
+  "commit_pico_mb": [
+   1999.1
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 7.564,
+  "s_pag_media": 7.564,
+  "cpu_s_pag_mediana": 34.219,
+  "paginas_por_min": 7.93,
+  "modo": "frio",
+  "ronda": 3,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "legere-equilibrado-ov",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   5.127
+  ],
+  "cpu_proceso_s": [
+   10.484
+  ],
+  "ram_pico_ws_mb": [
+   788.1
+  ],
+  "commit_pico_mb": [
+   2037.2
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 2.843,
+  "s_pag_media": 2.843,
+  "cpu_s_pag_mediana": 8.328,
+  "paginas_por_min": 21.11,
+  "modo": "frio",
+  "ronda": 3,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "legere-maximo-ov",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   7.448
+  ],
+  "cpu_proceso_s": [
+   20.688
+  ],
+  "ram_pico_ws_mb": [
+   1338.4
+  ],
+  "commit_pico_mb": [
+   2057.9
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 5.054,
+  "s_pag_media": 5.054,
+  "cpu_s_pag_mediana": 18.531,
+  "paginas_por_min": 11.87,
+  "modo": "frio",
+  "ronda": 3,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "paddle-v5mobile-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   7.915
+  ],
+  "cpu_proceso_s": [
+   29.547
+  ],
+  "ram_pico_ws_mb": [
+   980.8
+  ],
+  "commit_pico_mb": [
+   1900.3
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 3.248,
+  "s_pag_media": 3.248,
+  "cpu_s_pag_mediana": 24.766,
+  "paginas_por_min": 18.47,
+  "modo": "frio",
+  "ronda": 3,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "paddle-v5server-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   10.101
+  ],
+  "cpu_proceso_s": [
+   41.156
+  ],
+  "ram_pico_ws_mb": [
+   2234.9
+  ],
+  "commit_pico_mb": [
+   3566.8
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 4.846,
+  "s_pag_media": 4.846,
+  "cpu_s_pag_mediana": 35.984,
+  "paginas_por_min": 12.38,
+  "modo": "frio",
+  "ronda": 3,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "paddle-v6-ort",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   11.391
+  ],
+  "cpu_proceso_s": [
+   51.062
+  ],
+  "ram_pico_ws_mb": [
+   1656.7
+  ],
+  "commit_pico_mb": [
+   2965.6
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 6.07,
+  "s_pag_media": 6.07,
+  "cpu_s_pag_mediana": 46.25,
+  "paginas_por_min": 9.88,
+  "modo": "frio",
+  "ronda": 3,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ },
+ {
+  "celda": "paddle-v6-nativo",
+  "n_procesos": 1,
+  "rcs": [
+   0
+  ],
+  "n_paginas": 1,
+  "pared_proceso_s": [
+   68.628
+  ],
+  "cpu_proceso_s": [
+   443.0
+  ],
+  "ram_pico_ws_mb": [
+   1830.1
+  ],
+  "commit_pico_mb": [
+   2643.5
+  ],
+  "abortado_por_tope_ram": false,
+  "s_pag_mediana": 63.103,
+  "s_pag_media": 63.103,
+  "cpu_s_pag_mediana": 438.062,
+  "paginas_por_min": 0.95,
+  "modo": "frio",
+  "ronda": 3,
+  "hilos": 8,
+  "afinidad": "0x5555"
+ }
+]

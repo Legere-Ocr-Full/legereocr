@@ -1,0 +1,2060 @@
+{
+ "n_docs_comunes": 150,
+ "motores": {
+  "equilibrado": {
+   "global": {
+    "f1_estricto": 0.8956,
+    "recall_estricto": 0.8828,
+    "precision_estricto": 0.9088,
+    "f1_laxo": 0.922,
+    "recall_laxo": 0.9146,
+    "precision_laxo": 0.9295,
+    "cer_libre": 0.0673,
+    "n_docs": 150
+   },
+   "de": {
+    "f1_estricto": 0.9293,
+    "recall_estricto": 0.9153,
+    "precision_estricto": 0.9437,
+    "f1_laxo": 0.9452,
+    "recall_laxo": 0.9353,
+    "precision_laxo": 0.9553,
+    "cer_libre": 0.0337,
+    "n_docs": 30
+   },
+   "es": {
+    "f1_estricto": 0.9275,
+    "recall_estricto": 0.9093,
+    "precision_estricto": 0.9464,
+    "f1_laxo": 0.9532,
+    "recall_laxo": 0.9389,
+    "precision_laxo": 0.9681,
+    "cer_libre": 0.0417,
+    "n_docs": 30
+   },
+   "fr": {
+    "f1_estricto": 0.8581,
+    "recall_estricto": 0.8402,
+    "precision_estricto": 0.8767,
+    "f1_laxo": 0.8843,
+    "recall_laxo": 0.8721,
+    "precision_laxo": 0.8968,
+    "cer_libre": 0.107,
+    "n_docs": 30
+   },
+   "it": {
+    "f1_estricto": 0.8756,
+    "recall_estricto": 0.8782,
+    "precision_estricto": 0.8729,
+    "f1_laxo": 0.8959,
+    "recall_laxo": 0.9009,
+    "precision_laxo": 0.891,
+    "cer_libre": 0.0916,
+    "n_docs": 30
+   },
+   "pt": {
+    "f1_estricto": 0.8941,
+    "recall_estricto": 0.8732,
+    "precision_estricto": 0.9161,
+    "f1_laxo": 0.9334,
+    "recall_laxo": 0.9231,
+    "precision_laxo": 0.944,
+    "cer_libre": 0.061,
+    "n_docs": 30
+   },
+   "s_por_doc_media": 5.42
+  },
+  "rapidocr-defecto": {
+   "global": {
+    "f1_estricto": 0.8782,
+    "recall_estricto": 0.8538,
+    "precision_estricto": 0.904,
+    "f1_laxo": 0.9047,
+    "recall_laxo": 0.8859,
+    "precision_laxo": 0.9242,
+    "cer_libre": 0.1043,
+    "n_docs": 150
+   },
+   "de": {
+    "f1_estricto": 0.8907,
+    "recall_estricto": 0.8616,
+    "precision_estricto": 0.9219,
+    "f1_laxo": 0.9074,
+    "recall_laxo": 0.8823,
+    "precision_laxo": 0.934,
+    "cer_libre": 0.0931,
+    "n_docs": 30
+   },
+   "es": {
+    "f1_estricto": 0.9097,
+    "recall_estricto": 0.8809,
+    "precision_estricto": 0.9405,
+    "f1_laxo": 0.9327,
+    "recall_laxo": 0.9085,
+    "precision_laxo": 0.9583,
+    "cer_libre": 0.0718,
+    "n_docs": 30
+   },
+   "fr": {
+    "f1_estricto": 0.8354,
+    "recall_estricto": 0.8009,
+    "precision_estricto": 0.8731,
+    "f1_laxo": 0.8778,
+    "recall_laxo": 0.8551,
+    "precision_laxo": 0.9016,
+    "cer_libre": 0.1255,
+    "n_docs": 30
+   },
+   "it": {
+    "f1_estricto": 0.8759,
+    "recall_estricto": 0.8677,
+    "precision_estricto": 0.8843,
+    "f1_laxo": 0.8948,
+    "recall_laxo": 0.8876,
+    "precision_laxo": 0.9022,
+    "cer_libre": 0.1239,
+    "n_docs": 30
+   },
+   "pt": {
+    "f1_estricto": 0.8738,
+    "recall_estricto": 0.8464,
+    "precision_estricto": 0.903,
+    "f1_laxo": 0.9058,
+    "recall_laxo": 0.8859,
+    "precision_laxo": 0.9266,
+    "cer_libre": 0.1053,
+    "n_docs": 30
+   },
+   "s_por_doc_media": 9.71
+  },
+  "rapidocr-v6-medium": {
+   "global": {
+    "f1_estricto": 0.8977,
+    "recall_estricto": 0.8718,
+    "precision_estricto": 0.9252,
+    "f1_laxo": 0.9193,
+    "recall_laxo": 0.8989,
+    "precision_laxo": 0.9407,
+    "cer_libre": 0.0886,
+    "n_docs": 150
+   },
+   "de": {
+    "f1_estricto": 0.9208,
+    "recall_estricto": 0.8921,
+    "precision_estricto": 0.9514,
+    "f1_laxo": 0.9335,
+    "recall_laxo": 0.9086,
+    "precision_laxo": 0.9598,
+    "cer_libre": 0.0666,
+    "n_docs": 30
+   },
+   "es": {
+    "f1_estricto": 0.9251,
+    "recall_estricto": 0.8947,
+    "precision_estricto": 0.9577,
+    "f1_laxo": 0.9458,
+    "recall_laxo": 0.9207,
+    "precision_laxo": 0.9722,
+    "cer_libre": 0.0568,
+    "n_docs": 30
+   },
+   "fr": {
+    "f1_estricto": 0.8639,
+    "recall_estricto": 0.8359,
+    "precision_estricto": 0.8938,
+    "f1_laxo": 0.8967,
+    "recall_laxo": 0.8788,
+    "precision_laxo": 0.9153,
+    "cer_libre": 0.1064,
+    "n_docs": 30
+   },
+   "it": {
+    "f1_estricto": 0.8858,
+    "recall_estricto": 0.8736,
+    "precision_estricto": 0.8983,
+    "f1_laxo": 0.9011,
+    "recall_laxo": 0.8914,
+    "precision_laxo": 0.911,
+    "cer_libre": 0.1173,
+    "n_docs": 30
+   },
+   "pt": {
+    "f1_estricto": 0.8952,
+    "recall_estricto": 0.8615,
+    "precision_estricto": 0.9316,
+    "f1_laxo": 0.9213,
+    "recall_laxo": 0.8935,
+    "precision_laxo": 0.951,
+    "cer_libre": 0.0894,
+    "n_docs": 30
+   },
+   "s_por_doc_media": 6.01
+  },
+  "rapidocr-v6-medium-1600": {
+   "global": {
+    "f1_estricto": 0.8853,
+    "recall_estricto": 0.8509,
+    "precision_estricto": 0.9226,
+    "f1_laxo": 0.9075,
+    "recall_laxo": 0.8782,
+    "precision_laxo": 0.9387,
+    "cer_libre": 0.1074,
+    "n_docs": 150
+   },
+   "de": {
+    "f1_estricto": 0.9079,
+    "recall_estricto": 0.8717,
+    "precision_estricto": 0.9473,
+    "f1_laxo": 0.9221,
+    "recall_laxo": 0.8893,
+    "precision_laxo": 0.9574,
+    "cer_libre": 0.0859,
+    "n_docs": 30
+   },
+   "es": {
+    "f1_estricto": 0.9094,
+    "recall_estricto": 0.8686,
+    "precision_estricto": 0.9543,
+    "f1_laxo": 0.9307,
+    "recall_laxo": 0.8948,
+    "precision_laxo": 0.9696,
+    "cer_libre": 0.081,
+    "n_docs": 30
+   },
+   "fr": {
+    "f1_estricto": 0.8609,
+    "recall_estricto": 0.8288,
+    "precision_estricto": 0.8956,
+    "f1_laxo": 0.8926,
+    "recall_laxo": 0.8705,
+    "precision_laxo": 0.9158,
+    "cer_libre": 0.113,
+    "n_docs": 30
+   },
+   "it": {
+    "f1_estricto": 0.8695,
+    "recall_estricto": 0.8453,
+    "precision_estricto": 0.8951,
+    "f1_laxo": 0.886,
+    "recall_laxo": 0.8641,
+    "precision_laxo": 0.909,
+    "cer_libre": 0.1395,
+    "n_docs": 30
+   },
+   "pt": {
+    "f1_estricto": 0.8837,
+    "recall_estricto": 0.8431,
+    "precision_estricto": 0.9285,
+    "f1_laxo": 0.9108,
+    "recall_laxo": 0.8762,
+    "precision_laxo": 0.9482,
+    "cer_libre": 0.1068,
+    "n_docs": 30
+   },
+   "s_por_doc_media": 15.03
+  },
+  "rapidocr-v5-mobile": {
+   "global": {
+    "f1_estricto": 0.8755,
+    "recall_estricto": 0.8368,
+    "precision_estricto": 0.918,
+    "f1_laxo": 0.9026,
+    "recall_laxo": 0.8666,
+    "precision_laxo": 0.9417,
+    "cer_libre": 0.1206,
+    "n_docs": 150
+   },
+   "de": {
+    "f1_estricto": 0.8983,
+    "recall_estricto": 0.8517,
+    "precision_estricto": 0.9503,
+    "f1_laxo": 0.9151,
+    "recall_laxo": 0.8708,
+    "precision_laxo": 0.9643,
+    "cer_libre": 0.1046,
+    "n_docs": 30
+   },
+   "es": {
+    "f1_estricto": 0.8982,
+    "recall_estricto": 0.8526,
+    "precision_estricto": 0.949,
+    "f1_laxo": 0.9253,
+    "recall_laxo": 0.8823,
+    "precision_laxo": 0.9727,
+    "cer_libre": 0.0905,
+    "n_docs": 30
+   },
+   "fr": {
+    "f1_estricto": 0.8369,
+    "recall_estricto": 0.8037,
+    "precision_estricto": 0.873,
+    "f1_laxo": 0.8651,
+    "recall_laxo": 0.8341,
+    "precision_laxo": 0.8984,
+    "cer_libre": 0.145,
+    "n_docs": 30
+   },
+   "it": {
+    "f1_estricto": 0.8722,
+    "recall_estricto": 0.8435,
+    "precision_estricto": 0.9028,
+    "f1_laxo": 0.8934,
+    "recall_laxo": 0.865,
+    "precision_laxo": 0.9236,
+    "cer_libre": 0.1417,
+    "n_docs": 30
+   },
+   "pt": {
+    "f1_estricto": 0.8721,
+    "recall_estricto": 0.8292,
+    "precision_estricto": 0.9196,
+    "f1_laxo": 0.9096,
+    "recall_laxo": 0.8732,
+    "precision_laxo": 0.9492,
+    "cer_libre": 0.1191,
+    "n_docs": 30
+   },
+   "s_por_doc_media": 5.68
+  },
+  "rapidocr-v5-server": {
+   "global": {
+    "f1_estricto": 0.8916,
+    "recall_estricto": 0.8671,
+    "precision_estricto": 0.9175,
+    "f1_laxo": 0.9179,
+    "recall_laxo": 0.8963,
+    "precision_laxo": 0.9407,
+    "cer_libre": 0.0946,
+    "n_docs": 150
+   },
+   "de": {
+    "f1_estricto": 0.9185,
+    "recall_estricto": 0.8887,
+    "precision_estricto": 0.9503,
+    "f1_laxo": 0.9336,
+    "recall_laxo": 0.9061,
+    "precision_laxo": 0.9627,
+    "cer_libre": 0.0757,
+    "n_docs": 30
+   },
+   "es": {
+    "f1_estricto": 0.9165,
+    "recall_estricto": 0.8845,
+    "precision_estricto": 0.951,
+    "f1_laxo": 0.9422,
+    "recall_laxo": 0.9124,
+    "precision_laxo": 0.974,
+    "cer_libre": 0.0697,
+    "n_docs": 30
+   },
+   "fr": {
+    "f1_estricto": 0.8528,
+    "recall_estricto": 0.8303,
+    "precision_estricto": 0.8765,
+    "f1_laxo": 0.8786,
+    "recall_laxo": 0.8594,
+    "precision_laxo": 0.8986,
+    "cer_libre": 0.1161,
+    "n_docs": 30
+   },
+   "it": {
+    "f1_estricto": 0.8898,
+    "recall_estricto": 0.8817,
+    "precision_estricto": 0.8981,
+    "f1_laxo": 0.9102,
+    "recall_laxo": 0.9025,
+    "precision_laxo": 0.9179,
+    "cer_libre": 0.11,
+    "n_docs": 30
+   },
+   "pt": {
+    "f1_estricto": 0.8813,
+    "recall_estricto": 0.8474,
+    "precision_estricto": 0.918,
+    "f1_laxo": 0.9211,
+    "recall_laxo": 0.8927,
+    "precision_laxo": 0.9513,
+    "cer_libre": 0.1,
+    "n_docs": 30
+   },
+   "s_por_doc_media": 5.58
+  },
+  "docling": {
+   "global": {
+    "f1_estricto": 0.8079,
+    "recall_estricto": 0.8208,
+    "precision_estricto": 0.7955,
+    "f1_laxo": 0.8733,
+    "recall_laxo": 0.8494,
+    "precision_laxo": 0.8986,
+    "cer_libre": 0.2388,
+    "n_docs": 150
+   },
+   "de": {
+    "f1_estricto": 0.8013,
+    "recall_estricto": 0.8397,
+    "precision_estricto": 0.7662,
+    "f1_laxo": 0.8661,
+    "recall_laxo": 0.8567,
+    "precision_laxo": 0.8757,
+    "cer_libre": 0.2608,
+    "n_docs": 30
+   },
+   "es": {
+    "f1_estricto": 0.8431,
+    "recall_estricto": 0.8551,
+    "precision_estricto": 0.8314,
+    "f1_laxo": 0.9077,
+    "recall_laxo": 0.8785,
+    "precision_laxo": 0.9389,
+    "cer_libre": 0.1962,
+    "n_docs": 30
+   },
+   "fr": {
+    "f1_estricto": 0.788,
+    "recall_estricto": 0.7733,
+    "precision_estricto": 0.8033,
+    "f1_laxo": 0.8673,
+    "recall_laxo": 0.8185,
+    "precision_laxo": 0.9224,
+    "cer_libre": 0.2225,
+    "n_docs": 30
+   },
+   "it": {
+    "f1_estricto": 0.8355,
+    "recall_estricto": 0.8608,
+    "precision_estricto": 0.8117,
+    "f1_laxo": 0.8839,
+    "recall_laxo": 0.8762,
+    "precision_laxo": 0.8917,
+    "cer_libre": 0.2045,
+    "n_docs": 30
+   },
+   "pt": {
+    "f1_estricto": 0.761,
+    "recall_estricto": 0.766,
+    "precision_estricto": 0.7561,
+    "f1_laxo": 0.8348,
+    "recall_laxo": 0.8058,
+    "precision_laxo": 0.8659,
+    "cer_libre": 0.3178,
+    "n_docs": 30
+   },
+   "s_por_doc_media": 7.0
+  },
+  "docling-mejor": {
+   "global": {
+    "f1_estricto": 0.8607,
+    "recall_estricto": 0.8118,
+    "precision_estricto": 0.9158,
+    "f1_laxo": 0.8872,
+    "recall_laxo": 0.8439,
+    "precision_laxo": 0.9352,
+    "cer_libre": 0.1445,
+    "n_docs": 150
+   },
+   "de": {
+    "f1_estricto": 0.8793,
+    "recall_estricto": 0.8351,
+    "precision_estricto": 0.9285,
+    "f1_laxo": 0.8953,
+    "recall_laxo": 0.855,
+    "precision_laxo": 0.9397,
+    "cer_libre": 0.1197,
+    "n_docs": 30
+   },
+   "es": {
+    "f1_estricto": 0.8923,
+    "recall_estricto": 0.8458,
+    "precision_estricto": 0.9441,
+    "f1_laxo": 0.9138,
+    "recall_laxo": 0.8716,
+    "precision_laxo": 0.9602,
+    "cer_libre": 0.1098,
+    "n_docs": 30
+   },
+   "fr": {
+    "f1_estricto": 0.8257,
+    "recall_estricto": 0.7665,
+    "precision_estricto": 0.8949,
+    "f1_laxo": 0.8682,
+    "recall_laxo": 0.817,
+    "precision_laxo": 0.9262,
+    "cer_libre": 0.1733,
+    "n_docs": 30
+   },
+   "it": {
+    "f1_estricto": 0.8752,
+    "recall_estricto": 0.8521,
+    "precision_estricto": 0.8997,
+    "f1_laxo": 0.8937,
+    "recall_laxo": 0.8715,
+    "precision_laxo": 0.917,
+    "cer_libre": 0.1439,
+    "n_docs": 30
+   },
+   "pt": {
+    "f1_estricto": 0.8256,
+    "recall_estricto": 0.7525,
+    "precision_estricto": 0.9144,
+    "f1_laxo": 0.8599,
+    "recall_laxo": 0.7953,
+    "precision_laxo": 0.9359,
+    "cer_libre": 0.179,
+    "n_docs": 30
+   },
+   "s_por_doc_media": 5.18
+  },
+  "tesseract": {
+   "global": {
+    "f1_estricto": 0.8059,
+    "recall_estricto": 0.8124,
+    "precision_estricto": 0.7994,
+    "f1_laxo": 0.8444,
+    "recall_laxo": 0.8459,
+    "precision_laxo": 0.843,
+    "cer_libre": 0.1375,
+    "n_docs": 150
+   },
+   "de": {
+    "f1_estricto": 0.8103,
+    "recall_estricto": 0.8232,
+    "precision_estricto": 0.7978,
+    "f1_laxo": 0.8415,
+    "recall_laxo": 0.8411,
+    "precision_laxo": 0.8419,
+    "cer_libre": 0.0818,
+    "n_docs": 30
+   },
+   "es": {
+    "f1_estricto": 0.8661,
+    "recall_estricto": 0.8697,
+    "precision_estricto": 0.8626,
+    "f1_laxo": 0.9068,
+    "recall_laxo": 0.9028,
+    "precision_laxo": 0.9109,
+    "cer_libre": 0.1041,
+    "n_docs": 30
+   },
+   "fr": {
+    "f1_estricto": 0.7233,
+    "recall_estricto": 0.726,
+    "precision_estricto": 0.7205,
+    "f1_laxo": 0.7567,
+    "recall_laxo": 0.7661,
+    "precision_laxo": 0.7474,
+    "cer_libre": 0.2761,
+    "n_docs": 30
+   },
+   "it": {
+    "f1_estricto": 0.8421,
+    "recall_estricto": 0.8633,
+    "precision_estricto": 0.8219,
+    "f1_laxo": 0.8784,
+    "recall_laxo": 0.8903,
+    "precision_laxo": 0.8668,
+    "cer_libre": 0.1206,
+    "n_docs": 30
+   },
+   "pt": {
+    "f1_estricto": 0.7642,
+    "recall_estricto": 0.7574,
+    "precision_estricto": 0.7711,
+    "f1_laxo": 0.8071,
+    "recall_laxo": 0.7972,
+    "precision_laxo": 0.8172,
+    "cer_libre": 0.1358,
+    "n_docs": 30
+   },
+   "s_por_doc_media": 4.92
+  },
+  "tesseract-best": {
+   "global": {
+    "f1_estricto": 0.8072,
+    "recall_estricto": 0.8142,
+    "precision_estricto": 0.8003,
+    "f1_laxo": 0.8451,
+    "recall_laxo": 0.8455,
+    "precision_laxo": 0.8447,
+    "cer_libre": 0.1304,
+    "n_docs": 150
+   },
+   "de": {
+    "f1_estricto": 0.814,
+    "recall_estricto": 0.8246,
+    "precision_estricto": 0.8037,
+    "f1_laxo": 0.8475,
+    "recall_laxo": 0.8441,
+    "precision_laxo": 0.851,
+    "cer_libre": 0.0753,
+    "n_docs": 30
+   },
+   "es": {
+    "f1_estricto": 0.8679,
+    "recall_estricto": 0.8734,
+    "precision_estricto": 0.8626,
+    "f1_laxo": 0.9094,
+    "recall_laxo": 0.9049,
+    "precision_laxo": 0.914,
+    "cer_libre": 0.0993,
+    "n_docs": 30
+   },
+   "fr": {
+    "f1_estricto": 0.7184,
+    "recall_estricto": 0.7261,
+    "precision_estricto": 0.7109,
+    "f1_laxo": 0.7502,
+    "recall_laxo": 0.762,
+    "precision_laxo": 0.7387,
+    "cer_libre": 0.2695,
+    "n_docs": 30
+   },
+   "it": {
+    "f1_estricto": 0.8448,
+    "recall_estricto": 0.8643,
+    "precision_estricto": 0.826,
+    "f1_laxo": 0.8784,
+    "recall_laxo": 0.8868,
+    "precision_laxo": 0.8701,
+    "cer_libre": 0.1128,
+    "n_docs": 30
+   },
+   "pt": {
+    "f1_estricto": 0.767,
+    "recall_estricto": 0.7597,
+    "precision_estricto": 0.7744,
+    "f1_laxo": 0.8086,
+    "recall_laxo": 0.7981,
+    "precision_laxo": 0.8193,
+    "cer_libre": 0.1265,
+    "n_docs": 30
+   },
+   "s_por_doc_media": 6.14
+  }
+ },
+ "deltas_vs_base": {
+  "rapidocr-defecto": {
+   "global": {
+    "f1_estricto": {
+     "delta": -0.0174,
+     "ic95": [
+      -0.0277,
+      -0.0067
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0173,
+     "ic95": [
+      -0.0272,
+      -0.0063
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.037,
+     "ic95": [
+      0.026,
+      0.0484
+     ],
+     "sig": true
+    }
+   },
+   "de": {
+    "f1_estricto": {
+     "delta": -0.0386,
+     "ic95": [
+      -0.062,
+      -0.0182
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0378,
+     "ic95": [
+      -0.0614,
+      -0.0168
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0594,
+     "ic95": [
+      0.031,
+      0.0896
+     ],
+     "sig": true
+    }
+   },
+   "es": {
+    "f1_estricto": {
+     "delta": -0.0178,
+     "ic95": [
+      -0.0316,
+      -0.0052
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0205,
+     "ic95": [
+      -0.0341,
+      -0.0078
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0301,
+     "ic95": [
+      0.0131,
+      0.0484
+     ],
+     "sig": true
+    }
+   },
+   "fr": {
+    "f1_estricto": {
+     "delta": -0.0227,
+     "ic95": [
+      -0.0419,
+      -0.0061
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0065,
+     "ic95": [
+      -0.0272,
+      0.0107
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0185,
+     "ic95": [
+      -0.0048,
+      0.0451
+     ],
+     "sig": false
+    }
+   },
+   "it": {
+    "f1_estricto": {
+     "delta": 0.0003,
+     "ic95": [
+      -0.0219,
+      0.0246
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.0011,
+     "ic95": [
+      -0.0215,
+      0.0223
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0323,
+     "ic95": [
+      0.0128,
+      0.051
+     ],
+     "sig": true
+    }
+   },
+   "pt": {
+    "f1_estricto": {
+     "delta": -0.0203,
+     "ic95": [
+      -0.0461,
+      0.0051
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.0276,
+     "ic95": [
+      -0.0492,
+      -0.0065
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0443,
+     "ic95": [
+      0.0211,
+      0.0698
+     ],
+     "sig": true
+    }
+   }
+  },
+  "rapidocr-v6-medium": {
+   "global": {
+    "f1_estricto": {
+     "delta": 0.0021,
+     "ic95": [
+      -0.0069,
+      0.0114
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.0027,
+     "ic95": [
+      -0.0107,
+      0.0057
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0213,
+     "ic95": [
+      0.0121,
+      0.0306
+     ],
+     "sig": true
+    }
+   },
+   "de": {
+    "f1_estricto": {
+     "delta": -0.0085,
+     "ic95": [
+      -0.0257,
+      0.0052
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.0117,
+     "ic95": [
+      -0.0291,
+      0.0024
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0329,
+     "ic95": [
+      0.0113,
+      0.0593
+     ],
+     "sig": true
+    }
+   },
+   "es": {
+    "f1_estricto": {
+     "delta": -0.0024,
+     "ic95": [
+      -0.0118,
+      0.0072
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.0074,
+     "ic95": [
+      -0.0167,
+      0.0009
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0151,
+     "ic95": [
+      0.0026,
+      0.0286
+     ],
+     "sig": true
+    }
+   },
+   "fr": {
+    "f1_estricto": {
+     "delta": 0.0058,
+     "ic95": [
+      -0.0071,
+      0.0172
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": 0.0124,
+     "ic95": [
+      -0.0017,
+      0.0243
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": -0.0006,
+     "ic95": [
+      -0.0169,
+      0.0165
+     ],
+     "sig": false
+    }
+   },
+   "it": {
+    "f1_estricto": {
+     "delta": 0.0102,
+     "ic95": [
+      -0.0102,
+      0.031
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": 0.0052,
+     "ic95": [
+      -0.0162,
+      0.0266
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0257,
+     "ic95": [
+      0.0093,
+      0.0428
+     ],
+     "sig": true
+    }
+   },
+   "pt": {
+    "f1_estricto": {
+     "delta": 0.0011,
+     "ic95": [
+      -0.0229,
+      0.0271
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.0121,
+     "ic95": [
+      -0.0274,
+      0.0023
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0284,
+     "ic95": [
+      0.0021,
+      0.0546
+     ],
+     "sig": true
+    }
+   }
+  },
+  "rapidocr-v6-medium-1600": {
+   "global": {
+    "f1_estricto": {
+     "delta": -0.0103,
+     "ic95": [
+      -0.0204,
+      -0.0005
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0145,
+     "ic95": [
+      -0.024,
+      -0.0054
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0401,
+     "ic95": [
+      0.029,
+      0.0514
+     ],
+     "sig": true
+    }
+   },
+   "de": {
+    "f1_estricto": {
+     "delta": -0.0214,
+     "ic95": [
+      -0.0422,
+      -0.0044
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0231,
+     "ic95": [
+      -0.0443,
+      -0.0062
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0522,
+     "ic95": [
+      0.0278,
+      0.0819
+     ],
+     "sig": true
+    }
+   },
+   "es": {
+    "f1_estricto": {
+     "delta": -0.0181,
+     "ic95": [
+      -0.0322,
+      -0.0045
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0225,
+     "ic95": [
+      -0.0379,
+      -0.0091
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0393,
+     "ic95": [
+      0.0199,
+      0.0621
+     ],
+     "sig": true
+    }
+   },
+   "fr": {
+    "f1_estricto": {
+     "delta": 0.0028,
+     "ic95": [
+      -0.0098,
+      0.0128
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": 0.0083,
+     "ic95": [
+      -0.0062,
+      0.0201
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.006,
+     "ic95": [
+      -0.0133,
+      0.024
+     ],
+     "sig": false
+    }
+   },
+   "it": {
+    "f1_estricto": {
+     "delta": -0.0061,
+     "ic95": [
+      -0.0262,
+      0.0169
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.0099,
+     "ic95": [
+      -0.0309,
+      0.0133
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0479,
+     "ic95": [
+      0.0252,
+      0.0702
+     ],
+     "sig": true
+    }
+   },
+   "pt": {
+    "f1_estricto": {
+     "delta": -0.0104,
+     "ic95": [
+      -0.0345,
+      0.015
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.0226,
+     "ic95": [
+      -0.0395,
+      -0.0076
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0458,
+     "ic95": [
+      0.0169,
+      0.076
+     ],
+     "sig": true
+    }
+   }
+  },
+  "rapidocr-v5-mobile": {
+   "global": {
+    "f1_estricto": {
+     "delta": -0.0201,
+     "ic95": [
+      -0.0297,
+      -0.0091
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0194,
+     "ic95": [
+      -0.029,
+      -0.0086
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0533,
+     "ic95": [
+      0.0407,
+      0.066
+     ],
+     "sig": true
+    }
+   },
+   "de": {
+    "f1_estricto": {
+     "delta": -0.031,
+     "ic95": [
+      -0.0466,
+      -0.0151
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0301,
+     "ic95": [
+      -0.0475,
+      -0.0126
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0709,
+     "ic95": [
+      0.042,
+      0.099
+     ],
+     "sig": true
+    }
+   },
+   "es": {
+    "f1_estricto": {
+     "delta": -0.0293,
+     "ic95": [
+      -0.0478,
+      -0.0117
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0279,
+     "ic95": [
+      -0.0462,
+      -0.0104
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0488,
+     "ic95": [
+      0.0225,
+      0.0762
+     ],
+     "sig": true
+    }
+   },
+   "fr": {
+    "f1_estricto": {
+     "delta": -0.0212,
+     "ic95": [
+      -0.0335,
+      -0.009
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0192,
+     "ic95": [
+      -0.031,
+      -0.0075
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.038,
+     "ic95": [
+      0.0188,
+      0.0575
+     ],
+     "sig": true
+    }
+   },
+   "it": {
+    "f1_estricto": {
+     "delta": -0.0034,
+     "ic95": [
+      -0.028,
+      0.0218
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.0025,
+     "ic95": [
+      -0.0272,
+      0.0223
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0501,
+     "ic95": [
+      0.0256,
+      0.0788
+     ],
+     "sig": true
+    }
+   },
+   "pt": {
+    "f1_estricto": {
+     "delta": -0.022,
+     "ic95": [
+      -0.0431,
+      -0.0016
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0238,
+     "ic95": [
+      -0.045,
+      -0.0027
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0581,
+     "ic95": [
+      0.028,
+      0.0941
+     ],
+     "sig": true
+    }
+   }
+  },
+  "rapidocr-v5-server": {
+   "global": {
+    "f1_estricto": {
+     "delta": -0.004,
+     "ic95": [
+      -0.0123,
+      0.0046
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.0041,
+     "ic95": [
+      -0.0123,
+      0.0046
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0273,
+     "ic95": [
+      0.0182,
+      0.0372
+     ],
+     "sig": true
+    }
+   },
+   "de": {
+    "f1_estricto": {
+     "delta": -0.0108,
+     "ic95": [
+      -0.0226,
+      -0.0013
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0116,
+     "ic95": [
+      -0.0235,
+      -0.0022
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.042,
+     "ic95": [
+      0.0226,
+      0.063
+     ],
+     "sig": true
+    }
+   },
+   "es": {
+    "f1_estricto": {
+     "delta": -0.011,
+     "ic95": [
+      -0.0249,
+      0.0016
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.011,
+     "ic95": [
+      -0.025,
+      0.002
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.028,
+     "ic95": [
+      0.007,
+      0.0544
+     ],
+     "sig": true
+    }
+   },
+   "fr": {
+    "f1_estricto": {
+     "delta": -0.0053,
+     "ic95": [
+      -0.0151,
+      0.0048
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.0057,
+     "ic95": [
+      -0.0148,
+      0.0045
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0091,
+     "ic95": [
+      -0.0051,
+      0.0212
+     ],
+     "sig": false
+    }
+   },
+   "it": {
+    "f1_estricto": {
+     "delta": 0.0142,
+     "ic95": [
+      -0.0068,
+      0.0355
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": 0.0143,
+     "ic95": [
+      -0.0067,
+      0.0349
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0184,
+     "ic95": [
+      -0.0018,
+      0.0383
+     ],
+     "sig": false
+    }
+   },
+   "pt": {
+    "f1_estricto": {
+     "delta": -0.0128,
+     "ic95": [
+      -0.0277,
+      0.0044
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.0123,
+     "ic95": [
+      -0.028,
+      0.006
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.039,
+     "ic95": [
+      0.0182,
+      0.0606
+     ],
+     "sig": true
+    }
+   }
+  },
+  "docling": {
+   "global": {
+    "f1_estricto": {
+     "delta": -0.0877,
+     "ic95": [
+      -0.1165,
+      -0.0658
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0487,
+     "ic95": [
+      -0.0722,
+      -0.0291
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.1715,
+     "ic95": [
+      0.125,
+      0.2367
+     ],
+     "sig": true
+    }
+   },
+   "de": {
+    "f1_estricto": {
+     "delta": -0.128,
+     "ic95": [
+      -0.187,
+      -0.0827
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0791,
+     "ic95": [
+      -0.1303,
+      -0.0413
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.2271,
+     "ic95": [
+      0.1304,
+      0.381
+     ],
+     "sig": true
+    }
+   },
+   "es": {
+    "f1_estricto": {
+     "delta": -0.0844,
+     "ic95": [
+      -0.11,
+      -0.0622
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0455,
+     "ic95": [
+      -0.0662,
+      -0.0291
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.1545,
+     "ic95": [
+      0.0999,
+      0.2321
+     ],
+     "sig": true
+    }
+   },
+   "fr": {
+    "f1_estricto": {
+     "delta": -0.0701,
+     "ic95": [
+      -0.0902,
+      -0.0481
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.017,
+     "ic95": [
+      -0.0381,
+      0.0025
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.1155,
+     "ic95": [
+      0.0773,
+      0.1633
+     ],
+     "sig": true
+    }
+   },
+   "it": {
+    "f1_estricto": {
+     "delta": -0.0401,
+     "ic95": [
+      -0.0879,
+      -0.0005
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.012,
+     "ic95": [
+      -0.0455,
+      0.0173
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.1129,
+     "ic95": [
+      0.0549,
+      0.1976
+     ],
+     "sig": true
+    }
+   },
+   "pt": {
+    "f1_estricto": {
+     "delta": -0.1331,
+     "ic95": [
+      -0.2137,
+      -0.0723
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0986,
+     "ic95": [
+      -0.1767,
+      -0.0384
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.2568,
+     "ic95": [
+      0.1079,
+      0.4826
+     ],
+     "sig": true
+    }
+   }
+  },
+  "docling-mejor": {
+   "global": {
+    "f1_estricto": {
+     "delta": -0.0349,
+     "ic95": [
+      -0.0509,
+      -0.0219
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0348,
+     "ic95": [
+      -0.0512,
+      -0.0214
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0772,
+     "ic95": [
+      0.0588,
+      0.1005
+     ],
+     "sig": true
+    }
+   },
+   "de": {
+    "f1_estricto": {
+     "delta": -0.05,
+     "ic95": [
+      -0.0695,
+      -0.0301
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0499,
+     "ic95": [
+      -0.0699,
+      -0.0298
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.086,
+     "ic95": [
+      0.0611,
+      0.1116
+     ],
+     "sig": true
+    }
+   },
+   "es": {
+    "f1_estricto": {
+     "delta": -0.0352,
+     "ic95": [
+      -0.0503,
+      -0.0218
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0394,
+     "ic95": [
+      -0.0551,
+      -0.0257
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0681,
+     "ic95": [
+      0.0472,
+      0.0911
+     ],
+     "sig": true
+    }
+   },
+   "fr": {
+    "f1_estricto": {
+     "delta": -0.0324,
+     "ic95": [
+      -0.0514,
+      -0.0133
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0161,
+     "ic95": [
+      -0.037,
+      0.0037
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0663,
+     "ic95": [
+      0.0374,
+      0.0963
+     ],
+     "sig": true
+    }
+   },
+   "it": {
+    "f1_estricto": {
+     "delta": -0.0004,
+     "ic95": [
+      -0.0256,
+      0.0253
+     ],
+     "sig": false
+    },
+    "f1_laxo": {
+     "delta": -0.0022,
+     "ic95": [
+      -0.0269,
+      0.0214
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0523,
+     "ic95": [
+      0.0247,
+      0.086
+     ],
+     "sig": true
+    }
+   },
+   "pt": {
+    "f1_estricto": {
+     "delta": -0.0685,
+     "ic95": [
+      -0.1225,
+      -0.0278
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0735,
+     "ic95": [
+      -0.1301,
+      -0.031
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.118,
+     "ic95": [
+      0.0483,
+      0.2033
+     ],
+     "sig": true
+    }
+   }
+  },
+  "tesseract": {
+   "global": {
+    "f1_estricto": {
+     "delta": -0.0897,
+     "ic95": [
+      -0.1044,
+      -0.0751
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0776,
+     "ic95": [
+      -0.0913,
+      -0.0637
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0702,
+     "ic95": [
+      0.0544,
+      0.0901
+     ],
+     "sig": true
+    }
+   },
+   "de": {
+    "f1_estricto": {
+     "delta": -0.119,
+     "ic95": [
+      -0.152,
+      -0.0929
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.1037,
+     "ic95": [
+      -0.1292,
+      -0.0832
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0481,
+     "ic95": [
+      0.0276,
+      0.0733
+     ],
+     "sig": true
+    }
+   },
+   "es": {
+    "f1_estricto": {
+     "delta": -0.0614,
+     "ic95": [
+      -0.0789,
+      -0.0457
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0464,
+     "ic95": [
+      -0.0624,
+      -0.0331
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0624,
+     "ic95": [
+      0.0443,
+      0.0812
+     ],
+     "sig": true
+    }
+   },
+   "fr": {
+    "f1_estricto": {
+     "delta": -0.1348,
+     "ic95": [
+      -0.1642,
+      -0.1091
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.1276,
+     "ic95": [
+      -0.1572,
+      -0.1017
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.1691,
+     "ic95": [
+      0.1115,
+      0.2358
+     ],
+     "sig": true
+    }
+   },
+   "it": {
+    "f1_estricto": {
+     "delta": -0.0335,
+     "ic95": [
+      -0.0614,
+      -0.0069
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0175,
+     "ic95": [
+      -0.0425,
+      0.0063
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.029,
+     "ic95": [
+      0.0067,
+      0.057
+     ],
+     "sig": true
+    }
+   },
+   "pt": {
+    "f1_estricto": {
+     "delta": -0.1299,
+     "ic95": [
+      -0.1603,
+      -0.1032
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.1263,
+     "ic95": [
+      -0.1499,
+      -0.103
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0748,
+     "ic95": [
+      0.0437,
+      0.1169
+     ],
+     "sig": true
+    }
+   }
+  },
+  "tesseract-best": {
+   "global": {
+    "f1_estricto": {
+     "delta": -0.0884,
+     "ic95": [
+      -0.1028,
+      -0.0748
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0769,
+     "ic95": [
+      -0.091,
+      -0.0631
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0631,
+     "ic95": [
+      0.0482,
+      0.0824
+     ],
+     "sig": true
+    }
+   },
+   "de": {
+    "f1_estricto": {
+     "delta": -0.1153,
+     "ic95": [
+      -0.1496,
+      -0.0888
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0977,
+     "ic95": [
+      -0.124,
+      -0.0766
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0416,
+     "ic95": [
+      0.0212,
+      0.0668
+     ],
+     "sig": true
+    }
+   },
+   "es": {
+    "f1_estricto": {
+     "delta": -0.0596,
+     "ic95": [
+      -0.0744,
+      -0.046
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0438,
+     "ic95": [
+      -0.0568,
+      -0.0316
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0576,
+     "ic95": [
+      0.0402,
+      0.0773
+     ],
+     "sig": true
+    }
+   },
+   "fr": {
+    "f1_estricto": {
+     "delta": -0.1397,
+     "ic95": [
+      -0.165,
+      -0.1165
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.1341,
+     "ic95": [
+      -0.1603,
+      -0.1104
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.1625,
+     "ic95": [
+      0.1042,
+      0.2326
+     ],
+     "sig": true
+    }
+   },
+   "it": {
+    "f1_estricto": {
+     "delta": -0.0308,
+     "ic95": [
+      -0.0576,
+      -0.0054
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.0175,
+     "ic95": [
+      -0.0412,
+      0.0052
+     ],
+     "sig": false
+    },
+    "cer_libre": {
+     "delta": 0.0212,
+     "ic95": [
+      0.0024,
+      0.0458
+     ],
+     "sig": true
+    }
+   },
+   "pt": {
+    "f1_estricto": {
+     "delta": -0.1271,
+     "ic95": [
+      -0.1556,
+      -0.1021
+     ],
+     "sig": true
+    },
+    "f1_laxo": {
+     "delta": -0.1248,
+     "ic95": [
+      -0.1482,
+      -0.1026
+     ],
+     "sig": true
+    },
+    "cer_libre": {
+     "delta": 0.0655,
+     "ic95": [
+      0.0357,
+      0.1085
+     ],
+     "sig": true
+    }
+   }
+  }
+ },
+ "base": "equilibrado"
+}

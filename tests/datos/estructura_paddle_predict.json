@@ -1,0 +1,276 @@
+{
+  "paddleocr_version": "3.6.0",
+  "n_textos_detectados": 3,
+  "resultado": {
+    "tipo": "list",
+    "n": 1,
+    "elem": {
+      "tipo": "OCRResult",
+      "es_dict": true,
+      "claves": {
+        "input_path": {
+          "tipo": "str"
+        },
+        "page_index": {
+          "tipo": "NoneType"
+        },
+        "doc_preprocessor_res": {
+          "tipo": "dict",
+          "es_dict": true,
+          "claves": {
+            "output_img": {
+              "tipo": "ndarray",
+              "dtype": "uint8",
+              "ndim": 3,
+              "forma_posterior": [
+                1400,
+                3
+              ]
+            }
+          }
+        },
+        "dt_polys": {
+          "tipo": "list",
+          "n": 3,
+          "elem": {
+            "tipo": "ndarray",
+            "dtype": "int16",
+            "ndim": 2,
+            "forma_posterior": [
+              2
+            ]
+          }
+        },
+        "model_settings": {
+          "tipo": "dict",
+          "es_dict": true,
+          "claves": {
+            "use_doc_preprocessor": {
+              "tipo": "bool"
+            },
+            "use_textline_orientation": {
+              "tipo": "bool"
+            }
+          }
+        },
+        "text_det_params": {
+          "tipo": "dict",
+          "es_dict": true,
+          "claves": {
+            "limit_side_len": {
+              "tipo": "int"
+            },
+            "limit_type": {
+              "tipo": "str"
+            },
+            "thresh": {
+              "tipo": "float"
+            },
+            "max_side_limit": {
+              "tipo": "int"
+            },
+            "box_thresh": {
+              "tipo": "float"
+            },
+            "unclip_ratio": {
+              "tipo": "float"
+            }
+          }
+        },
+        "text_type": {
+          "tipo": "str"
+        },
+        "text_rec_score_thresh": {
+          "tipo": "float"
+        },
+        "return_word_box": {
+          "tipo": "bool"
+        },
+        "rec_texts": {
+          "tipo": "list",
+          "n": 3,
+          "elem": {
+            "tipo": "str"
+          }
+        },
+        "rec_scores": {
+          "tipo": "list",
+          "n": 3,
+          "elem": {
+            "tipo": "float"
+          }
+        },
+        "rec_polys": {
+          "tipo": "list",
+          "n": 3,
+          "elem": {
+            "tipo": "ndarray",
+            "dtype": "int16",
+            "ndim": 2,
+            "forma_posterior": [
+              2
+            ]
+          }
+        },
+        "vis_fonts": {
+          "tipo": "list",
+          "n": 3,
+          "elem": {
+            "tipo": "Font"
+          }
+        },
+        "textline_orientation_angles": {
+          "tipo": "list",
+          "n": 3,
+          "elem": {
+            "tipo": "int"
+          }
+        },
+        "rec_boxes": {
+          "tipo": "ndarray",
+          "dtype": "int16",
+          "ndim": 2,
+          "forma_posterior": [
+            4
+          ]
+        }
+      }
+    }
+  },
+  "resultado_ocr": {
+    "tipo": "list",
+    "n": 1,
+    "elem": {
+      "tipo": "OCRResult",
+      "es_dict": true,
+      "claves": {
+        "input_path": {
+          "tipo": "str"
+        },
+        "page_index": {
+          "tipo": "NoneType"
+        },
+        "doc_preprocessor_res": {
+          "tipo": "dict",
+          "es_dict": true,
+          "claves": {
+            "output_img": {
+              "tipo": "ndarray",
+              "dtype": "uint8",
+              "ndim": 3,
+              "forma_posterior": [
+                1400,
+                3
+              ]
+            }
+          }
+        },
+        "dt_polys": {
+          "tipo": "list",
+          "n": 3,
+          "elem": {
+            "tipo": "ndarray",
+            "dtype": "int16",
+            "ndim": 2,
+            "forma_posterior": [
+              2
+            ]
+          }
+        },
+        "model_settings": {
+          "tipo": "dict",
+          "es_dict": true,
+          "claves": {
+            "use_doc_preprocessor": {
+              "tipo": "bool"
+            },
+            "use_textline_orientation": {
+              "tipo": "bool"
+            }
+          }
+        },
+        "text_det_params": {
+          "tipo": "dict",
+          "es_dict": true,
+          "claves": {
+            "limit_side_len": {
+              "tipo": "int"
+            },
+            "limit_type": {
+              "tipo": "str"
+            },
+            "thresh": {
+              "tipo": "float"
+            },
+            "max_side_limit": {
+              "tipo": "int"
+            },
+            "box_thresh": {
+              "tipo": "float"
+            },
+            "unclip_ratio": {
+              "tipo": "float"
+            }
+          }
+        },
+        "text_type": {
+          "tipo": "str"
+        },
+        "text_rec_score_thresh": {
+          "tipo": "float"
+        },
+        "return_word_box": {
+          "tipo": "bool"
+        },
+        "rec_texts": {
+          "tipo": "list",
+          "n": 3,
+          "elem": {
+            "tipo": "str"
+          }
+        },
+        "rec_scores": {
+          "tipo": "list",
+          "n": 3,
+          "elem": {
+            "tipo": "float"
+          }
+        },
+        "rec_polys": {
+          "tipo": "list",
+          "n": 3,
+          "elem": {
+            "tipo": "ndarray",
+            "dtype": "int16",
+            "ndim": 2,
+            "forma_posterior": [
+              2
+            ]
+          }
+        },
+        "vis_fonts": {
+          "tipo": "list",
+          "n": 3,
+          "elem": {
+            "tipo": "Font"
+          }
+        },
+        "textline_orientation_angles": {
+          "tipo": "list",
+          "n": 3,
+          "elem": {
+            "tipo": "int"
+          }
+        },
+        "rec_boxes": {
+          "tipo": "ndarray",
+          "dtype": "int16",
+          "ndim": 2,
+          "forma_posterior": [
+            4
+          ]
+        }
+      }
+    }
+  }
+}

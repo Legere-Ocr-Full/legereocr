@@ -1,0 +1,22 @@
+# Imagen de PaddleOCR 3.x para la batería de entrada hostil (comparativa de seguridad).
+# La red solo se usa aquí, al construir: dependencias fijadas (pip freeze del venv de la
+# comparativa, con doc-parser y onnxruntime) y los modelos por defecto precargados.
+# Motor engine="onnxruntime" como en la comparativa: paddlepaddle 3.3.1 nativo con oneDNN falla en
+# Linux (ConvertPirAttribute2RuntimeAttribute, docs/COMPARATIVA-PADDLEOCR.md).
+# Las corridas van con --network none --read-only (ver orquestar.sh).
+FROM python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+ENV PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY requisitos_paddle.txt /opt/req/
+RUN pip install -r /opt/req/requisitos_paddle.txt \
+    && PIP_CONSTRAINT=/opt/req/requisitos_paddle.txt pip install "paddleocr[doc-parser]==3.7.0" \
+    && pip freeze > /opt/req/freeze_imagen.txt
+ENV PADDLE_PDX_CACHE_HOME=/opt/pdx
+COPY precargar_paddle.py /app/
+RUN python -I /app/precargar_paddle.py && find /opt/pdx -maxdepth 1 -mindepth 1 ! -name official_models -exec rm -rf {} +
+COPY correr_uno.py trabajador.py /app/
+RUN useradd --create-home --uid 10001 bateria
+USER bateria
+ENV HOME=/tmp/home PADDLE_PDX_CACHE_HOME=/tmp/pdx
+ENTRYPOINT ["python", "-I", "/app/correr_uno.py"]

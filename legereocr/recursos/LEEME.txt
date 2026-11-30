@@ -1,0 +1,23 @@
+pdf.ttf — fuente TrueType "glyphless" (GlyphLessFont) del proyecto Tesseract OCR.
+
+Procedencia
+-----------
+Origen:    https://github.com/tesseract-ocr/tesseract/raw/main/tessdata/pdf.ttf
+Proyecto:  tesseract-ocr/tesseract (https://github.com/tesseract-ocr/tesseract)
+Descarga:  2026-06-09
+Tamaño:    572 bytes
+SHA-256:   c7845420925a23d88ed830a63957b8af85a66a8daf8d9fc90e843673b2ef1a59
+
+Licencia
+--------
+Apache License 2.0 (la misma del proyecto Tesseract):
+https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE
+Redistribuible en proyectos con licencia permisiva (decisión registrada en
+docs/DISENO.md).
+
+Uso en LegereOcr
+----------------
+La usa legereocr/salidas/pdf_buscable.py como fuente embebida (FontFile2) de la
+capa de texto invisible del PDF buscable: todos los CID se mapean al glifo 1
+(vacío), con aspecto 2:1 (ancho por defecto DW=500 sobre em de 1000), de modo
+que el texto sea seleccionable y extraíble pero no pinte ningún trazo.

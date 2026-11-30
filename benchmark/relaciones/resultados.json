@@ -1,0 +1,45 @@
+{
+ "semilla": 42,
+ "formulario": {
+  "paginas": 10,
+  "tp": 120,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "parrafos": 10,
+  "parrafos_ok": 10,
+  "titulos": 10,
+  "titulos_ok": 10,
+  "detalle_fp": [],
+  "detalle_fn": []
+ },
+ "multicolumna": {
+  "paginas": 5,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0,
+  "precision": null,
+  "recall": null,
+  "parrafos": 27,
+  "parrafos_ok": 25,
+  "titulos": 5,
+  "titulos_ok": 5,
+  "detalle_fp": [],
+  "detalle_fn": []
+ },
+ "mixta": {
+  "paginas": 5,
+  "tp": 20,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "parrafos": 10,
+  "parrafos_ok": 10,
+  "titulos": 5,
+  "titulos_ok": 5,
+  "detalle_fp": [],
+  "detalle_fn": []
+ }
+}

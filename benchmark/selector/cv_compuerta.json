@@ -1,0 +1,38 @@
+{
+ "alt": "max_ant",
+ "defecto": 0.0446,
+ "cv_cer": [
+  0.0445,
+  0.0004
+ ],
+ "cv_fraccion_que_paga_variante": 0.184,
+ "elecciones_en_entrenamiento": {
+  "('menos_prop_baja', 0.5, 0.0)": 33,
+  "('confianza_media', 0.5, 0.0)": 7,
+  "('calibrada', 0.3, 0.0)": 4,
+  "('menos_dudosas', 0.5, 0.0)": 3,
+  "('conf_p10', 0.1, 0.0)": 2,
+  "('conf_p10', 0.05, 0.0)": 1
+ },
+ "auc_gana>0.01": {
+  "confianza_media": 0.804,
+  "conf_p10": 0.665,
+  "menos_dudosas": 0.682,
+  "menos_prop_baja": 0.799,
+  "calibrada": 0.745,
+  "pocos_chars": 0.517
+ },
+ "n_pos": 12,
+ "auc_ganancia_oraculo>0.05": {
+  "confianza_media": 0.862,
+  "conf_p10": 0.801,
+  "menos_dudosas": 0.804,
+  "menos_prop_baja": 0.868,
+  "calibrada": 0.827,
+  "pocos_chars": 0.578
+ },
+ "n_gran": 4,
+ "fijo_confianza_media_frac0.1_m0": 0.0448,
+ "fijo_confianza_media_frac0.2_m0": 0.0447,
+ "fijo_confianza_media_frac0.3_m0": 0.0446
+}

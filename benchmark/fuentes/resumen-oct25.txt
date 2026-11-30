@@ -1,0 +1,88 @@
+
+== TODO (204 paginas)
+ h1: top1 0.534 top3 0.770 | equiv top1 0.686 top3 0.824 | familia top1 0.623 top3 0.819 | clase 0.971 | estilo 0.740
+ h2: top1 0.667 top3 0.770 | equiv top1 0.760 top3 0.819 | familia top1 0.681 top3 0.799 | clase 0.966 | estilo 0.941
+ fin: top1 0.735 top3 0.863 | equiv top1 0.828 top3 0.892 | familia top1 0.760 top3 0.877 | clase 0.990 | estilo 0.946
+ ancho identificada: |err| medio 0.90%  p90 1.99%  >+2% 3.6%
+ ancho hoy (clase real): |err| medio 1.78%  p90 3.84%  >+2% 18.0% | clase identificada: |err| medio 1.77%  p90 3.84%  >+2% 18.1%
+ costo: H1 10.5 ms, H1+H2 1.59 s/pag
+
+== paquete (160 paginas)
+ h1: top1 0.600 top3 0.838 | equiv top1 0.756 top3 0.881 | familia top1 0.694 top3 0.894 | clase 0.975 | estilo 0.769
+ h2: top1 0.812 top3 0.887 | equiv top1 0.856 top3 0.919 | familia top1 0.825 top3 0.919 | clase 0.981 | estilo 0.969
+ fin: top1 0.869 top3 0.963 | equiv top1 0.919 top3 0.975 | familia top1 0.887 top3 0.975 | clase 0.994 | estilo 0.975
+ ancho identificada: |err| medio 0.82%  p90 1.86%  >+2% 4.4%
+ ancho hoy (clase real): |err| medio 1.81%  p90 3.86%  >+2% 21.0% | clase identificada: |err| medio 1.81%  p90 3.86%  >+2% 21.1%
+ costo: H1 10.8 ms, H1+H2 1.62 s/pag
+
+== sistema (44 paginas)
+ h1: top1 0.295 top3 0.523 | equiv top1 0.432 top3 0.614 | familia top1 0.364 top3 0.545 | clase 0.955 | estilo 0.636
+ h2: top1 0.136 top3 0.341 | equiv top1 0.409 top3 0.455 | familia top1 0.159 top3 0.364 | clase 0.909 | estilo 0.841
+ fin: top1 0.250 top3 0.500 | equiv top1 0.500 top3 0.591 | familia top1 0.295 top3 0.523 | clase 0.977 | estilo 0.841
+ ancho identificada: |err| medio 1.18%  p90 2.99%  >+2% 1.0%
+ ancho hoy (clase real): |err| medio 1.67%  p90 3.76%  >+2% 7.1% | clase identificada: |err| medio 1.65%  p90 3.76%  >+2% 7.1%
+ costo: H1 9.3 ms, H1+H2 1.48 s/pag
+
+== tickets (22 paginas)
+ h1: top1 0.136 top3 0.364 | equiv top1 0.591 top3 0.636 | familia top1 0.364 top3 0.500 | clase 1.000 | estilo 0.364
+ h2: top1 0.682 top3 0.682 | equiv top1 0.864 top3 0.909 | familia top1 0.682 top3 0.727 | clase 1.000 | estilo 0.955
+ fin: top1 0.636 top3 0.727 | equiv top1 0.864 top3 0.909 | familia top1 0.682 top3 0.773 | clase 1.000 | estilo 0.909
+ ancho identificada: |err| medio 0.84%  p90 1.45%  >+2% 2.6%
+ ancho hoy (clase real): |err| medio 0.89%  p90 1.86%  >+2% 1.9% | clase identificada: |err| medio 0.89%  p90 1.86%  >+2% 1.9%
+ costo: H1 8.1 ms, H1+H2 1.32 s/pag
+
+== cond 150dpi_jpeg (51 paginas)
+ h1: top1 0.510 top3 0.667 | equiv top1 0.667 top3 0.745 | familia top1 0.569 top3 0.765 | clase 0.961 | estilo 0.706
+ h2: top1 0.627 top3 0.706 | equiv top1 0.765 top3 0.784 | familia top1 0.667 top3 0.765 | clase 1.000 | estilo 0.922
+ fin: top1 0.667 top3 0.804 | equiv top1 0.784 top3 0.824 | familia top1 0.686 top3 0.843 | clase 1.000 | estilo 0.941
+ ancho identificada: |err| medio 1.15%  p90 2.65%  >+2% 4.2%
+ ancho hoy (clase real): |err| medio 2.05%  p90 4.24%  >+2% 16.9% | clase identificada: |err| medio 2.05%  p90 4.24%  >+2% 16.9%
+ costo: H1 11.8 ms, H1+H2 1.47 s/pag
+
+== cond 200dpi_blur (51 paginas)
+ h1: top1 0.529 top3 0.843 | equiv top1 0.647 top3 0.882 | familia top1 0.588 top3 0.843 | clase 1.000 | estilo 0.824
+ h2: top1 0.725 top3 0.843 | equiv top1 0.784 top3 0.863 | familia top1 0.745 top3 0.863 | clase 0.980 | estilo 0.941
+ fin: top1 0.804 top3 0.882 | equiv top1 0.863 top3 0.902 | familia top1 0.824 top3 0.882 | clase 1.000 | estilo 0.941
+ ancho identificada: |err| medio 0.86%  p90 1.61%  >+2% 2.7%
+ ancho hoy (clase real): |err| medio 1.64%  p90 3.51%  >+2% 12.7% | clase identificada: |err| medio 1.64%  p90 3.51%  >+2% 12.7%
+ costo: H1 10.1 ms, H1+H2 1.60 s/pag
+
+== cond 300dpi_ruido (51 paginas)
+ h1: top1 0.745 top3 0.882 | equiv top1 0.882 top3 0.902 | familia top1 0.804 top3 0.882 | clase 0.980 | estilo 0.824
+ h2: top1 0.745 top3 0.843 | equiv top1 0.804 top3 0.863 | familia top1 0.745 top3 0.843 | clase 0.941 | estilo 0.980
+ fin: top1 0.843 top3 0.922 | equiv top1 0.902 top3 0.941 | familia top1 0.843 top3 0.922 | clase 0.980 | estilo 0.980
+ ancho identificada: |err| medio 0.56%  p90 1.55%  >+2% 1.8%
+ ancho hoy (clase real): |err| medio 1.37%  p90 3.04%  >+2% 18.1% | clase identificada: |err| medio 1.36%  p90 2.99%  >+2% 18.1%
+ costo: H1 11.5 ms, H1+H2 1.83 s/pag
+
+== cond foto_persp (51 paginas)
+ h1: top1 0.353 top3 0.686 | equiv top1 0.549 top3 0.765 | familia top1 0.529 top3 0.784 | clase 0.941 | estilo 0.608
+ h2: top1 0.569 top3 0.686 | equiv top1 0.686 top3 0.765 | familia top1 0.569 top3 0.725 | clase 0.941 | estilo 0.922
+ fin: top1 0.627 top3 0.843 | equiv top1 0.765 top3 0.902 | familia top1 0.686 top3 0.863 | clase 0.980 | estilo 0.922
+ ancho identificada: |err| medio 1.04%  p90 2.10%  >+2% 5.9%
+ ancho hoy (clase real): |err| medio 2.04%  p90 4.33%  >+2% 24.2% | clase identificada: |err| medio 2.04%  p90 4.33%  >+2% 24.5%
+ costo: H1 8.7 ms, H1+H2 1.46 s/pag
+
+== clase serif (82 paginas)
+ h1: top1 0.659 top3 0.854 | equiv top1 0.744 top3 0.854 | familia top1 0.695 top3 0.866 | clase 0.951 | estilo 0.841
+ h2: top1 0.622 top3 0.768 | equiv top1 0.683 top3 0.768 | familia top1 0.622 top3 0.793 | clase 0.939 | estilo 0.951
+ fin: top1 0.756 top3 0.878 | equiv top1 0.817 top3 0.878 | familia top1 0.756 top3 0.890 | clase 0.976 | estilo 0.976
+ ancho identificada: |err| medio 1.04%  p90 2.29%  >+2% 6.7%
+ ancho hoy (clase real): |err| medio 2.03%  p90 4.12%  >+2% 23.6% | clase identificada: |err| medio 2.02%  p90 4.12%  >+2% 23.8%
+ costo: H1 10.9 ms, H1+H2 1.84 s/pag
+
+== clase sans (78 paginas)
+ h1: top1 0.564 top3 0.833 | equiv top1 0.615 top3 0.833 | familia top1 0.641 top3 0.872 | clase 0.974 | estilo 0.821
+ h2: top1 0.705 top3 0.795 | equiv top1 0.769 top3 0.821 | familia top1 0.731 top3 0.821 | clase 0.974 | estilo 0.949
+ fin: top1 0.744 top3 0.897 | equiv top1 0.808 top3 0.897 | familia top1 0.782 top3 0.910 | clase 1.000 | estilo 0.949
+ ancho identificada: |err| medio 0.87%  p90 1.86%  >+2% 1.7%
+ ancho hoy (clase real): |err| medio 1.97%  p90 4.11%  >+2% 19.1% | clase identificada: |err| medio 1.97%  p90 4.11%  >+2% 19.1%
+ costo: H1 10.9 ms, H1+H2 1.44 s/pag
+
+== clase mono (44 paginas)
+ h1: top1 0.250 top3 0.500 | equiv top1 0.705 top3 0.750 | familia top1 0.455 top3 0.636 | clase 1.000 | estilo 0.409
+ h2: top1 0.682 top3 0.727 | equiv top1 0.886 top3 0.909 | familia top1 0.705 top3 0.773 | clase 1.000 | estilo 0.909
+ fin: top1 0.682 top3 0.773 | equiv top1 0.886 top3 0.909 | familia top1 0.727 top3 0.795 | clase 1.000 | estilo 0.886
+ ancho identificada: |err| medio 0.70%  p90 1.43%  >+2% 1.3%
+ ancho hoy (clase real): |err| medio 0.96%  p90 1.92%  >+2% 5.5% | clase identificada: |err| medio 0.96%  p90 1.92%  >+2% 5.5%
+ costo: H1 9.2 ms, H1+H2 1.40 s/pag

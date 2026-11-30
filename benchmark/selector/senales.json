@@ -1,0 +1,138 @@
+{
+ "items": 172,
+ "config": {
+  "eq_vig": 0.0477,
+  "max_vig": 0.0487,
+  "eq_ant": 0.0572,
+  "max_ant": 0.0508,
+  "eq_v6": 0.0484,
+  "max_v6": 0.0495
+ },
+ "oraculo": {
+  "P2_eq+maxant": 0.0428,
+  "P3_eq,max,maxant": 0.0425,
+  "P4_vig+ant": 0.0418,
+  "P6": 0.0418
+ },
+ "auc": {
+  "max_ant": {
+   "n_pos": 12,
+   "n_neg": 160,
+   "conf_media": 0.544,
+   "conf_min": 0.464,
+   "conf_p10": 0.548,
+   "no_dudosas": 0.696,
+   "no_baja": 0.699,
+   "conf_calibrada": 0.725,
+   "log_nchar": 0.577,
+   "n_lineas": 0.709,
+   "acuerdo(dis_def-dis_alt)": 0.132
+  },
+  "max_vig": {
+   "n_pos": 4,
+   "n_neg": 168,
+   "conf_media": 0.679,
+   "conf_min": 0.818,
+   "conf_p10": 0.503,
+   "no_dudosas": 0.996,
+   "no_baja": 0.996,
+   "conf_calibrada": 0.631,
+   "log_nchar": 0.751,
+   "n_lineas": 0.377,
+   "acuerdo(dis_def-dis_alt)": 0.254
+  },
+  "eq_ant": {
+   "n_pos": 11,
+   "n_neg": 161,
+   "conf_media": 0.444,
+   "conf_min": 0.366,
+   "conf_p10": 0.418,
+   "no_dudosas": 0.482,
+   "no_baja": 0.596,
+   "conf_calibrada": 0.444,
+   "log_nchar": 0.661,
+   "n_lineas": 0.555,
+   "acuerdo(dis_def-dis_alt)": 0.191
+  }
+ },
+ "reglas": {
+  "P2_eq+maxant": {
+   "max_conf_media": 0.0491,
+   "max_conf_min": 0.0517,
+   "max_conf_p10": 0.045,
+   "max_no_dudosas": 0.0469,
+   "max_no_baja": 0.0468,
+   "max_conf_calibrada": 0.0475,
+   "max_log_nchar": 0.045,
+   "max_n_lineas": 0.0469,
+   "medoide(min desacuerdo)": 0.0476
+  },
+  "P3_eq,max,maxant": {
+   "max_conf_media": 0.0498,
+   "max_conf_min": 0.051,
+   "max_conf_p10": 0.0458,
+   "max_no_dudosas": 0.0471,
+   "max_no_baja": 0.047,
+   "max_conf_calibrada": 0.0474,
+   "max_log_nchar": 0.0462,
+   "max_n_lineas": 0.0469,
+   "medoide(min desacuerdo)": 0.0475
+  },
+  "P4_vig+ant": {
+   "max_conf_media": 0.05,
+   "max_conf_min": 0.0511,
+   "max_conf_p10": 0.0467,
+   "max_no_dudosas": 0.0476,
+   "max_no_baja": 0.0477,
+   "max_conf_calibrada": 0.05,
+   "max_log_nchar": 0.0479,
+   "max_n_lineas": 0.0465,
+   "medoide(min desacuerdo)": 0.0475
+  },
+  "P6": {
+   "max_conf_media": 0.05,
+   "max_conf_min": 0.0511,
+   "max_conf_p10": 0.0467,
+   "max_no_dudosas": 0.0476,
+   "max_no_baja": 0.0477,
+   "max_conf_calibrada": 0.05,
+   "max_log_nchar": 0.0479,
+   "max_n_lineas": 0.0463,
+   "medoide(min desacuerdo)": 0.0483
+  }
+ },
+ "ridge_cv": {
+  "P2_eq+maxant|lam10": [
+   0.047,
+   0.0006
+  ],
+  "P2_eq+maxant|lam100": [
+   0.047,
+   0.0007
+  ],
+  "P3_eq,max,maxant|lam10": [
+   0.047,
+   0.0005
+  ],
+  "P3_eq,max,maxant|lam100": [
+   0.0471,
+   0.0005
+  ],
+  "P4_vig+ant|lam10": [
+   0.0473,
+   0.0005
+  ],
+  "P4_vig+ant|lam100": [
+   0.0475,
+   0.0005
+  ],
+  "P6|lam10": [
+   0.0473,
+   0.0005
+  ],
+  "P6|lam100": [
+   0.0475,
+   0.0006
+  ]
+ }
+}

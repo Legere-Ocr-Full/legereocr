@@ -1,0 +1,77 @@
+.venv/
+.venv-paddle/
+modelos/*
+!modelos/cuantizar.py
+__pycache__/
+*.pyc
+benchmark/salidas/
+# Harness de validación (validacion/ y fase0/): entran los scripts .py; quedan fuera corpus, resultados y evidencia.
+benchmark/validacion/*
+!benchmark/validacion/*.py
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+benchmark/humo/
+benchmark/integracion/
+benchmark/fase0/*
+!benchmark/fase0/*.py
+!benchmark/fase0/RESULTADOS-*.md
+benchmark/lm_corpus/
+# Archivos de prueba hostiles sintéticos (bombas, malformados): solo el generador se versiona.
+benchmark/seguridad/*
+!benchmark/seguridad/generar_entrada.py
+!benchmark/seguridad/longevidad.py
+!benchmark/seguridad/medir_legitimo.py
+# Fuzzing de la ingesta: solo el arnés.
+!benchmark/seguridad/fuzz/
+benchmark/seguridad/fuzz/*
+!benchmark/seguridad/fuzz/*.py
+# Entrada hostil Legere vs PaddleOCR: scripts, Dockerfiles, requisitos e informe.
+!benchmark/seguridad/vs_paddle/
+benchmark/seguridad/vs_paddle/*
+!benchmark/seguridad/vs_paddle/*.py
+!benchmark/seguridad/vs_paddle/*.sh
+!benchmark/seguridad/vs_paddle/Dockerfile.*
+!benchmark/seguridad/vs_paddle/requisitos_paddle.txt
+!benchmark/seguridad/RESULTADOS-*.md
+# Informes de seguridad: solo los .md.
+!benchmark/seguridad/auditoria/
+benchmark/seguridad/auditoria/*
+!benchmark/seguridad/auditoria/*.md
+# Carpeta temporal con páginas de datasets de terceros.
+Temp*pm/
+# Prueba de tarea (extracción ciega): solo los scripts se versionan.
+benchmark/tarea/*
+!benchmark/tarea/generar.py
+!benchmark/tarea/correr_paddle_tarea.py
+!benchmark/tarea/puntuar.py
+!benchmark/tarea/LEEME.md
+*.data
+# Datos derivados de documentos reales: nunca al repo (privacidad).
+benchmark/**/reales/
+# Artefactos del benchmark que los scripts regeneran
+benchmark/tablas/datos/
+benchmark/**/_*
+!benchmark/rendimiento/_comun.py
+
+# Paquetes de modelos comprimidos (los ONNX se descargan de sus fuentes originales)
+*.zip
+
+# Benchmarks externos (OmniDocBench, olmOCR-bench): datasets, predicciones y resultados
+benchmark/externos/datos/
+
+# Sellos: corpus sintético regenerable y salidas
+benchmark/sellos/corpus/
+benchmark/sellos/salidas/
+benchmark/sellos/real/
+
+# Restauración: resultados locales
+benchmark/restauracion/resultados/
+benchmark/restauracion/__pycache__/
+
+# Paneles de los bancos de fotos
+benchmark/fotos/paneles_*/
+
+# Marca que deja el exportador de publicación en su carpeta de salida
+.exportacion-legere
