@@ -380,7 +380,7 @@ class Reconocedor:
         except ImportError as exc:
             raise RuntimeError(
                 f"LEGERE_MOTOR=propio requiere el módulo 'tesela' (extensión de Tesela; {exc}): "
-                "constrúyalo con maturin y póngalo en PYTHONPATH, o use LEGERE_MOTOR=auto|ort|openvino"
+                "instálelo con pip install tesela, o use LEGERE_MOTOR=auto|ort|openvino"
             ) from exc
         ruta = resolver_ruta_modelo(self._ruta, self._perfil)
         if ruta.stem.endswith("_int8"):

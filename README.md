@@ -275,19 +275,17 @@ measure a whole LegereOCR call (`LEGERE_MOTOR=pagina`), including the Python aro
 orientation, word assembly and result), on 20 images with interleaved rounds. The two sets answer different questions
 and should not be mixed.
 
-To use Tesela, build its Python extension (module `tesela`, Python 3.12 or later, a recent stable Rust toolchain) in the
-same virtual environment as Legere; there is no prebuilt package:
+To use Tesela, install its Python extension (module `tesela`, Python 3.12 or later) in the same virtual environment as
+Legere. There are wheels for Windows x64 and Linux x64; elsewhere pip tries to build it, which needs a recent stable Rust
+toolchain:
 
 ```powershell
-git clone https://github.com/tesela-engine/tesela
-cd tesela\crates\py
-python -m pip install maturin
-maturin develop --release
+python -m pip install tesela
 $env:LEGERE_MOTOR = "pagina"      # then run Legere as usual
 ```
 
-Tesela's own [README](https://github.com/tesela-engine/tesela#readme) explains the build and how to reproduce its
-measurements.
+Tesela's own [README](https://github.com/tesela-engine/tesela#readme) explains how to build it from its repository and how
+to reproduce its measurements.
 
 - **Default:** `LEGERE_MOTOR=auto` never loads Tesela. It uses OpenVINO if the `rapido` extra is installed and ONNX
   Runtime otherwise. Selecting Tesela without its extension installed stops at startup with a clear error.

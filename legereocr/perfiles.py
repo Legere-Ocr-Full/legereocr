@@ -580,7 +580,7 @@ def resolver_perfil(nombre: str = "auto", hw: dict | None = None,
         if not extension_nativa.disponible():
             raise RuntimeError(
                 f"LEGERE_MOTOR={perfil.motor} requiere el módulo 'tesela' (extensión de Tesela): "
-                "constrúyalo con maturin y póngalo en PYTHONPATH, o use LEGERE_MOTOR=auto|ort|openvino")
+                "instálelo con pip install tesela, o use LEGERE_MOTOR=auto|ort|openvino")
     for razon in (razon_int8, razon_beam):
         if razon:
             aplicados.append(razon)
