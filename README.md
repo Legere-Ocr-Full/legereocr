@@ -155,10 +155,10 @@ installs the latest version it can find). Commands are PowerShell (Windows); on 
 ```powershell
 py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -U pip
-.venv\Scripts\python.exe -m pip install "legereocr @ git+https://github.com/legere-ocr-full/legereocr"
+.venv\Scripts\python.exe -m pip install legereocr
 ```
 
-With extras: `pip install "legereocr[rapido,word,excel] @ git+https://github.com/legere-ocr-full/legereocr"`.
+With extras: `pip install "legereocr[rapido,word,excel]"`.
 
 The models are not part of the package: they are downloaded from their sources with sha256 verification (this includes
 `det_v6_tiny`, the default detector):
@@ -177,7 +177,7 @@ They are stored in `modelos/` (or in the folder named by `LEGERE_MODELOS`). To t
 .venv\Scripts\legere.exe pdf ejemplos\certificado_presupuestal_escaneado.pdf
 ```
 
-Optional extras (`pip install "legereocr[extra] @ git+https://github.com/legere-ocr-full/legereocr"`):
+Optional extras (`pip install "legereocr[extra]"`):
 
 | extra | what for |
 |---|---|

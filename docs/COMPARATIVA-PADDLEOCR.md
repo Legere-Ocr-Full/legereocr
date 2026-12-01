@@ -1918,7 +1918,7 @@ pág/min); con `rapido`, Legere rinde 2.3 veces más que Paddle con N=2 (119-121
 
 | concepto | Legere | Paddle |
 |---|---|---|
-| Instalado con pip (todas las dependencias) | 242 MB (`pip install "legereocr @ git+https://github.com/legere-ocr-full/legereocr"`); 479 MB con `[rapido]` (OpenVINO pesa 244 MB instalado) | 758 MB (`paddlepaddle` 360 MB + OpenCV contrib 121 MB + ...), 681 MB sin onnxruntime |
+| Instalado con pip (todas las dependencias) | 242 MB (`pip install legereocr`); 479 MB con `[rapido]` (OpenVINO pesa 244 MB instalado) | 758 MB (`paddlepaddle` 360 MB + OpenCV contrib 121 MB + ...), 681 MB sin onnxruntime |
 | Modelos en disco, equivalente a v5 mobile | 19.6 MB (det mobile 4.6 + rec latín 7.5 + orientación línea 1.0 + orientación doc 6.5) | 27 MB (det 5 + rec 8 + orientación línea 7 + orientación doc 7) |
 | Modelos, equivalente a v5 server | 99 MB | 107 MB |
 | Modelos v6 | 59 MB det v6 (opcional) | 148 MB (det 60 + rec 74 + orientaciones 14) |

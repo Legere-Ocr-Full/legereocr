@@ -157,10 +157,10 @@ instala la última versión que encuentre). Los comandos son de PowerShell (Wind
 ```powershell
 py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -U pip
-.venv\Scripts\python.exe -m pip install "legereocr @ git+https://github.com/legere-ocr-full/legereocr"
+.venv\Scripts\python.exe -m pip install legereocr
 ```
 
-Con extras: `pip install "legereocr[rapido,word,excel] @ git+https://github.com/legere-ocr-full/legereocr"`.
+Con extras: `pip install "legereocr[rapido,word,excel]"`.
 
 Los modelos no van en el paquete: se bajan de sus fuentes verificando sha256 (incluye `det_v6_tiny`, el detector por
 defecto):
@@ -179,7 +179,7 @@ Se guardan en `modelos/` (o en la carpeta de `LEGERE_MODELOS`). Para probar con 
 .venv\Scripts\legere.exe pdf ejemplos\certificado_presupuestal_escaneado.pdf
 ```
 
-Extras opcionales (`pip install "legereocr[extra] @ git+https://github.com/legere-ocr-full/legereocr"`):
+Extras opcionales (`pip install "legereocr[extra]"`):
 
 | extra | para qué |
 |---|---|
