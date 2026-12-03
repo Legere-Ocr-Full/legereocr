@@ -3,6 +3,37 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-02
+
+### Added
+
+- `legere info` and the INFO log now say why the `auto` profile was chosen (RAM and cores detected).
+- `.webp`, `.heic` and `.heif` images are accepted by extension (HEIC still needs the `heic` extra; without it the error says so).
+- Python 3.13 and 3.14 classifiers.
+
+### Changed
+
+- The `auto` profile RAM threshold for `balanced` drops from 6 GB to 5 GB: machines reporting about 5.7 GB no longer fall back to `light`.
+- Clearer errors from the CLI and the Python API: usage mistakes give a short message in Spanish instead of a traceback, odd inputs (non-finite boxes, folders as output, `analizar` on a folder, `hotwords` as a string) are handled or explained, and `legere-mcp` without allowed roots shows an example of `--raiz` and `LEGERE_MCP_RAICES`.
+- Output paths are validated before the OCR runs, so a bad destination fails early instead of after the work.
+- Requesting the LM or `beam` without `pyctcdecode` now gives a clear notice with the Python in use and what to do; the missing SLANeXt notice is INFO instead of a warning.
+- Excel output without `openpyxl` explains how to install the extra.
+- Compatibility with OpenCV 5.
+- Importing `legereocr` no longer adds a process-wide warning filter for Pillow; the filter applies only while Legere opens images.
+
+### Fixed
+
+- The `codigos` and `beam` extras install on every supported Python (`zxing-cpp<3.2` on Python 3.10; `beam` is skipped on Python 3.13+, where `pyctcdecode` pins an old NumPy).
+
+### Documentation
+
+- README (English and Spanish): the quick start runs as written (it downloads a real sample from the public repository
+  instead of using files that do not exist), documents the chart reader's real attribute names (`tipo`, `valores`,
+  `tabla()`; there is no `chart.kind`), states which commands need the `excel` / `word` extras, adds a Windows note
+  about short venv paths (`WinError 206` from the `onnx` dependency) and about where the models are looked up
+  (`.\modelos` or `LEGERE_MODELOS`), and adds a short head-to-head table against PaddleOCR at the top.
+- Hidden `mcp-name` line in the README so the MCP Registry can verify ownership of the PyPI package.
+
 ## [0.3.0] - 2026-11-28
 
 First public release.

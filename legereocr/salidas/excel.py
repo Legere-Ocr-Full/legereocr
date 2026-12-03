@@ -26,6 +26,8 @@ import datetime as _dt
 import logging
 import re
 from pathlib import Path
+
+from ._destino import verificar_destino
 from statistics import median
 from typing import Iterable
 
@@ -238,6 +240,7 @@ def escribir_libro(grupos: Iterable[tuple[str, object]],
         ws = wb.create_sheet(title="sin_tablas")
         _escribir_celda(ws, 1, 1, "No se detectaron tablas en el documento.")
     destino = Path(salida)
+    verificar_destino(destino)
     destino.parent.mkdir(parents=True, exist_ok=True)
     wb.save(str(destino))
     return n
@@ -740,6 +743,7 @@ def documento_a_excel(documento: Documento, salida: str | Path, tablas_por_pagin
     for nombre, tabla in fieles:
         _hoja_fiel(wb, _nombre_hoja(f"{nombre} vista", usados), tabla)
     destino = Path(salida)
+    verificar_destino(destino)
     destino.parent.mkdir(parents=True, exist_ok=True)
     wb.save(str(destino))
     return len(indice)

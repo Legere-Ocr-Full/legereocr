@@ -1,7 +1,7 @@
 """LegereOCR: motor OCR multilingüe de propósito general sobre ONNX Runtime."""
 
 # __version__ DEBE definirse antes de importar api (api la importa de vuelta).
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 
 def _fijar_tope_opencv() -> None:

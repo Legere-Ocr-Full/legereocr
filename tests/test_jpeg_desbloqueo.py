@@ -122,7 +122,7 @@ def test_desbloqueo_borde_respeta_el_borde_real_de_tinta():
 def test_alto_letra_distingue_tamanos():
     chica, grande = np.full((300, 600), 240, np.uint8), np.full((300, 600), 240, np.uint8)
     for y in range(40, 280, 40):
-        cv2.putText(chica, "Contrato clausula numero", (20, y), cv2.FONT_HERSHEY_SIMPLEX, 0.4, 40, 1)
+        cv2.putText(chica, "Contrato clausula numero", (20, y), cv2.FONT_HERSHEY_SIMPLEX, 0.5, 40, 1)
         cv2.putText(grande, "Contrato clausula numero", (20, y), cv2.FONT_HERSHEY_SIMPLEX, 1.0, 40, 2)
     assert 0 < jpeg.alto_letra(chica) < jpeg.alto_letra(grande)
 

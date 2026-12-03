@@ -400,8 +400,10 @@ class PaddleOCR:
         if imagen.ndim not in (2, 3) or imagen.size == 0:
             raise ValueError(f"compat.paddle: el ndarray de entrada está vacío o tiene forma inválida "
                              f"{imagen.shape} (se espera alto x ancho [x canales])")
+        # OpenCV 5 ya no falla con bool ni con canales raros (los convierte en silencio): se validan aquí.
+        invalida = imagen.dtype == np.bool_ or (imagen.ndim == 3 and imagen.shape[2] not in (1, 3, 4))
         try:
-            ok, datos = cv2.imencode(".png", imagen)
+            ok, datos = (False, None) if invalida else cv2.imencode(".png", imagen)
         except cv2.error:                      # bool, canales != 1/3/4...: el mismo ValueError documentado
             ok, datos = False, None
         if not ok:

@@ -19,7 +19,7 @@ da arena SOLO al reconocedor: la velocidad del arena es del rec y su RAM del det
 spin-wait compite con los demás servicios del host. ``LEGERE_SPINNING=1`` lo activa (pool global de ORT compartido
 por todas las sesiones). ``maximo`` usa 3 workers x 8 hilos (con det_server: 2.53 vs 2.83
 s/pág y 3.4 vs 7.3 GB de pico frente a 6x4). ``auto`` elige el perfil base por
-hardware ESTABLE (RAM TOTAL): < 6 GB totales → minimo; resto → equilibrado. ``maximo``
+hardware ESTABLE (RAM TOTAL): < 5 GB totales → minimo; resto → equilibrado. ``maximo``
 solo se usa si se pide. La RAM LIBRE del momento NO cambia el modelo (la calidad no
 puede depender de la carga del host): solo protege con workers (< 4 GB libres:
 máximo 2 workers).
@@ -114,7 +114,9 @@ _log = logging.getLogger("legereocr.perfiles")
 
 # Umbrales de "auto": la elección del perfil usa RAM TOTAL (estable); la RAM
 # disponible solo ajusta la protección (workers/arena), nunca el modelo.
-_RAM_TOTAL_MINIMO = 6144
+# 5 GB: el pico de equilibrado con tablas es 2.6-2.95 GB
+# (cgroup, con caché de los modelos) = 53-59 % de 5 GB; con 4 GB serían 66-74 % y con 2 GB lo mata el OOM.
+_RAM_TOTAL_MINIMO = 5120
 _RAM_LIBRE_BAJA = 4096        # libre por debajo: se recortan los workers
 _WORKERS_RAM_BAJA = 2
 
@@ -349,6 +351,19 @@ def _elegir_base(hw: dict) -> str:
         return "minimo"
     # con det_v6_tiny, equilibrado iguala la calidad de maximo a 1.8x la velocidad y ~1/4 de la RAM
     return "equilibrado"
+
+
+def explicar_auto(hw: dict, base: str | None = None) -> str:
+    """Frase con el POR QUÉ de lo que ``auto`` resuelve (``legere info`` y el log), p. ej.
+    ``auto → minimo: RAM total 4.0 GB < 5 GB``. Indica si el límite de RAM viene del contenedor."""
+    base = base or _elegir_base(hw)
+    ram_gb = hw["ram_total_mb"] / 1024
+    umbral_gb = _RAM_TOTAL_MINIMO / 1024
+    origen = " (límite del contenedor)" if (hw.get("limite_contenedor") or {}).get("memoria_mb") else ""
+    if base == "minimo":
+        return (f"auto → minimo: RAM total {ram_gb:.1f} GB{origen} < {umbral_gb:g} GB "
+                "(tablas por la ruta ligera; con más RAM o --perfil equilibrado salen más precisas)")
+    return f"auto → {base}: RAM total {ram_gb:.1f} GB{origen} >= {umbral_gb:g} GB"
 
 
 def _construir(base: str, hw: dict) -> Perfil:
@@ -586,6 +601,8 @@ def resolver_perfil(nombre: str = "auto", hw: dict | None = None,
             aplicados.append(razon)
     # El VNNI (py-cpuinfo lanza un subproceso, ~1.5-2.4 s) solo se lee si la línea se va a emitir.
     if _log.isEnabledFor(logging.INFO):
+        if nombre == "auto":
+            _log.info(explicar_auto(hw, base))
         _log.info(
             "%s: %d hilos, %dMB libres, VNNI=%s, %s+%s, %d workers x %d hilos%s",
             nombre if nombre == base else f"{nombre}->{base}",

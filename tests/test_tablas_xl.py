@@ -120,9 +120,12 @@ def test_slanext_alterado_cae_a_slanet_con_aviso_y_sin_reintentar(tmp_path, monk
 
 def test_slanext_ausente_avisa_una_vez(tmp_path, monkeypatch, caplog):
     monkeypatch.delenv("LEGERE_TABLAS_XL", raising=False)
+    from legereocr import tablas
+    monkeypatch.setattr(tablas, "_XL_AVISADOS", set())
     ext = _extractor_sin_modelos(tmp_path)
     recorte = np.full((40, 60, 3), 255, np.uint8)
-    with caplog.at_level("WARNING"):
+    with caplog.at_level("DEBUG", logger="legereocr.tablas"):
         assert ext._estructura_xl(recorte) is None
         assert ext._estructura_xl(recorte) is None
-    assert sum("falta el modelo" in r.getMessage() for r in caplog.records) == 1
+    avisos = [r for r in caplog.records if "falta el modelo" in r.getMessage()]
+    assert len(avisos) == 1 and avisos[0].levelno == 20     # INFO: el modelo es opcional, no un error

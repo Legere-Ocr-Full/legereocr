@@ -6,11 +6,18 @@ from legereocr.pre import rescate, diagnosticar
 from legereocr.tipos import Linea
 
 
+def _texto(img, *args, **kw):
+    """``cv2.putText`` sobre un arreglo flotante (OpenCV 5 solo dibuja sobre uint8): dibuja en uint8 y devuelve a ``img``."""
+    u = np.clip(np.rint(img), 0, 255).astype(np.uint8)
+    cv2.putText(u, *args, **kw)
+    img[...] = u
+
+
 def _pagina(papel=235, tinta=225, ruido=1.0, semilla=1):
     rng = np.random.default_rng(semilla)
     img = np.full((400, 600), float(papel), np.float32)
     for y in range(60, 360, 40):
-        cv2.putText(img, "TEXTO DE PRUEBA 12345", (30, y), cv2.FONT_HERSHEY_SIMPLEX, 0.9, float(tinta), 2)
+        _texto(img, "TEXTO DE PRUEBA 12345", (30, y), cv2.FONT_HERSHEY_SIMPLEX, 0.9, float(tinta), 2)
     return np.clip(img + rng.normal(0, ruido, img.shape), 0, 255).astype(np.uint8)
 
 

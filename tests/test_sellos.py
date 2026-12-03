@@ -215,7 +215,9 @@ def test_tinta_proyectada_quita_negro_y_rescata_tinta_desvaida():
     base = img.astype(np.float32)
     anillo = np.zeros((200, 200), np.float32)
     cv2.circle(anillo, (100, 100), 80, 1.0, 3)
-    cv2.putText(anillo, "ARCHIVO", (55, 105), cv2.FONT_HERSHEY_SIMPLEX, 0.9, 1.0, 2)
+    texto = np.zeros((200, 200), np.uint8)                       # OpenCV 5 solo dibuja texto sobre uint8
+    cv2.putText(texto, "ARCHIVO", (55, 105), cv2.FONT_HERSHEY_SIMPLEX, 0.9, 255, 2)
+    anillo = np.maximum(anillo, texto.astype(np.float32) / 255.0)
     tinta = np.array((160, 90, 120), np.float32) / 255.0                      # violeta
     a = anillo[..., None] * 0.45                                              # muy desvaído
     img2 = np.clip(base * (1 - a) + base * tinta * a + rng.normal(0, 2, base.shape), 0, 255).astype(np.uint8)

@@ -26,6 +26,9 @@ def comprobar_no_es_origen(origen, rutas) -> None:
     """``ValueError`` si alguna salida es el documento de ``origen`` (``doc.ruta``), ANTES de escribir nada.
 
     Cubre los nombres numerados por página (``<salida>_p002``...), que la CLI no puede comparar de antemano."""
+    for r in rutas:
+        if Path(r).is_dir():
+            raise ValueError(f"la ruta de salida '{r}' es una carpeta: indique el nombre del archivo a escribir")
     if not origen:
         return
     for r in rutas:

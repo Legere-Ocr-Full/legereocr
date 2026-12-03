@@ -2,7 +2,7 @@
 
 > GENERADO por `scripts/inventario.py`: no se edita a mano. Para regenerarlo: `python scripts/inventario.py`; `--comprobar` dice si está al día (`tests/test_inventario.py` lo exige).
 
-Versión del paquete: `0.3.0`. Resumen: 307 variables `LEGERE_*`, 23 comandos de la CLI (247 opciones en total), 55 nombres públicos en `legereocr` y `legereocr.salidas` (más 26 miembros de `Legere`), 9 rutas HTTP, 3 herramientas MCP y 13 extras.
+Versión del paquete: `0.3.1`. Resumen: 307 variables `LEGERE_*`, 23 comandos de la CLI (247 opciones en total), 55 nombres públicos en `legereocr` y `legereocr.salidas` (más 26 miembros de `Legere`), 9 rutas HTTP, 3 herramientas MCP y 13 extras.
 
 ## 1. Variables de entorno `LEGERE_*`
 
@@ -1044,9 +1044,9 @@ Cada ruta existe con su nombre español y su nombre inglés, con el mismo maneja
 
 | Extra | Paquetes | Qué habilita |
 |---|---|---|
-| `beam` | pyctcdecode | Decodificación beam + hotwords. kenlm NO va aquí: se instala aparte (se compila; en Windows pide las herramientas de C++ de Visual Studio); sin kenlm el beam degrada a hotwords sin LM con aviso. Ningún LM va incluido: cada uno aporta el suyo (`lm_ruta=`). |
+| `beam` | pyctcdecode | Decodificación beam + hotwords. kenlm NO va aquí: se instala aparte (se compila; en Windows pide las herramientas de C++ de Visual Studio); sin kenlm el beam degrada a hotwords sin LM con aviso. Ningún LM va incluido: cada uno aporta el suyo (`lm_ruta=`). pyctcdecode 0.5.0 (la última) fija numpy<2: con ella pip baja… |
 | `benchmark` |  | Métricas del harness de benchmark (CER/WER, alineación de líneas): rapidfuzz ya es dependencia base, el extra se conserva vacío para que `pip install "legereocr[benchmark] @ git+..."` siga funcionando. |
-| `codigos` | zxing-cpp | QR y códigos de barras (QR, Data Matrix, PDF417, EAN/UPC, Code 128…): `legere ocr --codigos`. Sin él, solo QR por cv2.QRCodeDetector. El contenido leído es texto NO confiable (SEGURIDAD.md). |
+| `codigos` | zxing-cpp, zxing-cpp | QR y códigos de barras (QR, Data Matrix, PDF417, EAN/UPC, Code 128…): `legere ocr --codigos`. Sin él, solo QR por cv2.QRCodeDetector. El contenido leído es texto NO confiable (SEGURIDAD.md). zxing-cpp 3.2 no publica ruedas cp310 (pip caería al sdist y exigiría compilador): en 3.10 se queda en 3.1.x. |
 | `dev` | pytest, pip-audit, bandit, build, urllib3, msgpack | pip-audit (CVEs de dependencias) y bandit (análisis estático) los usa scripts/auditar_seguridad.ps1. urllib3 y msgpack los arrastra pip-audit: mínimos sin CVEs. |
 | `excel` | openpyxl | Exportación de tablas a Excel (.xlsx con celdas combinadas). Sin openpyxl el resto de la librería funciona; solo `legere excel` / salidas.excel lo exigen. |
 | `gpu` | onnxruntime-directml, onnxruntime-gpu | GPU opcional (LEGERE_DISPOSITIVO=auto\|cpu\|cuda\|directml). Estas ruedas REEMPLAZAN al onnxruntime de CPU (mismo módulo `onnxruntime`; no conviven): instalar con pip uninstall onnxruntime && pip install onnxruntime-directml (o onnxruntime-gpu fuera de Windows) Windows: DirectML (cualquier GPU DX12); otros SO: CUDA… |

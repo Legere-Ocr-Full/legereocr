@@ -24,6 +24,8 @@ import os
 import threading
 from pathlib import Path
 
+from ._destino import verificar_destino
+
 from legereocr.salidas._origen import comprobar_imagenes_de_anonimizado, comprobar_no_es_origen
 from legereocr.salidas._xml import texto_xml
 from legereocr.salidas.maqueta import (_FUENTE_PAGINA, Banda, FiguraM, Maqueta, Parrafo, Regla, TablaM, maquetar,
@@ -1245,6 +1247,7 @@ def _documento_a_word(doc: Documento, salida: str | Path, imagenes=None, *,
                 _anclar_flotante(primero, f)
     _minimo(documento.add_paragraph())               # el cuerpo debe acabar en un párrafo
     destino = Path(salida)
+    verificar_destino(destino)
     destino.parent.mkdir(parents=True, exist_ok=True)
     _FUENTE_PAGINA.reset(_ficha_fuente)
     documento.save(str(destino))

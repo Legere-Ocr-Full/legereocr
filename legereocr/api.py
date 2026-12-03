@@ -68,8 +68,50 @@ from legereocr import foliacion
 from legereocr.ingesta import firmas
 from legereocr.post import union_paginas
 from legereocr.motores import Detector, Orientacion, Reconocedor
-from legereocr.motores.descarga import (ModeloAlteradoError, REGISTRO, descargar, descargar_reconocedor,
-                                        nombre_charset, ruta_modelo, verificar_charset)
+
+
+# ``legereocr.motores.descarga`` se importa PEREZOSO: si ``import legereocr`` lo cargara, ``python -m
+# legereocr.motores.descarga`` avisaría con un RuntimeWarning de runpy. Estos envoltorios conservan los nombres
+# del módulo (las pruebas y los consumidores los parchean aquí).
+def _registro():
+    from legereocr.motores.descarga import REGISTRO
+    return REGISTRO
+
+
+def _modelo_alterado_error():
+    from legereocr.motores.descarga import ModeloAlteradoError
+    return ModeloAlteradoError
+
+
+def _errores_nativa_arranque():
+    return _ERRORES_NATIVA_ARRANQUE + (_modelo_alterado_error(),)
+
+
+def descargar(*args, **kwargs):
+    from legereocr.motores.descarga import descargar as _f
+    return _f(*args, **kwargs)
+
+
+def descargar_reconocedor(*args, **kwargs):
+    from legereocr.motores.descarga import descargar_reconocedor as _f
+    return _f(*args, **kwargs)
+
+
+def nombre_charset(*args, **kwargs):
+    from legereocr.motores.descarga import nombre_charset as _f
+    return _f(*args, **kwargs)
+
+
+def ruta_modelo(*args, **kwargs):
+    from legereocr.motores.descarga import ruta_modelo as _f
+    return _f(*args, **kwargs)
+
+
+def verificar_charset(*args, **kwargs):
+    from legereocr.motores.descarga import verificar_charset as _f
+    return _f(*args, **kwargs)
+
+
 from legereocr.motores import lineas_curvas
 from legereocr.pre import columnas
 from legereocr.motores.giro import decidir_orientacion, detectar_reducido, giro_verificado_activo
@@ -355,6 +397,8 @@ class _LegereNucleo:
         self._aplicar_overrides(overrides)
         _verificar_lm_pedido(overrides)
         self._modelos_dir = Path(modelos_dir)
+        if isinstance(hotwords, str):
+            hotwords = [hotwords]
         self._hotwords = [str(h) for h in (hotwords or [])]
         # Consenso rec + VLM (opt-in): URL del servicio o LEGERE_VLM; sin URL no hay red ni imports.
         self._vlm = vlm
@@ -385,6 +429,7 @@ class _LegereNucleo:
                 from legereocr.motores.decodificacion import pyctcdecode_disponible
                 if pyctcdecode_disponible():
                     self._perfil.beam = "dudosas"
+        self._avisar_lm_sin_pyctcdecode()
         if self._perfil.beam not in _BEAM_MODOS:
             raise ValueError(f"beam debe ser uno de {_BEAM_MODOS}, "
                              f"no {self._perfil.beam!r}")
@@ -828,6 +873,8 @@ class _LegereNucleo:
 
         self._verificar_abierto()    # use-after-close: error claro antes del OCR
         _comprobar_opciones(modo, mrc_lite)
+        from legereocr.salidas._destino import verificar_destino
+        verificar_destino(Path(salida))                  # antes de pagar el OCR
         layout_indice = self._layout_para_indice(indice_layout, indice)
         es_pdf = Path(ruta).suffix.lower() == ".pdf"
         if ((modo == "presentable" or not es_pdf)
@@ -1159,9 +1206,10 @@ class _LegereNucleo:
         ``pagina`` (1-based) deja solo esa página en el libro. Devuelve el ``Documento`` analizado.
         """
         from legereocr.salidas._origen import comprobar_no_es_origen
-        from legereocr.salidas.excel import documento_a_excel
+        from legereocr.salidas.excel import _openpyxl, documento_a_excel
         from legereocr.salidas.tablas_doc import tablas_de_pagina
 
+        _openpyxl()                                      # sin el extra 'excel' falla ya, con la receta, antes del OCR
         comprobar_no_es_origen(ruta, [salida])           # antes de pagar el OCR
         doc, imagenes = self._doc_e_imagenes(ruta, password, hotwords,
                                              con_figuras=False, imagen_nativas=True)
@@ -1332,6 +1380,8 @@ class _LegereNucleo:
     def _combinar_hotwords(self, extra: list[str] | None) -> list[str]:
         """Hotwords de instancia + de llamada, sin vacíos ni duplicados (en orden)."""
         combinadas: list[str] = []
+        if isinstance(extra, str):
+            extra = [extra]
         for crudo in [*self._hotwords, *(extra or [])]:
             palabra = str(crudo).strip()
             if palabra and palabra not in combinadas:
@@ -1971,10 +2021,10 @@ class _LegereNucleo:
                     self._respaldo_detector()
                     for campo, rol in (("det_modelo", "deteccion"), ("rec_modelo", "reconocimiento")):
                         clave = getattr(self._perfil, campo)
-                        if clave in REGISTRO and REGISTRO[clave].rol != rol:
+                        if clave in _registro() and _registro()[clave].rol != rol:
                             raise ModelosFaltantesError(
                                 f"{campo}={clave!r} no es un modelo de {rol} (válidos: "
-                                + ", ".join(sorted(c for c, m in REGISTRO.items() if m.rol == rol))
+                                + ", ".join(sorted(c for c, m in _registro().items() if m.rol == rol))
                                 + ")")
                     try:
                         rutas = {
@@ -1996,14 +2046,14 @@ class _LegereNucleo:
                                 + "; fije modelos_dir= o LEGERE_MODELOS)")
                         raise ModelosFaltantesError(
                             "Faltan modelos ONNX: " + ", ".join(faltantes)
-                            + probadas + " — ejecutar .venv\\Scripts\\python.exe -m "
+                            + probadas + " — ejecutar python -m "
                               "legereocr.motores.descarga"
                             + "".join(f" {c}" for c, r in rutas.items()
                                       if not r.is_file() and c not in ("ori_pagina", "ori_linea")
-                                      and REGISTRO[c].opcional))
+                                      and _registro()[c].opcional))
                     clave_rec = self._perfil.rec_modelo
                     charset = self._modelos_dir / nombre_charset(clave_rec)
-                    if clave_rec in REGISTRO and REGISTRO[clave_rec].charset_sha256 and charset.is_file():
+                    if clave_rec in _registro() and _registro()[clave_rec].charset_sha256 and charset.is_file():
                         verificar_charset(clave_rec, charset)
                     self._motores = (
                         Detector(rutas[self._perfil.det_modelo], self._perfil),
@@ -2071,7 +2121,7 @@ class _LegereNucleo:
             return
         _log.warning("falta %s (detector por defecto); se usa %s. Para bajarlo: "
                      "python -m legereocr.motores.descarga %s",
-                     REGISTRO[DET_DEFECTO].archivo, DET_RESPALDO, DET_DEFECTO)
+                     _registro()[DET_DEFECTO].archivo, DET_RESPALDO, DET_DEFECTO)
         self._perfil.det_modelo = DET_RESPALDO
         self._perfil.det_int8 = None
 
@@ -2088,7 +2138,7 @@ class _LegereNucleo:
             if abrir is not None:
                 abrir()
             return True
-        except (ModelosFaltantesError, ModeloAlteradoError) as exc:
+        except (ModelosFaltantesError, _modelo_alterado_error()) as exc:
             self._escalada_sin_modelo = True
             _log.warning("Escalada desactivada: %s", exc)
             return False
@@ -2189,7 +2239,7 @@ class _LegereNucleo:
         Los reconocedores del catálogo con ``charset_filtro="latin"`` (PP-OCRv6, v5 server) leen
         SOLO latín: se restringen al alfabeto de ``rec_latin`` (el modelo por defecto, siempre presente).
         """
-        modelo = REGISTRO.get(clave_rec)
+        modelo = _registro().get(clave_rec)
         if modelo is None or modelo.charset_filtro != "latin":
             return None
         ruta = self._modelos_dir / nombre_charset("rec_latin")
@@ -2202,7 +2252,7 @@ class _LegereNucleo:
     def _asegurar_reconocedor_idioma(self) -> None:
         """Baja bajo demanda el reconocedor por idioma/catálogo y su charset (SHA-256 fijado)."""
         clave = self._perfil.rec_modelo
-        modelo = REGISTRO.get(clave)
+        modelo = _registro().get(clave)
         if modelo is None or not modelo.charset_yml_url:
             return
         ruta = ruta_modelo(clave, self._modelos_dir)
@@ -2215,6 +2265,15 @@ class _LegereNucleo:
                 f"No se pudo obtener el reconocedor {clave}"
                 + (f" (idioma={self._idioma!r})" if self._idioma is not None else "")
                 + f": {exc}") from exc
+
+    def _avisar_lm_sin_pyctcdecode(self) -> None:
+        """Un LM pedido (``dominio=``, ``lm_ruta=`` o ``LEGERE_LM``) sin pyctcdecode no falla, pero se dice."""
+        lm_entorno = (os.environ.get("LEGERE_LM") or "").strip()
+        if lm_entorno == "0" or not (lm_entorno or getattr(self._perfil, "lm_ruta", None)):
+            return
+        from legereocr.motores.decodificacion import mensaje_beam_no_disponible, pyctcdecode_disponible
+        if not pyctcdecode_disponible():
+            _log.warning("se pidió un modelo de lenguaje pero %s", mensaje_beam_no_disponible())
 
     def _asegurar_beam(self):
         """``DecodificadorBeam`` compartido, UNA sola vez (candado propio: el
@@ -2354,7 +2413,7 @@ class _LegereNucleo:
                     _VISTA.reset(token_vista)
         except _ERRORES_ENTORNO:
             raise
-        except ModeloAlteradoError as exc:
+        except _modelo_alterado_error() as exc:
             # Entorno, no página: el mismo modelo alterado falla en TODAS.
             raise ModelosFaltantesError(f"modelo alterado: {exc}") from exc
         except Exception as exc:
@@ -2974,7 +3033,7 @@ class _LegereNucleo:
                         self._pagina_nat = pn.PaginaNativa(self._modelos_dir, self._perfil.umbral_confianza, total,
                                                            hilos_pool)
                     except BaseException as exc:      # noqa: BLE001 - el pánico de pyo3 no deriva de Exception
-                        if not (isinstance(exc, _ERRORES_NATIVA_ARRANQUE) or _es_panico_nativo(exc)):
+                        if not (isinstance(exc, _errores_nativa_arranque()) or _es_panico_nativo(exc)):
                             raise
                         _log.warning("LEGERE_MOTOR=pagina: el motor nativo no está disponible (%s: %s); "
                                      "se usa el camino de siempre", type(exc).__name__, _recortar(exc))
@@ -3648,7 +3707,7 @@ def _con_presupuesto(procesar, presupuesto: limites.PresupuestoTiempo):
     return con_presupuesto
 # Errores al preparar el motor nativo que lo dejan fuera (camino de siempre): extensión ausente o vieja, modelos,
 # hilos fuera de rango (``ValueError``) o una firma distinta (``TypeError``). El pánico de pyo3 va aparte.
-_ERRORES_NATIVA_ARRANQUE = (ImportError, OSError, RuntimeError, ValueError, TypeError, ModeloAlteradoError)
+_ERRORES_NATIVA_ARRANQUE = (ImportError, OSError, RuntimeError, ValueError, TypeError)   # + ModeloAlteradoError (_errores_nativa_arranque)
 
 
 def _es_panico_nativo(exc: BaseException) -> bool:

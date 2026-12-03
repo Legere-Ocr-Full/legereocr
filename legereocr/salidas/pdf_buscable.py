@@ -91,6 +91,8 @@ from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
 
+from ._destino import verificar_destino
+
 import numpy as np
 import pikepdf
 from legereocr._bidi import quitar_bidi
@@ -260,6 +262,7 @@ def pdf_buscable(doc: Documento, pdf_origen: str | Path, salida: str | Path,
             posiciones = [p.indice for p in doc.paginas]
             aplicar_indice(pdf, doc.paginas, posiciones, dominio=dominio, idioma=idioma,
                            productor=_productor(), diagnostico=doc.diagnostico)
+        verificar_destino(destino)
         destino.parent.mkdir(parents=True, exist_ok=True)
         # pikepdf quita el cifrado al guardar salvo que se pida: True copia el del origen
         pdf.save(destino, encryption=bool(conservar_cifrado and pdf.is_encrypted))
@@ -366,6 +369,7 @@ def pdf_buscable_presentable(pares, pdf_origen: str | Path, salida: str | Path,
             # presentable: una página de salida por cada par, en orden
             aplicar_indice(pdf, vistas, dominio=dominio, idioma=idioma,
                            productor=_productor(), diagnostico=diagnostico)
+        verificar_destino(destino)
         destino.parent.mkdir(parents=True, exist_ok=True)
         pdf.save(destino, encryption=cifrado or False)
 

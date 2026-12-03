@@ -6,6 +6,13 @@ import pytest
 from legereocr.salidas import _calco, _vectorial
 
 
+def _texto(img, *args, **kw):
+    """``cv2.putText`` sobre un arreglo flotante (OpenCV 5 solo dibuja sobre uint8): dibuja en uint8 y devuelve a ``img``."""
+    u = np.clip(np.rint(img), 0, 255).astype(np.uint8)
+    cv2.putText(u, *args, **kw)
+    img[...] = u
+
+
 def _rugoso(r=60, alto=200, ancho=260, semilla=1):
     """Anillo grueso (con contraforma) de borde rugoso, sobre papel claro."""
     rng = np.random.RandomState(semilla)
@@ -46,7 +53,7 @@ def test_apagado_es_el_de_siempre():
 
 def _pagina_color(bgr, luz=(1.0, 1.0, 1.0)):
     img = np.full((140, 420, 3), 238, np.float32)
-    cv2.putText(img, "CAROTS", (10, 100), cv2.FONT_HERSHEY_DUPLEX, 2.6, bgr, 9, cv2.LINE_AA)
+    _texto(img, "CAROTS", (10, 100), cv2.FONT_HERSHEY_DUPLEX, 2.6, bgr, 9, cv2.LINE_AA)
     img = np.clip(img * np.array(luz, np.float32), 0, 255).astype(np.uint8)
     return img
 

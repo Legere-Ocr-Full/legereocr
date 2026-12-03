@@ -482,3 +482,8 @@ def test_lote_escribe_un_json_por_archivo_y_aisla_errores(tmp_path, monkeypatch,
     assert _json.loads((salida / "a.json").read_text(encoding="utf-8")) == {"paginas": []}
     assert not (salida / "no_existe.json").exists()
     assert "no_existe" in capsys.readouterr().err
+
+
+def test_info_dice_por_que_eligio_el_perfil(capsys):
+    assert main(["info"]) == 0
+    assert "Por qué:          auto → " in capsys.readouterr().out

@@ -14,7 +14,7 @@ Documentos base: `docs/CONFIGURACION.md` (todas las variables `LEGERE_*` y los e
 
 ### 1.1 Qué elige `auto`
 
-`auto` decide por la RAM TOTAL del equipo, nunca por la libre: con 6 GB o más da `equilibrado`; con menos,
+`auto` decide por la RAM TOTAL del equipo, nunca por la libre: con 5 GB o más da `equilibrado`; con menos,
 `minimo`. `maximo` solo se usa si se pide (`legereocr/perfiles.py`, `docs/CONFIGURACION.md` «Defaults
 vigentes»). La RAM libre solo protege con workers (con menos de 4 GB libres, máximo 2 workers).
 
@@ -38,7 +38,7 @@ Fuente: tabla del docstring de `legereocr/perfiles.py`. El reconocedor es `rec_l
   medir como diferencia significativa** en la validación citada. Si necesita el detector grande
   (`det_server`), se pide por `det_modelo=` o `LEGERE_DET_MODELO`; la comparativa §3.1 lo mide en 2.41 s/pág y
   1665 MB con `maximo` (ORT).
-- **`minimo`:** equipos con menos de 6 GB. Desde oct-2026 también usa `det_v6_tiny`: en el GT, con el perfil
+- **`minimo`:** equipos con menos de 5 GB. Desde oct-2026 también usa `det_v6_tiny`: en el GT, con el perfil
   `minimo`, el CER baja de 0.0556 (det_mobile) a 0.0481 (diferencia significativa; `fuerte` 0.1381 → 0.1128) y
   el tiempo de 2.88 a 1.85 s/img. Medido en el servidor; en una laptop débil está **sin medir**
   (`legereocr/perfiles.py`).
@@ -146,7 +146,7 @@ La salida del motor por defecto (greedy, sin LM) es una función pura del docume
 hilos del host, la afinidad y la cuota de CPU de cgroup, y limita la RAM por el límite de memoria de cgroup
 (Linux). El resultado queda en `limite_contenedor` (`None` o un dict con `hilos`, `ram_total_mb` y los
 motivos `afinidad` / `cpus_cgroup` / `memoria_mb`). `legere info` lo imprime en la línea «Contenedor». Como
-`auto` decide por la RAM total ya limitada por el cgroup, un contenedor con menos de 6 GB cae a `minimo`: fije
+`auto` decide por la RAM total ya limitada por el cgroup, un contenedor con menos de 5 GB cae a `minimo`: fije
 el perfil a mano si no es lo que quiere.
 
 Receta para un contenedor: fijar `--perfil` (y, si hace falta, `LEGERE_WORKERS` y `LEGERE_INTRA`) y comprobar
@@ -178,7 +178,7 @@ Páginas por minuto:
   efectivos), 2.1 veces lo de ORT en la misma partición. Un solo contenedor grande rinde menos que varios
   pequeños (§2.1).
 - **RAM:** pico por contenedor de 4 CPU (`memory.peak` del cgroup, 43 imágenes): ORT 766 MB, OpenVINO
-  1829 MB. `--memory=3g` alcanzó en todas las celdas. Ojo: con menos de 6 GB, `auto` elegiría `minimo`;
+  1829 MB. `--memory=3g` alcanzó en todas las celdas. Ojo: con menos de 5 GB, `auto` elegiría `minimo`;
   por eso la medición fija `--perfil equilibrado`.
 - **Texto:** idéntico byte a byte en las 8 celdas, ORT y OpenVINO por igual (las confianzas varían hasta
   0.036). Frente a la corrida en Windows: CER 0.0488 contra 0.0484, +0.0004, no significativo. Difieren 51

@@ -7,8 +7,8 @@
 **Accurate OCR for real-world scans, on CPU — no GPU, no cloud.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](#installation)
-[![Version 0.3.0](https://img.shields.io/badge/version-0.3.0-informational.svg)](CHANGELOG.md)
+[![Python 3.10-3.14](https://img.shields.io/badge/python-3.10%20to%203.14-blue.svg)](#installation)
+[![Version 0.3.1](https://img.shields.io/badge/version-0.3.1-informational.svg)](CHANGELOG.md)
 [![Runs on CPU, no GPU](https://img.shields.io/badge/runs%20on-CPU%2C%20no%20GPU-brightgreen.svg)](#profiles-and-hardware)
 
 [Installation](#installation) · [Quick start](#quick-start) · [See it in action](#see-it-in-action) · [Key numbers](#key-numbers) · [Documentation](#documentation) · [Español](README.es.md)
@@ -17,20 +17,43 @@
 
 > *Legere* — Latin: **to read**.
 
+<!-- mcp-name: io.github.Legere-Ocr-Full/legere-mcp -->
+
 **A general-purpose library that makes any scanned document readable, on CPU: PP-OCRv5/v6 OCR on ONNX Runtime or OpenVINO (no PaddlePaddle; the optional Tesela engine is faster), image enhancement, structured output for LLMs, searchable PDF, Word and Excel.**
 
 **For developers and teams that need to read scanned documents (contracts, invoices, forms, photos) without a GPU or a
 cloud service:** one `pip install`, accurate text with positions, and ready-made outputs for LLMs, searchable PDF, Word and
 Excel. It runs on CPU, handles degraded scans better than PaddleOCR itself and works offline once the models are downloaded.
 
-Minimal example (after the [installation](#installation) steps; `scan.jpg` is any image or PDF of yours):
+Minimal example (after the [installation](#installation) steps; run it from the folder that contains `modelos/`).
+It downloads a real sample, a synthetic phone photo of an invoice, and reads it:
+
+```bash
+curl -L -O https://raw.githubusercontent.com/Legere-Ocr-Full/legereocr/main/ejemplos/factura_foto.jpg
+```
+
+PowerShell (Windows): `curl.exe -L -O https://raw.githubusercontent.com/Legere-Ocr-Full/legereocr/main/ejemplos/factura_foto.jpg`
 
 ```python
 from legereocr import Legere
 
 with Legere() as ocr:
-    print(ocr.text("scan.jpg"))
+    print(ocr.text("factura_foto.jpg"))     # or any image or PDF of yours
 ```
+
+**Against PaddleOCR 3.7** (same images, same metrics; every row comes from
+[docs/COMPARATIVA-PADDLEOCR.md](docs/COMPARATIVA-PADDLEOCR.md), the full function-by-function comparison, in Spanish):
+
+| Benchmark (metric) | LegereOCR | PaddleOCR |
+|---|---|---|
+| 172-image ground truth, reading (CER, lower is better) | **0.04733** | 0.118 (best config) |
+| Same, `heavy` degraded pages (CER) | **0.11001** | 0.31-0.42 |
+| Phone photos: UVDoc / SmartDoc-QA / CORD (CER) | **0.081 / 0.147 / 0.090** | 0.321 / 0.251 / 0.229 |
+| Time per page, ONNX Runtime 1.31 on both sides | 0.844 s | 0.880 s (about equal) |
+| Hard photometry set, 186 images (CER) | 0.1623 (0.0964 with the opt-in rescue) | **0.0928** |
+
+Speed is a tie; the gain is accuracy on degraded scans and photos, and Legere loses the last row by default. One machine and
+one set of benchmarks: details and caveats in [Key numbers](#key-numbers).
 
 > The detailed documentation (`docs/`) is written in Spanish. The entry-point files (this README, `SECURITY.md`,
 > `CONTRIBUTING.md`, `CHANGELOG.md`, `LICENSES.md`, `NOTICE`) are in English.
@@ -49,10 +72,18 @@ benchmark; the measured numbers are in [Key numbers](#key-numbers).
 
 To reproduce it (the time was measured on a Ryzen 9 9900X):
 
+```bash
+legere enhance factura_foto.jpg -o page.png
+legere tables factura_foto.jpg --json
+legere structure factura_foto.jpg --json - --json-keys en
+```
+
+PowerShell (Windows):
+
 ```powershell
-.venv\Scripts\legere.exe enhance ejemplos\factura_foto.jpg -o page.png
-.venv\Scripts\legere.exe tables ejemplos\factura_foto.jpg --json
-.venv\Scripts\legere.exe structure ejemplos\factura_foto.jpg --json - --json-keys en
+.venv\Scripts\legere.exe enhance factura_foto.jpg -o page.png
+.venv\Scripts\legere.exe tables factura_foto.jpg --json
+.venv\Scripts\legere.exe structure factura_foto.jpg --json - --json-keys en
 ```
 
 **[See all outputs →](GALLERY.md)** One example per output: searchable, presentable and transcribed PDF, Word, Excel,
@@ -148,9 +179,24 @@ shrinks to character errors.
 
 ## Installation
 
-Requires **Python 3.10 or newer**; development and measurements use 3.12 (onnxruntime 1.31 needs 3.11+: on 3.10 pip
-installs the latest version it can find). Commands are PowerShell (Windows); on Linux they are analogous
-(`python3.12`, `.venv/bin/`).
+Requires **Python 3.10 to 3.14**; development and measurements use 3.12 (onnxruntime 1.31 needs 3.11+: on 3.10 pip
+installs the latest version it can find). On Python 3.15 `pip install legereocr` fails with `from versions: none`, because
+`onnxruntime` does not publish cp315 wheels yet: use 3.14 or earlier until it does.
+
+Tested on Windows and Linux x86-64; macOS is untested. On Apple Silicon you need macOS 14 or newer (on macOS 12 and 13 pip
+only finds old `onnxruntime` wheels, 1.19 or older, never tried with Legere; on Python 3.13 none). Intel Macs: Python 3.10
+to 3.13.
+
+Linux and macOS (bash or zsh); the later `legere` and `python` commands assume this virtual environment is active:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip
+python -m pip install legereocr
+```
+
+Windows (PowerShell):
 
 ```powershell
 py -3.12 -m venv .venv
@@ -160,21 +206,40 @@ py -3.12 -m venv .venv
 
 With extras: `pip install "legereocr[rapido,word,excel]"`.
 
+> **Windows: use a short path.** Create the venv in a short folder (for example `C:\legere\.venv`) or
+> [enable long paths](https://learn.microsoft.com/windows/win32/fileio/maximum-file-path-limitation). The `onnx`
+> dependency ships deeply nested test data, and in a long path `pip install` fails with
+> `WinError 206: The filename or extension is too long`.
+
 The models are not part of the package: they are downloaded from their sources with sha256 verification (this includes
 `det_v6_tiny`, the default detector):
 
-```powershell
-.venv\Scripts\python.exe -m legereocr.motores.descarga
+```bash
+python -m legereocr.motores.descarga
 ```
 
-They are stored in `modelos/` (or in the folder named by `LEGERE_MODELOS`). To try it on the synthetic scanned PDFs in
-`ejemplos/` (clone the repository to get them):
+PowerShell: `.venv\Scripts\python.exe -m legereocr.motores.descarga`
+
+They are stored in `modelos/` **in the current folder**, and Legere looks for them there (or in the folder named by
+`LEGERE_MODELOS`). Run your scripts from the same folder, or set `LEGERE_MODELOS` to an absolute path; otherwise you get
+`ModelosFaltantesError`. To try it on the synthetic scanned PDFs of the repository (they are not in the wheel):
+
+```bash
+curl -L -O https://raw.githubusercontent.com/Legere-Ocr-Full/legereocr/main/ejemplos/acta_inicio_escaneada.pdf -O https://raw.githubusercontent.com/Legere-Ocr-Full/legereocr/main/ejemplos/registro_tabla_escaneado.pdf -O https://raw.githubusercontent.com/Legere-Ocr-Full/legereocr/main/ejemplos/certificado_presupuestal_escaneado.pdf
+legere info
+legere ocr acta_inicio_escaneada.pdf --summary
+legere markdown registro_tabla_escaneado.pdf --tables
+legere pdf certificado_presupuestal_escaneado.pdf
+```
+
+PowerShell (Windows):
 
 ```powershell
+curl.exe -L -O https://raw.githubusercontent.com/Legere-Ocr-Full/legereocr/main/ejemplos/acta_inicio_escaneada.pdf -O https://raw.githubusercontent.com/Legere-Ocr-Full/legereocr/main/ejemplos/registro_tabla_escaneado.pdf -O https://raw.githubusercontent.com/Legere-Ocr-Full/legereocr/main/ejemplos/certificado_presupuestal_escaneado.pdf
 .venv\Scripts\legere.exe info
-.venv\Scripts\legere.exe ocr ejemplos\acta_inicio_escaneada.pdf --summary
-.venv\Scripts\legere.exe markdown ejemplos\registro_tabla_escaneado.pdf --tables
-.venv\Scripts\legere.exe pdf ejemplos\certificado_presupuestal_escaneado.pdf
+.venv\Scripts\legere.exe ocr acta_inicio_escaneada.pdf --summary
+.venv\Scripts\legere.exe markdown registro_tabla_escaneado.pdf --tables
+.venv\Scripts\legere.exe pdf certificado_presupuestal_escaneado.pdf
 ```
 
 Optional extras (`pip install "legereocr[extra]"`):
@@ -182,7 +247,7 @@ Optional extras (`pip install "legereocr[extra]"`):
 | extra | what for |
 |---|---|
 | `rapido` | OpenVINO engine (f32): same text; 0.695 vs 0.844 s/page with ORT |
-| `word` / `excel` | `legere docx` / `legere xlsx` (python-docx / openpyxl) |
+| `word` / `excel` | `legere docx` / `legere xlsx` (python-docx / openpyxl); without them those two commands fail |
 | `beam` | beam decoding with hotwords and LM (pyctcdecode; kenlm separately) |
 | `codigos` | QR and barcodes (`legere ocr --barcodes`; zxing-cpp) |
 | `heic` | iPhone HEIC/HEIF photos |
@@ -191,11 +256,19 @@ Optional extras (`pip install "legereocr[extra]"`):
 | `servicio` | HTTP service with a job queue (`legere-servicio`); `legere-mcp` (MCP) does not need it |
 | `dev` | pytest and audit tooling (`rapidfuzz` is now a base dependency; `benchmark` is an empty compatibility extra) |
 
+- `pip install "legereocr[beam]"` only works on Python 3.10 to 3.12: `pyctcdecode` (0.5.0, the latest) requires `numpy<2`, so pip
+  downgrades numpy to 1.26 and OpenCV to 4.11. On 3.13 or newer the extra installs nothing, and if you ask for an LM
+  (`domain=`, `lm_path=`, `LEGERE_LM`) Legere warns and carries on with the greedy decoder. Beam is opt-in and only matters
+  with a domain LM.
+- `legere-mcp` only reads inside the folders you authorize and exits at startup if none is given (for safety). Client config:
+  `{"command": "uvx", "args": ["--from", "legereocr", "legere-mcp", "--raiz", "/path/to/documents"]}`; alternatively set
+  `LEGERE_MCP_RAICES` (folders separated by `;` on Windows and `:` on Linux and macOS).
+
 ## Quick start
 
 **English API.** Every public name of the main API has an English name (`Legere(profile="balanced")`, `doc.pages`, `line.text`,
 `legere pdf --output`, `X-Legere-Keys: en`…) and the Spanish names stay valid forever. The two are listed side by
-side in [docs/API-EN.md](docs/API-EN.md). The chart reader's own types (`chart.tabla()`, `kind`/`values` fields named `tipo`/`valores`) are still Spanish only.
+side in [docs/API-EN.md](docs/API-EN.md). The chart reader's own type is still Spanish only: `chart.tipo`, `chart.valores`, `chart.series`, `chart.categorias`, `chart.confianza` and `chart.tabla()` (there is no `chart.kind`).
 
 By default the engine runs plain and general: it assumes no domain language, document type or data to look for.
 
@@ -203,20 +276,25 @@ By default the engine runs plain and general: it assumes no domain language, doc
 from legereocr import Legere
 
 with Legere() as ocr:                      # profile "auto": adapts to the hardware
-    text = ocr.text("document.pdf")        # plain text in reading order
-    doc = ocr.analyze("scan.jpg")          # Document: lines, boxes, confidences, order
-    chart = ocr.read_chart("bars.png")     # chart type and values with confidence; `chart.tabla()` = [[category, series, value]]
+    text = ocr.text("acta_inicio_escaneada.pdf")   # plain text in reading order
+    doc = ocr.analyze("factura_foto.jpg")          # Document: lines, boxes, confidences, order
     print(doc.pages[0].lines[0].text)
 ```
 
-```powershell
+Both files are the samples downloaded in [Installation](#installation). To read a bar or pie chart, pass the image of the
+chart on its own (the whole image is the chart): `chart = ocr.read_chart("my_chart.png")`. Then `chart.tipo` is its type
+and `chart.tabla()` is `[[category, series, value]]` (doubtful values are left out). There is no chart sample in the repository.
+
+The file names below (`document.pdf`, `scan.pdf`, `photo.jpg`, `trans.json`...) stand for your own files. They work the same in bash and in PowerShell, with the virtual environment active (on Windows without activating it, write `.venv\Scripts\legere.exe` instead of `legere`):
+
+```bash
 legere text document.pdf                # the same from the terminal
 legere pdf scan.pdf                     # searchable PDF (the image is left untouched)
 legere layout document.pdf              # text with spatial layout, ideal for LLMs
 legere markdown document.pdf --tables   # semantic Markdown: headings, fields, real tables
 legere tables scan.pdf --md             # tables as records (headers + rows), no re-OCR
-legere xlsx scan.pdf -o tables.xlsx     # tables → Excel (cells rebuilt from the real lines)
-legere docx scan.pdf -o out.docx        # rebuild as EDITABLE Word: paragraphs + native tables + images
+legere xlsx scan.pdf -o tables.xlsx     # needs the `excel` extra; tables → Excel (cells rebuilt from the real lines)
+legere docx scan.pdf -o out.docx        # needs the `word` extra; rebuild as EDITABLE Word: paragraphs + native tables + images
 legere pdf scan.pdf --presentable --mrc --pdfa  # rebuilt PDF + MRC-lite compression + PDF/A-2B
 legere pdf scan.pdf --transcribed       # "born-digital" style PDF: real selectable text + bold titles; complex tables as an
                                         #   image with invisible text; signatures, stamps, logos and photos as images
@@ -244,7 +322,7 @@ sha256 hashes for provenance. Every command accepts `--help`.
 ### Profiles and hardware
 
 `legere info` shows the detected hardware, the chosen profile and the optional capabilities. `auto` resolves to
-`balanced` on any machine with 6 GB or more (below that, `light`); `accurate` is the highest-quality profile. All three
+`balanced` on any machine with 5 GB or more of total RAM, which includes a container's memory limit (below that, `light`); `accurate` is the highest-quality profile. `legere info` and the `legereocr.perfiles` log line say why, e.g. `auto → minimo: RAM total 4.0 GB < 5 GB`. `light` reads tables with the lighter path (no consensus), so a table can come out with fewer columns than with `balanced`; on a 3 to 5 GB machine you can force `--perfil balanced` (measured: about 2.7 GB peak with tables, fine from 3 GB, killed by the OOM killer at 2 GB). All three
 profiles use the PP-OCRv6 detector `det_v6_tiny`; `det_server` stays available through `Legere(det_model="det_server")`
 or `LEGERE_DET_MODELO`. INT8 quantization was measured and rejected (opt-in only, `LEGERE_INT8=1`). All `LEGERE_*`
 variables and the `Legere()` parameters are in [docs/CONFIGURACION.md](docs/CONFIGURACION.md), and how to get the most
@@ -279,10 +357,12 @@ To use Tesela, install its Python extension (module `tesela`, Python 3.12 or lat
 Legere. There are wheels for Windows x64 and Linux x64; elsewhere pip tries to build it, which needs a recent stable Rust
 toolchain:
 
-```powershell
+```bash
 python -m pip install tesela
-$env:LEGERE_MOTOR = "pagina"      # then run Legere as usual
+export LEGERE_MOTOR=pagina        # then run Legere as usual
 ```
+
+PowerShell: `$env:LEGERE_MOTOR = "pagina"` instead of the `export` line.
 
 Tesela's own [README](https://github.com/tesela-engine/tesela#readme) explains how to build it from its repository and how
 to reproduce its measurements.

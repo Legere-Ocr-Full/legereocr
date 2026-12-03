@@ -69,6 +69,8 @@ __all__ = ["Tabla", "Celda", "Figura", "ExtractorTablas", "extraer_tablas", "ext
            "UMBRAL_FIGURA_DEFECTO", "UMBRAL_TABLA_VISUAL"]
 
 _log = logging.getLogger("legereocr.tablas")
+_XL_AVISADOS: set[str] = set()      # modelos XL ya avisados como ausentes (una vez por proceso)
+_XL_AVISADOS_LOCK = threading.Lock()
 
 # --- CSV: prevención de inyección de fórmulas (OWASP CSV/formula injection) ---
 # El texto de las celdas viene de documentos HOSTILES (OCR de terceros). Una
@@ -345,7 +347,7 @@ class ExtractorTablas:
             from legereocr.api import ModelosFaltantesError
             raise ModelosFaltantesError(
                 "Faltan los modelos de tablas: " + ", ".join(faltantes)
-                + " — ejecutar .venv\\Scripts\\python.exe -m "
+                + " — ejecutar python -m "
                   "legereocr.motores.descarga layout_s tabla_slanet")
         self._detector = DetectorLayout(rutas["layout_s"], perfil)           # figuras y regiones visuales
         self._detector_tablas = self._armar_detector(ruta_modelo, perfil, layout)
@@ -581,7 +583,13 @@ class ExtractorTablas:
                 ruta = ruta_modelo(clave, self._modelos_dir)
                 if not ruta.is_file():
                     self._xl_fallidos.add(clave)
-                    _log.warning("estructura XL: falta el modelo %s; las tablas siguen con SLANet-plus", clave)
+                    # La descarga por defecto no baja este modelo opcional: no es un fallo. Una vez por proceso.
+                    with _XL_AVISADOS_LOCK:
+                        nuevo = clave not in _XL_AVISADOS
+                        _XL_AVISADOS.add(clave)
+                    if nuevo:
+                        _log.info("estructura XL: falta el modelo opcional %s; las tablas siguen con SLANet-plus "
+                                  "(para activarlo: python -m legereocr.motores.descarga %s)", clave, clave)
                     return None
                 try:
                     est = EstructuraSLANet(ruta, self._perfil_ort, vocabulario=list(VOCAB_SLANET),

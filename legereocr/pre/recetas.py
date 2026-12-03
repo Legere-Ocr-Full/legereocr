@@ -372,7 +372,10 @@ def proyeccion_croma(img: np.ndarray, cajas: list) -> np.ndarray | None:
     lab8 = cv2.cvtColor(np.ascontiguousarray(img[:, :, :3]), cv2.COLOR_BGR2LAB)
     mascara = np.zeros(img.shape[:2], np.uint8)
     for c in cajas:
-        cv2.fillPoly(mascara, [np.asarray(c, np.float32).round().astype(np.int32)], 1)
+        c = np.asarray(c, np.float32)
+        if not np.isfinite(c).all():
+            continue                # NaN/inf no se convierten a int32 (valor indefinido y RuntimeWarning)
+        cv2.fillPoly(mascara, [c.round().astype(np.int32)], 1)
     pix = lab8[mascara > 0].astype(np.float32)
     del mascara
     if len(pix) < 200:

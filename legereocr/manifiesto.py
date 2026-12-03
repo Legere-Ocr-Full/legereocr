@@ -325,7 +325,10 @@ def verificar(ruta_manifiesto: str | Path, *, base: str | Path | None = None, or
             raise ManifiestoError(f"el manifiesto pesa {n} bytes (tope {MAX_BYTES_MANIFIESTO})")
         datos = json.loads(r.read_text(encoding="utf-8"), object_pairs_hook=_sin_duplicadas)
     except (OSError, ValueError, RecursionError) as exc:   # ValueError: JSON, UTF-8, duplicadas, enteros enormes
-        raise ManifiestoError(f"no se puede leer el manifiesto: {type(exc).__name__}") from exc
+        causa = ("no existe el archivo" if isinstance(exc, FileNotFoundError)
+                 else "no es un JSON válido en UTF-8" if isinstance(exc, ValueError)
+                 else type(exc).__name__)
+        raise ManifiestoError(f"no se puede leer el manifiesto '{r.name}': {causa}") from exc
     if not isinstance(datos, dict) or datos.get("formato") != FORMATO:
         raise ManifiestoError(f"no es un manifiesto «{FORMATO}»")
     carpeta = Path(base) if base is not None else r.resolve().parent

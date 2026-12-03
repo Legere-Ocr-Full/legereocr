@@ -7,6 +7,13 @@ import numpy as np
 from legereocr.pre import digital, recetas, diagnostico
 
 
+def _texto(img, *args, **kw):
+    """``cv2.putText`` sobre un arreglo flotante (OpenCV 5 solo dibuja sobre uint8): dibuja en uint8 y devuelve a ``img``."""
+    u = np.clip(np.rint(img), 0, 255).astype(np.uint8)
+    cv2.putText(u, *args, **kw)
+    img[...] = u
+
+
 def _infografia():
     img = np.full((500, 700, 3), (160, 90, 20), np.uint8)
     cv2.circle(img, (200, 250), 120, (40, 220, 250), -1)
@@ -106,7 +113,7 @@ def _pagina_con(parche: np.ndarray) -> np.ndarray:
 def _escaneo_oscuro(gris=40, sigma=1.2, seed=0):
     rng = np.random.default_rng(seed)
     base = np.full((450, 400), gris, np.float32)
-    cv2.putText(base, "ACTA 202600000926", (20, 100), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (gris + 40,), 2)
+    _texto(base, "ACTA 202600000926", (20, 100), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (gris + 40,), 2)
     ruido = rng.normal(0, sigma, base.shape)
     g = np.clip(base + ruido, 0, 255).astype(np.uint8)
     return cv2.merge([g, g, g])

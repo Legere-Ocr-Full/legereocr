@@ -133,6 +133,8 @@ def _leer_imagen(ruta: str | Path) -> tuple[np.ndarray, float | None, bool]:
     # Guardia de bomba de descompresión: rechazar por la CABECERA antes de que
     # cv2.imdecode (sin protección propia) asigne la matriz BGR completa.
     heic = _es_heic(datos) and _registrar_heic()
+    if not heic and _es_heic(datos):
+        raise IngestaError(_motivo_sin_heic(ruta))
     origen = f"imagen '{ruta}'"
     ancho, alto = validar_cabecera(datos, origen=origen, heic=heic)
     truncada = False
@@ -207,7 +209,7 @@ def validar_cabecera(datos, *, origen: str = "imagen", heic: bool = False) -> tu
 def _medir_cabecera(datos: np.ndarray) -> tuple[int, int, str | None]:
     """``(ancho, alto, formato)`` según Pillow sin decodificar píxeles; ``(0, 0, None)`` si no abre."""
     try:
-        with Image.open(io.BytesIO(datos.tobytes())) as im:
+        with limites._abrir_imagen(io.BytesIO(datos.tobytes())) as im:
             ancho, alto = im.size
             # MPO (JPEG multi-imagen de cámaras) es un JPEG para la firma y para OpenCV
             formato = "JPEG" if im.format == "MPO" else im.format
@@ -224,6 +226,13 @@ def _es_heic(datos: np.ndarray) -> bool:
     cab = datos[:16].tobytes()
     return cab[4:8] == b"ftyp" and cab[8:12] in (b"heic", b"heix", b"mif1", b"msf1",
                                                 b"heif", b"hevc", b"heim", b"heis")
+
+
+def _motivo_sin_heic(ruta) -> str:
+    if not _entorno.booleano("LEGERE_HEIC", True):
+        return f"'{ruta}' es una imagen HEIC/HEIF y el soporte está desactivado (LEGERE_HEIC=0); quite esa variable para leerla"
+    return (f"'{ruta}' es una imagen HEIC/HEIF y falta el módulo opcional pillow-heif; "
+            "instálelo con: pip install \"legereocr[heic]\"")
 
 
 def _registrar_heic() -> bool:
@@ -245,7 +254,7 @@ def _registrar_heic() -> bool:
 def _decodificar_pil(datos: np.ndarray) -> np.ndarray | None:
     """Decodifica con PIL a BGR sin rotar (la orientación EXIF se aplica después)."""
     try:
-        with Image.open(io.BytesIO(datos.tobytes())) as im:
+        with limites._abrir_imagen(io.BytesIO(datos.tobytes())) as im:
             rgb = np.asarray(im.convert("RGB"))
     except Exception:
         return None
@@ -325,7 +334,7 @@ def tiene_exif_camara(ruta: str | Path) -> bool:
     if str(ruta).lower().endswith(".png") and _metadatos_png_archivo(ruta) is not None:
         return False        # PNG sin eXIf ni texto: Pillow no vería EXIF
     try:
-        with Image.open(ruta) as im:
+        with limites._abrir_imagen(ruta) as im:
             exif = im.getexif()
             ifd = exif.get_ifd(0x8769)
             return bool(exif.get(0x010F) or exif.get(0x0110) or 0x829A in ifd)
@@ -340,7 +349,7 @@ def _metadatos(datos: np.ndarray) -> tuple[int, float | None]:
         if r is not None:
             return 1, _dpi_valido(r[1])
     try:
-        with Image.open(io.BytesIO(datos.tobytes())) as im:
+        with limites._abrir_imagen(io.BytesIO(datos.tobytes())) as im:
             orientacion = im.getexif().get(_TAG_ORIENTACION, 1)
             dpi = im.info.get("dpi")
     except Exception:
@@ -385,7 +394,7 @@ def contar_frames(ruta: str | Path) -> int:
     1: la decodificación posterior lanzará el error legible que corresponda.
     """
     try:
-        with Image.open(ruta) as im:
+        with limites._abrir_imagen(ruta) as im:
             try:
                 return max(1, int(getattr(im, "n_frames", 1)))
             except Exception:
@@ -410,7 +419,7 @@ def pixeles_declarados(ruta: str | Path, indices) -> int:
     """
     total = 0
     try:
-        with Image.open(ruta) as im:
+        with limites._abrir_imagen(ruta) as im:
             for indice in indices:
                 im.seek(indice)
                 total += int(im.width) * int(im.height)
@@ -468,7 +477,7 @@ def leer_frame_y_estado(ruta: str | Path, indice: int) -> tuple[np.ndarray, floa
         return _leer_imagen(ruta)
     ruta = Path(ruta)
     try:
-        with Image.open(ruta) as im:
+        with limites._abrir_imagen(ruta) as im:
             im.seek(indice)
             dpi = _dpi_valido(im.info.get("dpi"))
             # Guardia de bomba ANTES de materializar el frame (convert/asarray

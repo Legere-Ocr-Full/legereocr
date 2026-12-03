@@ -36,11 +36,24 @@ __all__ = ["IngestaError", "PdfCifradoError", "SeguridadError", "PaginaCruda",
 
 _log = logging.getLogger("legereocr.ingesta")
 
-EXTENSIONES_IMAGEN = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp"}
+EXTENSIONES_IMAGEN = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".webp", ".heic", ".heif"}
 # Único formato de imagen que tratamos como documento multipágina real.
 _EXTENSIONES_MULTIFRAME = {".tif", ".tiff"}
 # Si la imagen no declara densidad en sus metadatos se asume escaneo típico.
 DPI_IMAGEN_DEFECTO = 300
+
+
+def _rechazar_imagen_con_extension_pdf(ruta: Path) -> None:
+    """Un ``.pdf`` cuyo contenido es una imagen (p. ej. un JPG renombrado) se rechaza con el formato real."""
+    try:
+        with open(ruta, "rb") as archivo:
+            cabecera = archivo.read(16)
+    except OSError:
+        return                       # la apertura del PDF informa el fallo de lectura
+    formato = imagenes.formato_por_firma(cabecera)
+    if formato is not None:
+        raise IngestaError(f"'{ruta}' tiene extensión .pdf pero su contenido es una imagen {formato}: "
+                           f"renómbrelo con su extensión real (.{formato.lower()})")
 
 
 def iterar_paginas(ruta: str | Path, dpi: int = 0, paginas: slice | None = None,
@@ -66,9 +79,16 @@ def iterar_paginas(ruta: str | Path, dpi: int = 0, paginas: slice | None = None,
     página se lanzan al acceder a ``PaginaCruda.imagen`` (capturables página a
     página).
     """
-    ruta = Path(ruta)
+    try:
+        ruta = Path(ruta)
+    except TypeError as exc:
+        raise IngestaError(f"ruta inválida: se esperaba un str o Path y llegó {type(ruta).__name__}") from exc
     if dpi < 0:
         raise IngestaError(f"dpi inválido: {dpi} (0 = adaptativo, >0 = fijo)")
+    if paginas is not None and not isinstance(paginas, slice):
+        raise IngestaError(f"paginas debe ser un slice (p. ej. slice(0, 3)) o None, no {type(paginas).__name__}")
+    if ruta.is_dir():
+        raise IngestaError(f"'{ruta}' es una carpeta, no un archivo (pase un PDF o una imagen)")
     if not ruta.is_file():
         raise IngestaError(f"no existe el archivo '{ruta}'")
     # Primera barrera (barata): tamaño del archivo, antes de entregarlo a
@@ -79,6 +99,7 @@ def iterar_paginas(ruta: str | Path, dpi: int = 0, paginas: slice | None = None,
         raise IngestaError(f"no se pudo consultar el tamaño de '{ruta}': {exc}") from exc
     extension = ruta.suffix.lower()
     if extension == ".pdf":
+        _rechazar_imagen_con_extension_pdf(ruta)
         return iterar_paginas_pdf(ruta, dpi=dpi, paginas=paginas,
                                   password=password)
     if extension in EXTENSIONES_IMAGEN:

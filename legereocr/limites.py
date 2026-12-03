@@ -103,9 +103,24 @@ import os
 import sys
 import threading
 import time
+import warnings
 from contextlib import contextmanager
 
+from PIL import Image
+
 from .ingesta.pdf import IngestaError
+
+def _abrir_imagen(fuente):
+    """``Image.open`` sin el aviso de Pillow entre MAX_IMAGE_PIXELS y el doble.
+
+    El tope de Legere es la autoridad y rechaza lo excesivo, así que ese aviso sobre una imagen ACEPTADA es ruido.
+    El filtro vale solo durante la apertura: no toca los filtros globales del proceso de quien importa Legere.
+    """
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message="Image size .* exceeds limit of",
+                                category=Image.DecompressionBombWarning)
+        return Image.open(fuente)
+
 
 _log = logging.getLogger("legereocr.limites")
 

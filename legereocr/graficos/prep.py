@@ -57,7 +57,7 @@ def inclinacion(img: np.ndarray) -> float:
     if lin is None:
         return 0.0
     angs, pesos = [], []
-    for x1, y1, x2, y2 in lin[:, 0]:
+    for x1, y1, x2, y2 in lin.reshape(-1, 4):      # OpenCV 4: (N, 1, 4); OpenCV 5: (N, 4)
         a = math.degrees(math.atan2(y2 - y1, x2 - x1))
         a = (a + 45.0) % 90.0 - 45.0                      # a (-45, 45]: 0 = horizontal o vertical
         if abs(a) <= 6.0:

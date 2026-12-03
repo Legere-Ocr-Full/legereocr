@@ -113,7 +113,7 @@ def test_estimar_nucleo_ciego_encuentra_el_movimiento():
     d = np.clip(1 - _pagina(300, 400).astype(np.float32) / 235.0, 0, 1)
     k_ver = D.k_linea(9, 30, 25)
     b = cv2.filter2D(d, -1, np.ascontiguousarray(k_ver[::-1, ::-1]), borderType=cv2.BORDER_REFLECT)
-    k = J.estimar_nucleo_ciego(b[20:276, 20:276])
+    k = J.estimar_nucleo_ciego(b[40:296, 40:296])   # ventana con texto en ambos renders de OpenCV 4 y 5
     assert k.shape == (25, 25) and abs(k.sum() - 1) < 1e-4 and (k >= 0).all()
     delta = np.zeros((25, 25), np.float32)
     delta[12, 12] = 1.0

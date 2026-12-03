@@ -372,7 +372,8 @@ def _parametros(nombre: str, args: dict) -> tuple[str, dict]:
     permitidos = {h["name"]: set(h["inputSchema"]["properties"]) for h in HERRAMIENTAS}[nombre]
     sobran = set(args) - permitidos
     if sobran:
-        raise ArgumentosInvalidos(f"argumentos no admitidos: {', '.join(sorted(sobran))[:200]}")
+        raise ArgumentosInvalidos(f"argumentos no admitidos: {', '.join(sorted(sobran))[:200]} "
+                                  f"(admitidos: {', '.join(sorted(permitidos))})")
     params: dict = {}
     if args.get("paginas"):
         m = re.fullmatch(r"(\d{1,5})(?:-(\d{1,5}))?", str(args["paginas"]).strip())
@@ -662,7 +663,11 @@ def main(argv: list[str] | None = None) -> int:
     try:
         raices = raices_mcp(args.raiz)
         if not raices:
-            raise ConfigError("sin raíces permitidas: use --raiz CARPETA o LEGERE_MCP_RAICES")
+            raise ConfigError(
+                "sin raíces permitidas: el servidor solo lee dentro de las carpetas que usted autorice. "
+                "Pase --raiz CARPETA (repetible), p. ej. `legere-mcp --raiz C:\\docs` o `legere-mcp --raiz /home/yo/docs`, "
+                "o defina LEGERE_MCP_RAICES con las carpetas separadas por "
+                f"'{os.pathsep}'. En un cliente MCP: \"args\": [\"--raiz\", \"/ruta/a/sus/documentos\"]")
         cfg = Configuracion.desde_entorno(host="127.0.0.1", perfil=args.perfil, modelos=args.modelos, plazo=args.plazo,
                                           trabajadores=1, cola=4)
     except ConfigError as exc:

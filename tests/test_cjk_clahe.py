@@ -8,6 +8,13 @@ import numpy as np
 from legereocr.pre import diagnostico, recetas
 
 
+def _texto(img, *args, **kw):
+    """``cv2.putText`` sobre un arreglo flotante (OpenCV 5 solo dibuja sobre uint8): dibuja en uint8 y devuelve a ``img``."""
+    u = np.clip(np.rint(img), 0, 255).astype(np.uint8)
+    cv2.putText(u, *args, **kw)
+    img[...] = u
+
+
 def _pagina_grisacea() -> np.ndarray:
     rng = np.random.default_rng(9)
     img = np.full((200, 300, 3), 215, np.uint8)
@@ -54,7 +61,7 @@ def test_diagnostico_solo_marca_cjk_cuando_corresponde():
 def _pagina_con_grano_de_fondo(sigma: float) -> np.ndarray:
     rng = np.random.default_rng(4)
     img = np.full((240, 400), 235.0)
-    cv2.putText(img, "abc", (20, 120), cv2.FONT_HERSHEY_SIMPLEX, 3.0, 40, 6)
+    _texto(img, "abc", (20, 120), cv2.FONT_HERSHEY_SIMPLEX, 3.0, 40, 6)
     img = cv2.GaussianBlur(img, (0, 0), 1.8) + rng.normal(0, sigma, img.shape)
     return cv2.cvtColor(np.clip(img, 0, 255).astype(np.uint8), cv2.COLOR_GRAY2BGR)
 

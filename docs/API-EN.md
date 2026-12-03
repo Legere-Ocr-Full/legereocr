@@ -32,7 +32,7 @@ with Legere(profile="balanced", lang="es") as ocr:          # = Legere(perfil="e
   español sigue valiendo y los dos a la vez dan `TypeError`.
 - **Perfiles**: `light` = `minimo`, `balanced` = `equilibrado`, `accurate` = `maximo`, más `auto`. Valen en el
   parámetro y en `resolver_perfil`. Lo que se reporta (`Perfil.nombre`) sigue siendo el nombre español.
-  `minimo` es el perfil de pocos recursos (equipos con < 6 GB de RAM), no «el rápido»: por eso `light` y no `fast`
+  `minimo` es el perfil de pocos recursos (equipos con < 5 GB de RAM), no «el rápido»: por eso `light` y no `fast`
   (la velocidad extra es el extra `[rapido]`, OpenVINO, que no es un perfil).
 - **Valores de `mode`** de los PDF: `faithful` = `fiel` (`presentable` es igual en los dos idiomas).
 - **Tipos**: `Document` es **la misma clase** que `Documento` (no una subclase). Los alias de campo son `property`

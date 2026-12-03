@@ -7,7 +7,7 @@ comprueba que cada variable del código aparece aquí y que cada variable de aqu
 ## Defaults vigentes
 
 El perfil `auto` elige por la RAM TOTAL del equipo (estable; la RAM libre del momento nunca cambia el
-modelo): `equilibrado` si hay 6 GB o más y `minimo` si hay menos. `maximo` solo se usa si se pide.
+modelo): `equilibrado` si hay 5 GB o más y `minimo` si hay menos. `maximo` solo se usa si se pide.
 Los tres perfiles usan el detector `det_v6_tiny` (si falta y no se pidió otro, `det_mobile` con aviso) y el
 reconocedor `rec_latin`. La tabla de cada perfil (workers, hilos, lote, lado de detección) vive en el
 docstring de `legereocr/perfiles.py`. `Legere(...)` aplica los overrides por kwarg sobre el perfil, y las

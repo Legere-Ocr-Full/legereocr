@@ -10,6 +10,13 @@ import pytest
 from legereocr import Legere, blanco, ingesta
 
 
+def _texto(img, *args, **kw):
+    """``cv2.putText`` sobre un arreglo flotante (OpenCV 5 solo dibuja sobre uint8): dibuja en uint8 y devuelve a ``img``."""
+    u = np.clip(np.rint(img), 0, 255).astype(np.uint8)
+    cv2.putText(u, *args, **kw)
+    img[...] = u
+
+
 def _papel(alto=2200, ancho=1700, nivel=245, ruido=0.0, semilla=1):
     g = np.full((alto, ancho), float(nivel), np.float32)
     if ruido:
@@ -30,7 +37,7 @@ def test_papel_limpio_y_con_ruido_es_blanco():
 @pytest.mark.parametrize("contraste", [14, 35, 110])
 def test_una_linea_corta_o_un_folio_no_es_blanco(contraste):
     g = _papel().astype(np.float32)
-    cv2.putText(g, "Folio 17", (700, 2100), cv2.FONT_HERSHEY_SIMPLEX, 0.9, 245 - contraste, 2, cv2.LINE_AA)
+    _texto(g, "Folio 17", (700, 2100), cv2.FONT_HERSHEY_SIMPLEX, 0.9, 245 - contraste, 2, cv2.LINE_AA)
     assert not blanco.pagina_en_blanco(_bgr(np.clip(g, 0, 255).astype(np.uint8)))[0]
 
 
@@ -52,7 +59,7 @@ def test_pagina_con_texto_sale_por_la_muestra_y_la_blanca_no():
     assert not en_blanco and medida == {"tinta_evidente": True}             # sin pagar la medida completa
     assert "celdas" in blanco.pagina_en_blanco(_bgr(_papel(ruido=1.2)))[1]  # la blanca sí se mide entera
     g = _papel().astype(np.float32)
-    cv2.putText(g, "Folio 17", (700, 2100), cv2.FONT_HERSHEY_SIMPLEX, 0.9, 20, 2, cv2.LINE_AA)
+    _texto(g, "Folio 17", (700, 2100), cv2.FONT_HERSHEY_SIMPLEX, 0.9, 20, 2, cv2.LINE_AA)
     en_blanco, medida = blanco.pagina_en_blanco(_bgr(g.astype(np.uint8)))
     assert not en_blanco and "celdas" in medida                             # una marca suelta la decide la medida completa
 

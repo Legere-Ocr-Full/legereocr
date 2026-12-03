@@ -555,3 +555,22 @@ def test_arena_rec_por_defecto_y_entorno(monkeypatch, tmp_path):
     monkeypatch.delenv("LEGERE_ARENA")
     monkeypatch.setenv("LEGERE_ARENA_REC", "0")
     assert resolver_perfil("maximo", hw, modelos_dir=tmp_path).arena_rec is False
+
+
+def test_umbral_de_auto_es_5_gb_y_explica_por_que():
+    """Medido: equilibrado con tablas pico 2.6-2.95 GB = <= 60 % de 5 GB. Un '6 GB' real reporta ~5.7 GB."""
+    from legereocr.perfiles import explicar_auto
+    assert resolver_perfil("auto", dict(HW_LAPTOP, ram_total_mb=5836)).nombre == "equilibrado"
+    assert resolver_perfil("auto", dict(HW_LAPTOP, ram_total_mb=5120)).nombre == "equilibrado"
+    assert resolver_perfil("auto", dict(HW_LAPTOP, ram_total_mb=5119)).nombre == "minimo"
+    assert explicar_auto(HW_ESCASO) .startswith("auto → minimo: RAM total 4.0 GB < 5 GB")
+    contenedor = dict(HW_ESCASO, limite_contenedor={"hilos": 2, "ram_total_mb": 4096, "memoria_mb": 4096})
+    assert "límite del contenedor" in explicar_auto(contenedor)
+    assert explicar_auto(HW_SERVIDOR) == "auto → equilibrado: RAM total 64.0 GB >= 5 GB"
+
+
+def test_auto_deja_en_el_log_por_que_eligio(caplog):
+    import logging
+    with caplog.at_level(logging.INFO, logger="legereocr.perfiles"):
+        resolver_perfil("auto", HW_ESCASO)
+    assert any("auto → minimo: RAM total 4.0 GB < 5 GB" in r.getMessage() for r in caplog.records)

@@ -35,8 +35,9 @@ from legereocr import relaciones as capa_relacional
 from legereocr._ingles import nombre_perfil_es, opcion_cli, opcion_claves_json, subcomando_cli, traducir_claves
 from legereocr.api import Legere
 from legereocr.hardware import detectar_hardware
+from legereocr.ingesta import IngestaError
 from legereocr.motores.dispositivo import describir as describir_dispositivo
-from legereocr.perfiles import resolver_dir_modelos, resolver_perfil
+from legereocr.perfiles import explicar_auto, resolver_dir_modelos, resolver_perfil
 from legereocr.post import union_paginas
 from legereocr.tipos import Documento, Pagina
 
@@ -243,6 +244,28 @@ def _carpeta_de_salida_valida(destino: Path, opcion: str) -> None:
                        "no un archivo")
     if not destino.parent.is_dir():
         raise ErrorUso(f"no existe la carpeta '{destino.parent}' para {opcion}")
+    if destino.exists() and not os.access(destino, os.W_OK):
+        raise ErrorUso(f"la salida '{destino}' para {opcion} existe y es de solo lectura")
+
+
+def _comprobar_entrada(args: argparse.Namespace) -> None:
+    """Falla ANTES de derivar salidas o cargar modelos si la entrada ``ruta`` no es un archivo.
+
+    Sin esta guarda, ``legere word NOEXISTE.pdf`` se quejaba de la carpeta del ``-o`` por defecto.
+    """
+    ruta = getattr(args, "ruta", None)
+    if not isinstance(ruta, str):
+        return
+    origen = Path(ruta)
+    if origen.is_dir():
+        raise IngestaError(f"'{origen}' es una carpeta, no un archivo (pase un PDF o una imagen)")
+    if not origen.is_file():
+        raise IngestaError(f"no existe el archivo '{origen}'")
+
+
+def _exigir_extension(salida: Path, extension: str, comando: str) -> None:
+    if salida.suffix.lower() != extension:
+        raise ErrorUso(f"la salida de '{comando}' debe terminar en {extension} (recibí '{salida.name}')")
 
 
 def _avisar_si_ilegible(pagina: Pagina) -> None:
@@ -303,6 +326,7 @@ def _cmd_info(args: argparse.Namespace) -> int:
         f"  AVX2: {_si(hw['avx2'])} | AVX-512: {_si(hw['avx512'])} | VNNI: {_si(hw['vnni'])}",
         "",
         f"Perfil auto resuelto: {perfil.nombre}",
+        f"  Por qué:          {explicar_auto(hw, perfil.nombre)}",
         f"  Modelos:          {perfil.det_modelo} + {perfil.rec_modelo}"
         f"{' (INT8)' if perfil.int8 else ''}",
         f"  Paralelismo:      {perfil.workers} página(s) × {perfil.intra_op} hilos ORT, "
@@ -786,12 +810,16 @@ def _cmd_excel(args: argparse.Namespace) -> int:
     if args.pagina is not None and args.pagina < 1:
         raise ErrorUso(f"--pagina inválida: {args.pagina} (la numeración "
                        "empieza en 1)")
+    _comprobar_entrada(args)
     origen = Path(args.ruta)
     salida = Path(args.salida) if args.salida else origen.with_suffix(".xlsx")
     if _es_mismo_archivo(origen, salida):
         raise ErrorUso(f"la salida '{salida}' es el documento de entrada; "
                        "elige otra ruta para el .xlsx")
+    _exigir_extension(salida, ".xlsx", "excel")
     _carpeta_de_salida_valida(salida, "-o")
+    from legereocr.salidas.excel import _openpyxl
+    _openpyxl()                                    # sin el extra: la receta de instalación ANTES de pagar el OCR
     ocr = _crear_legere(args)
     documento = ocr.excel(str(origen), str(salida), password=args.password,
                        pagina=args.pagina)
@@ -806,6 +834,7 @@ def _cmd_mejorar(args: argparse.Namespace) -> int:
     """Mejora de imagen SIN OCR: no crea ``Legere`` ni toca los modelos."""
     from legereocr.mejora import escribir_mejoradas, iterar_mejoradas
 
+    _comprobar_entrada(args)
     origen = Path(args.ruta)
     salida = (Path(args.salida) if args.salida else
               origen.with_name(f"{origen.stem}_mejorada"
@@ -846,6 +875,7 @@ def _cmd_word(args: argparse.Namespace) -> int:
     """
     from legereocr.ingesta import EXTENSIONES_IMAGEN
 
+    _comprobar_entrada(args)
     origen = Path(args.ruta)
     if origen.suffix.lower() not in EXTENSIONES_IMAGEN | {".pdf"}:
         soportadas = ", ".join(sorted(EXTENSIONES_IMAGEN))
@@ -855,7 +885,10 @@ def _cmd_word(args: argparse.Namespace) -> int:
     if _es_mismo_archivo(origen, salida):
         raise ErrorUso(f"la salida '{salida}' es el documento de entrada; "
                        "elige otra ruta para el .docx")
+    _exigir_extension(salida, ".docx", "word")
     _carpeta_de_salida_valida(salida, "-o")
+    from legereocr.salidas.word import _docx
+    _docx()                                        # sin el extra: la receta de instalación ANTES de pagar el OCR
     ocr = _crear_legere(args)
     documento = ocr.word(str(origen), str(salida),
                          password=getattr(args, "password", None))
@@ -880,6 +913,7 @@ def _cmd_svg(args: argparse.Namespace) -> int:
     """Salida VECTORIAL: SVG (o PDF vectorial con ``--pdf``) con las letras calcadas, no pegadas como imagen."""
     from legereocr.ingesta import EXTENSIONES_IMAGEN
 
+    _comprobar_entrada(args)
     origen = Path(args.ruta)
     if origen.suffix.lower() not in EXTENSIONES_IMAGEN | {".pdf"}:
         soportadas = ", ".join(sorted(EXTENSIONES_IMAGEN))
@@ -1449,7 +1483,11 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:  # IngestaError, ModelosFaltantesError, ORT, pikepdf...
         if getattr(args, "verbose", False):
             _log.exception("fallo de procesamiento")
-        print(f"legere: error: {type(exc).__name__}: {exc}", file=sys.stderr)
+        nombre = "" if type(exc) in (IngestaError, ImportError) else f"{type(exc).__name__}: "
+        ruta = getattr(args, "ruta", None)
+        if type(exc) is IngestaError and isinstance(ruta, str) and Path(ruta).is_dir():
+            exc = IngestaError(f"'{ruta}' es una carpeta, no un archivo (pase un PDF o una imagen)")
+        print(f"legere: error: {nombre}{exc}", file=sys.stderr)
         return CODIGO_PROCESO
 
 

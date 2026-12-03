@@ -140,6 +140,9 @@ def rasgos_geometria(cajas, alto: int, ancho: int) -> dict:
     if n < 3 or alto <= 0 or ancho <= 0:
         return out
     a = np.asarray(cajas, dtype=np.float64).reshape(-1, 4, 2)
+    a = a[np.isfinite(a).all(axis=(1, 2))]            # NaN/inf no son geometría: restar inf-inf daba NaN y avisos
+    if len(a) < 3:
+        return out
     x0, x1 = a[:, :, 0].min(1), a[:, :, 0].max(1)
     y0, y1 = a[:, :, 1].min(1), a[:, :, 1].max(1)
     w, h = x1 - x0, y1 - y0

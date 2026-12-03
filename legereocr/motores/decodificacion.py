@@ -185,6 +185,19 @@ def pyctcdecode_disponible() -> bool:
     return _constructor() is not None
 
 
+def mensaje_beam_no_disponible() -> str:
+    """Qué falta para el beam/LM, con el Python en uso y qué hacer (pyctcdecode fija ``numpy<2``)."""
+    import sys
+    version = f"{sys.version_info.major}.{sys.version_info.minor}"
+    if sys.version_info >= (3, 13):
+        return (f"el beam y el LM necesitan el paquete opcional 'pyctcdecode', que no se instala en Python {version} "
+                "(exige numpy 1.26, sin ruedas para 3.13 o superior): use Python 3.10 a 3.12 "
+                "(pip install \"legereocr[beam]\") o siga con el decodificador greedy, que no lo necesita")
+    return (f"el beam y el LM necesitan el paquete opcional 'pyctcdecode' (Python {version}): "
+            "pip install \"legereocr[beam]\" (baja numpy a 1.26 y OpenCV a 4.11); "
+            "sin él se usa el decodificador greedy")
+
+
 class DecodificadorBeam:
     """Beam search CTC sobre los logits del reconocedor, con hotwords por llamada.
 
@@ -205,10 +218,7 @@ class DecodificadorBeam:
     def __init__(self, charset: list[str] | str | Path, lm_ruta: str | Path | None = None,
                  unigramas_ruta: str | Path | None = None, con_espacio: bool = True):
         if _constructor() is None:
-            raise ImportError(
-                "DecodificadorBeam necesita el paquete opcional 'pyctcdecode' "
-                "(pip install pyctcdecode); sin él el pipeline sigue "
-                "funcionando con el greedy de siempre")
+            raise ImportError("DecodificadorBeam: " + mensaje_beam_no_disponible())
         if isinstance(charset, (str, Path)):
             charset = leer_charset(Path(charset))
         charset = list(charset)

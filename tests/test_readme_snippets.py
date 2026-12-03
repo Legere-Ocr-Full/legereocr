@@ -20,32 +20,33 @@ pytestmark = pytest.mark.slow
 
 RAIZ = Path(__file__).resolve().parent.parent
 LECTURAS = {"es": (RAIZ / "README.es.md", "Uso"), "en": (RAIZ / "README.md", "Quick start")}
-
-
-def _seccion_uso(idioma: str) -> str:
-    ruta, titulo = LECTURAS[idioma]
-    texto = ruta.read_text(encoding="utf-8")
-    m = re.search(rf"^## {titulo}\s*$(.*?)^## ", texto, re.S | re.M)
-    assert m, f"{ruta.name} ya no tiene la sección «## {titulo}»"
-    return m.group(1)
+LEEME = {"es": RAIZ / "README.es.md", "en": RAIZ / "README.md"}
+# Ejecutables con que el README invoca la CLI: ``legere`` (bash, venv activo) o la ruta del venv de Windows.
+PREFIJOS_CLI = ("legere ", ".venv\\Scripts\\legere.exe ", ".venv/bin/legere ")
 
 
 def _bloques(lenguaje: str, idioma: str) -> list[str]:
-    return re.findall(rf"```{lenguaje}\n(.*?)```", _seccion_uso(idioma), re.S)
+    """Bloques de código de TODO el README (instalación, ejemplo mínimo, «Míralo en acción», uso)."""
+    texto = LEEME[idioma].read_text(encoding="utf-8")
+    return re.findall(rf"```{lenguaje}\n(.*?)```", texto, re.S)
 
 
-def _comandos_cli(idioma: str) -> list[str]:
-    """Líneas ``legere ...`` de los bloques powershell, sin comentarios."""
+def _comandos_cli(idioma: str, lenguaje: str) -> list[str]:
+    """Líneas ``legere ...`` de los bloques de ese lenguaje, sin comentarios y sin el prefijo del ejecutable."""
     comandos = []
-    for bloque in _bloques("powershell", idioma):
+    for bloque in _bloques(lenguaje, idioma):
         for linea in bloque.splitlines():
-            if not linea.startswith("legere "):
-                continue            # continuaciones (`#   ...`) y vacías
-            comandos.append(re.split(r"\s+#(?:\s|$)", linea)[0].rstrip())
+            prefijo = next((p for p in PREFIJOS_CLI if linea.startswith(p)), None)
+            if prefijo is None:
+                continue            # continuaciones (`#   ...`), curl, pip, vacías
+            comandos.append("legere " + re.split(r"\s+#(?:\s|$)", linea[len(prefijo):])[0].rstrip())
     return comandos
 
 
-CASOS_CLI = [(i, c) for i in ("es", "en") if LECTURAS[i][0].exists() for c in _comandos_cli(i)]
+# bash corre en toda plataforma (shlex posix; las rutas del README son de una sola carpeta); PowerShell, solo en Windows
+CASOS_CLI = [(i, "bash", c) for i in ("es", "en") for c in _comandos_cli(i, "bash")]
+if sys.platform == "win32":
+    CASOS_CLI += [(i, "powershell", c) for i in ("es", "en") for c in _comandos_cli(i, "powershell")]
 
 
 @pytest.fixture(scope="module")
@@ -56,6 +57,12 @@ def entradas(tmp_path_factory) -> Path:
     pdf = RAIZ / "ejemplos" / "registro_tabla_escaneado.pdf"
     for nombre in ("documento.pdf", "escaneo.pdf", "document.pdf", "scan.pdf"):
         shutil.copy(pdf, d / nombre)
+    # Las muestras que el README descarga con curl del repo público salen de ejemplos/: si una falta, la URL del
+    # README daría 404 y la copia falla aquí.
+    for ruta, _ in LECTURAS.values():
+        if ruta.exists():
+            for nombre in set(re.findall(r"/ejemplos/([\w.-]+)", ruta.read_text(encoding="utf-8"))):
+                shutil.copy(RAIZ / "ejemplos" / nombre, d / nombre)
     img = Image.new("RGB", (1240, 400), "white")
     ImageDraw.Draw(img).text((60, 60), "CONTRATO 202600000926", fill="black")
     for nombre in ("escaneo.jpg", "foto.jpg", "scan.jpg", "photo.jpg"):
@@ -91,11 +98,20 @@ def _legere_exe() -> list[str]:
 
 @pytest.mark.parametrize("idioma", ["es", "en"])
 def test_readme_tiene_snippets(idioma):
-    assert len(_bloques("python", idioma)) == 3
-    assert len(_comandos_cli(idioma)) >= 8
+    assert len(_bloques("python", idioma)) == 4
+    assert len(_comandos_cli(idioma, "bash")) >= 14
 
 
-@pytest.mark.parametrize("idioma,indice", [(i, n) for i in ("es", "en") for n in range(3)])
+@pytest.mark.parametrize("idioma", ["es", "en"])
+def test_cada_comando_bash_tiene_su_variante_powershell(idioma):
+    """Las dos variantes del README no se desincronizan: mismos comandos ``legere`` con los mismos argumentos
+    (los del bloque de uso general, que valen en las dos shells, no llevan variante)."""
+    bash = _comandos_cli(idioma, "bash")
+    ps = _comandos_cli(idioma, "powershell")
+    assert ps and set(ps) <= set(bash), f"{idioma}: variantes PowerShell sin su gemela bash: {set(ps) - set(bash)}"
+
+
+@pytest.mark.parametrize("idioma,indice", [(i, n) for i in ("es", "en") for n in range(4)])
 def test_snippet_python_del_readme(entradas, idioma, indice):
     bloques = _bloques("python", idioma)
     assert indice < len(bloques), "el README tiene menos bloques python que los esperados"
@@ -107,10 +123,11 @@ def test_snippet_python_del_readme(entradas, idioma, indice):
     assert r.returncode == 0, f"snippet python #{indice} ({idioma}) falla:\n{r.stderr[-1500:]}"
 
 
-@pytest.mark.parametrize("idioma,comando", CASOS_CLI)
-def test_comando_cli_del_readme(entradas, idioma, comando):
+@pytest.mark.parametrize("idioma,variante,comando", CASOS_CLI)
+def test_comando_cli_del_readme(entradas, idioma, variante, comando):
     import shlex
-    partes = shlex.split(comando, posix=True)
+    partes = shlex.split(comando, posix=variante == "bash")
+    partes = [p.strip('"') for p in partes]
     assert partes[0] == "legere"
     r = subprocess.run(_legere_exe() + partes[1:], cwd=entradas,
                        capture_output=True, text=True, encoding="utf-8",

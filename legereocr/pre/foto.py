@@ -182,7 +182,8 @@ def _anillo_plano(img: np.ndarray) -> float:
     rango = (b.max(axis=(1, 3)) - b.min(axis=(1, 3))).max(-1)
     medio = b.mean(axis=(1, 3)).mean(-1)
     plano = (rango <= 2) & (medio >= 8) & (medio <= 247)
-    return float(plano[_anillo(plano, 0.06)].mean())
+    anillo = plano[_anillo(plano, 0.06)]
+    return float(anillo.mean()) if anillo.size else 0.0      # imagen menor que un bloque: sin anillo que medir
 
 
 def _recto_casi_lleno(ocup: float, perspectiva: float, q: np.ndarray) -> bool:

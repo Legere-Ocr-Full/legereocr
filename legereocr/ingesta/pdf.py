@@ -550,6 +550,16 @@ def _construir_pagina(ruta: Path, doc: pdfium.PdfDocument, indice: int,
         pagina_pdf.close()
 
 
+_MOTIVOS_PDFIUM = {1: "no se pudo leer el archivo", 2: "formato inválido (archivo corrupto, truncado o no es un PDF)",
+                   4: "protección no soportada", 5: "página no encontrada"}
+
+
+def _motivo_apertura(exc: Exception) -> str:
+    """Motivo en español de un fallo de apertura de pdfium (su mensaje es inglés y con ``Success`` si no hay páginas)."""
+    return _MOTIVOS_PDFIUM.get(getattr(exc, "err_code", None),
+                               "no se pudo cargar el documento (corrupto, sin páginas o no es un PDF)")
+
+
 def _abrir(ruta: Path, password: str | None = None, datos: bytes | None = None) -> pdfium.PdfDocument:
     """Abre el PDF por ruta o, con ``datos``, desde esa copia en memoria (sin handle del archivo).
 
@@ -567,7 +577,7 @@ def _abrir(ruta: Path, password: str | None = None, datos: bytes | None = None) 
                        else "requiere contraseña (parámetro password)")
             raise PdfCifradoError(
                 f"el PDF '{ruta}' está cifrado: {detalle}") from exc
-        raise IngestaError(f"no se pudo abrir el PDF '{ruta}': {exc}") from exc
+        raise IngestaError(f"no se pudo abrir el PDF '{ruta}': {_motivo_apertura(exc)}") from exc
     except OSError as exc:
         raise IngestaError(f"no se pudo abrir el PDF '{ruta}': {exc}") from exc
 

@@ -420,7 +420,7 @@ def verificar_entrada(ruta: Path, paginas: slice | None, max_paginas: int | None
         except IngestaError:
             raise EntradaRechazada("entrada_invalida", "la imagen está dañada o su formato no se admite") from None
         try:
-            with Image.open(ruta) as img:
+            with limites._abrir_imagen(ruta) as img:
                 total = 1
                 if max_paginas:
                     try:  # frames de un TIFF, acotado: no se recorren millones de IFD
