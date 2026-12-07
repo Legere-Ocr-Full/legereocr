@@ -22,6 +22,7 @@ import json
 import os
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -715,7 +716,7 @@ def _borrar_temporal(tmp: Path) -> None:
     try:
         tmp.unlink(missing_ok=True)
     except OSError as exc:   # en uso por otro proceso: lo limpia una descarga posterior
-        print(f"  no se pudo borrar el temporal {tmp.name} ({exc})", file=sys.stderr)
+        _decir(f"  no se pudo borrar el temporal {tmp.name} ({exc})", file=sys.stderr)
 
 
 def _limpiar_parciales(destino: Path) -> None:
@@ -822,7 +823,7 @@ def _descargar_url(url: str, tmp: Path, maximo: int | None = None) -> str:
                 f.write(bloque)
                 h.update(bloque)
                 if recibido - ultimo_aviso >= _PROGRESO_CADA:
-                    print(f"    ... {recibido / (1 << 20):.0f} MiB", flush=True)
+                    _decir(f"    ... {recibido / (1 << 20):.0f} MiB", flush=True)
                     ultimo_aviso = recibido
     except ErrorDescarga:
         tmp.unlink(missing_ok=True)
@@ -881,10 +882,10 @@ def _descargar_clave(clave: str, destino: str | Path = "modelos", *,
             if modelo.sha256_conocidos:
                 _verificar_hash_conocido(modelo, _sha256_archivo(final))
             _verificar_bytes(modelo, final)
-            print(f"  [{clave}] ya presente y válido: {final}")
+            _decir(f"  [{clave}] ya presente y válido: {final}")
             return final, None
         except ErrorDescarga as exc:
-            print(f"  [{clave}] archivo local inválido, se re-descarga ({exc})",
+            _decir(f"  [{clave}] archivo local inválido, se re-descarga ({exc})",
                   file=sys.stderr)
 
     _limpiar_parciales(final)
@@ -893,7 +894,7 @@ def _descargar_clave(clave: str, destino: str | Path = "modelos", *,
         for intento in range(1, reintentos + 1):
             tmp = _temporal_junto_a(final)
             try:
-                print(f"  [{clave}] descargando ({espejo.url.split('/')[2]}, "
+                _decir(f"  [{clave}] descargando ({espejo.url.split('/')[2]}, "
                       f"intento {intento}) ...", flush=True)
                 sha = _descargar_url(espejo.url, tmp)
                 if espejo.sha256 and sha != espejo.sha256:
@@ -908,17 +909,17 @@ def _descargar_clave(clave: str, destino: str | Path = "modelos", *,
                 _verificar_bytes(modelo, tmp)
                 # atómico: el destino solo aparece ya verificado
                 _publicar(tmp, final, lambda f: _sha256_archivo(f) in modelo.sha256_conocidos)
-                print(f"  [{clave}] OK -> {final} ({final.stat().st_size} bytes, "
+                _decir(f"  [{clave}] OK -> {final} ({final.stat().st_size} bytes, "
                       f"sha256 {sha[:12]}...)")
                 return final, espejo.url
             except ErrorDescarga as exc:
                 # Contenido corrupto o manipulado: inútil reintentar el mismo espejo.
                 errores.append(f"{espejo.url}: {exc}")
-                print(f"  [{clave}] espejo descartado: {exc}", file=sys.stderr)
+                _decir(f"  [{clave}] espejo descartado: {exc}", file=sys.stderr)
                 break
             except Exception as exc:  # red caída, timeout, HTTP 4xx/5xx
                 errores.append(f"{espejo.url} (intento {intento}): {exc}")
-                print(f"  [{clave}] fallo de red: {exc}", file=sys.stderr)
+                _decir(f"  [{clave}] fallo de red: {exc}", file=sys.stderr)
                 if intento < reintentos:
                     time.sleep(2 ** intento)
             finally:
@@ -933,6 +934,146 @@ def descargar(clave: str, destino: str | Path = "modelos", *,
         raise KeyError(f"Modelo desconocido: {clave!r}. Claves: {sorted(REGISTRO)}")
     ruta, _ = _descargar_clave(clave, destino, reintentos=reintentos, forzar=forzar)
     return ruta
+
+
+_CANDADO_AUTO = threading.Lock()   # una sola descarga automática a la vez dentro del proceso
+# Flujo de los avisos de la descarga en ESTE hilo (``None`` = stdout, como el CLI de descargas). La automática lo
+# pone en stderr sin tocar ``sys.stdout``: ``redirect_stdout`` es global y mandaba a stderr lo que OTROS hilos
+# escribían en stdout mientras duraba la descarga (respuestas de quien usa la librería, ``--json -``).
+_SALIDA = threading.local()
+# (carpeta absoluta, clave) -> (instante monotónico del fallo, motivo). Sin red, cada ``Legere()``, cada página que
+# escala o cada petición con tablas repetía los espejos con sus timeouts; un fallo no se reintenta antes de esto.
+_FALLOS: dict[tuple[str, str], tuple[float, str]] = {}
+_ESPERA_TRAS_FALLO_S = 600.0
+
+
+def _decir(*partes, **kw) -> None:
+    """``print`` de la descarga: a ``file`` si se da; si no, al flujo de este hilo (stderr en la automática)."""
+    if kw.get("file") is None:
+        kw["file"] = getattr(_SALIDA, "flujo", None) or sys.stdout
+    print(*partes, **kw)
+
+
+def descarga_automatica() -> bool:
+    """¿Se bajan solos los modelos que faltan? Sí, salvo ``LEGERE_DESCARGA=0`` (servidores sin internet)."""
+    from legereocr import _entorno
+
+    return _entorno.booleano("LEGERE_DESCARGA", True)
+
+
+def faltan_modelos(claves, destino: str | Path) -> list[str]:
+    """Claves de ``claves`` cuyo ONNX (o su charset, si el modelo lo lleva aparte) no está en ``destino``."""
+    carpeta = Path(destino)
+    faltan = []
+    for clave in dict.fromkeys(claves):
+        modelo = REGISTRO[clave]
+        falta = not (carpeta / modelo.archivo).is_file()
+        if not falta and (modelo.charset_yml_url or clave == "rec_latin"):
+            falta = not (carpeta / nombre_charset(clave)).is_file()
+        if falta:
+            faltan.append(clave)
+    return faltan
+
+
+def asegurar_modelos(claves, destino: str | Path, *, para: str = "") -> list[str]:
+    """Descarga a ``destino`` los modelos de ``claves`` que falten y devuelve las claves tocadas.
+
+    Es la descarga automática de la primera vez: misma ruta que ``python -m legereocr.motores.descarga``
+    (HTTPS, SHA-256 fijado en código, temporal + publicación atómica). No hace nada con ``LEGERE_DESCARGA=0``
+    (devuelve ``[]``: quien llama lanza su error de modelos faltantes). Avisa por stderr qué baja, cuántos MB y
+    adónde; lo que imprime la descarga va también a stderr para no ensuciar la salida del CLI. Un fallo (sin red,
+    disco lleno, carpeta sin permiso, hash que no casa) sale como ``ErrorDescarga`` con mensaje legible y sin dejar
+    archivos parciales. Con varios hilos, uno baja y los demás reutilizan lo publicado.
+    """
+    if not descarga_automatica():
+        return []
+    destino = Path(destino)
+    carpeta = os.path.abspath(destino)
+    with _CANDADO_AUTO:
+        pendientes = faltan_modelos(claves, destino)   # dentro del candado: otro hilo pudo bajarlos ya
+        if not pendientes:
+            return []
+        ahora = time.monotonic()
+        for clave in pendientes:
+            fallo = _FALLOS.get((carpeta, clave))
+            if fallo is not None and ahora - fallo[0] < _ESPERA_TRAS_FALLO_S:
+                raise ErrorDescarga(
+                    f"No se pudo descargar {clave} a {destino} hace {ahora - fallo[0]:.0f} s ({fallo[1]}); no se "
+                    f"reintenta hasta pasados {_ESPERA_TRAS_FALLO_S:.0f} s. Bájelo a mano (python -m "
+                    f"legereocr.motores.descarga {clave}) o fije LEGERE_MODELOS con LEGERE_DESCARGA=0")
+        mb = sum(REGISTRO[c].bytes_esperados for c in pendientes
+                 if not (destino / REGISTRO[c].archivo).is_file()) / (1 << 20)
+        _decir(f"legereocr: faltan modelos{(' para ' + para) if para else ''}: {', '.join(pendientes)} "
+               f"(~{mb:.0f} MB). Se descargan a {destino} (solo la primera vez; LEGERE_DESCARGA=0 lo apaga).",
+               file=sys.stderr, flush=True)
+        previo = getattr(_SALIDA, "flujo", None)
+        _SALIDA.flujo = sys.stderr
+        clave = pendientes[0]
+        try:
+            for clave in pendientes:
+                modelo = REGISTRO[clave]
+                if not (destino / modelo.archivo).is_file():
+                    _descargar_clave(clave, destino)
+                if clave == "rec_latin":
+                    asegurar_charset_latin(destino)
+                elif modelo.charset_yml_url:
+                    asegurar_charset_rec(clave, destino)
+        except Exception as exc:
+            ultima = str(exc).strip().splitlines()[-1] if str(exc).strip() else type(exc).__name__
+            _FALLOS[(carpeta, clave)] = (time.monotonic(), ultima[:300])    # solo la que falló: las demás no se probaron
+            raise ErrorDescarga(
+                f"No se pudo descargar {', '.join(pendientes)} a {destino}: {ultima[:300]}. Compruebe la conexión "
+                f"y el permiso de escritura, o bájelos a mano (python -m legereocr.motores.descarga) y fije "
+                f"LEGERE_MODELOS con LEGERE_DESCARGA=0") from exc
+        finally:
+            _SALIDA.flujo = previo
+        for clave in pendientes:
+            _FALLOS.pop((carpeta, clave), None)
+    return pendientes
+
+
+# Opcionales que el pipeline por defecto usa cuando están en disco (la foto se endereza con uvdoc, el orden de
+# lectura por columnas y el Markdown usan PP-DocLayoutV3, la lectura escalonada de páginas JPEG usa rec_v6_medium
+# con el rec latino). Sin ellos el resultado difiere del de la carpeta completa, así que la primera vez se bajan.
+OPCIONALES_OCR_DEFECTO = ("uvdoc", "layout_v3")
+OPCIONAL_ESCALONADO = "rec_v6_medium"
+
+
+def claves_opcionales_ocr(rec_modelo: str) -> tuple[str, ...]:
+    """Opcionales del camino por defecto del OCR; el rec medium escalonado solo acompaña al rec latino."""
+    return OPCIONALES_OCR_DEFECTO + ((OPCIONAL_ESCALONADO,) if rec_modelo == "rec_latin" else ())
+
+
+def asegurar_opcionales_ocr(rec_modelo: str, destino: str | Path, *, para: str = "el OCR") -> list[str]:
+    """Baja los opcionales del camino por defecto que falten; un fallo se avisa y NO tumba el OCR.
+
+    Devuelve las claves que quedaron en disco tras la llamada (para saber si el resultado es el completo).
+    """
+    claves = claves_opcionales_ocr(rec_modelo)
+    try:
+        asegurar_modelos(claves, destino, para=para)
+    except ErrorDescarga as exc:
+        _decir(f"legereocr: aviso: no se pudieron bajar los modelos opcionales ({exc}); el resultado puede diferir "
+              f"del de la carpeta completa (fotos sin enderezar, orden de lectura por heurística).",
+              file=sys.stderr, flush=True)
+    return [c for c in claves if not faltan_modelos([c], destino)]
+
+
+CLAVES_MEJORA = ("det_v6_tiny", "rec_latin", "uvdoc")
+
+
+def asegurar_para_mejora(destino: str | Path | None = None) -> list[str]:
+    """Mejora de imagen sin OCR: baja (si faltan) los modelos de sus jueces y de UVDoc para que el resultado sea el
+    mismo que con la carpeta completa. Un fallo se avisa por stderr y no tumba la mejora."""
+    if destino is None:
+        from legereocr.perfiles import resolver_dir_modelos
+        destino = resolver_dir_modelos()
+    try:
+        return asegurar_modelos(CLAVES_MEJORA, destino, para="la mejora de imagen")
+    except ErrorDescarga as exc:
+        _decir(f"legereocr: aviso: no se pudieron bajar los modelos de la mejora ({exc}); el resultado puede diferir "
+              f"del de la carpeta completa.", file=sys.stderr, flush=True)
+        return []
 
 
 def extraer_charset(ruta_onnx: str | Path) -> list[str] | None:
@@ -1018,7 +1159,7 @@ def asegurar_charset_latin(destino: str | Path = "modelos") -> tuple[Path, str]:
             return salida, f"dict_oficial:{url}"
         except Exception as exc:
             ultimo_error = exc
-            print(f"  [charset] fallo {url}: {exc}", file=sys.stderr)
+            _decir(f"  [charset] fallo {url}: {exc}", file=sys.stderr)
     raise ErrorDescarga(f"No se pudo obtener el charset latin: {ultimo_error}")
 
 
@@ -1073,7 +1214,7 @@ def asegurar_charset_rec(clave: str, destino: str | Path = "modelos") -> Path:
             verificar_charset(clave, salida)
             return salida
         except ModeloAlteradoError as exc:
-            print(f"  [{clave}] charset local inválido, se regenera ({exc})", file=sys.stderr)
+            _decir(f"  [{clave}] charset local inválido, se regenera ({exc})", file=sys.stderr)
     with _abrir(modelo.charset_yml_url) as r:
         crudo = _leer_acotado(r, _MAX_TEXTO, modelo.charset_yml_url)
     if hashlib.sha256(crudo).hexdigest() != modelo.charset_yml_sha256:

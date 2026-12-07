@@ -328,7 +328,7 @@ class Ranura:
         lector_avisos, escritor_avisos = ctx.Pipe(duplex=False)
         opciones = {"perfil": g.cfg.perfil, "modelos": g.cfg.modelos, "precalentar": g.cfg.precalentar,
                     "tope_mb": g.cfg.tope_mb, "division": g.cfg.trabajadores, "plazo": g.cfg.plazo,
-                    "tmp": str(self.tmp)}
+                    "tmp": str(self.tmp), "sin_descarga": getattr(g, "_sin_descarga", False)}
         proceso = ctx.Process(target=_entrada_trabajador,
                               args=(hijo, g.procesador, g.iniciador, opciones, lector_avisos),
                               name=f"legere-trabajador-{self.indice}", daemon=True)
@@ -564,10 +564,39 @@ class Gestor:
         self._conserje = threading.Thread(target=self._bucle_conserje, name="legere-conserje", daemon=True)
 
     # ------------------------------------------------------------ ciclo de vida
+    def _bajar_modelos_una_vez(self) -> None:
+        """Primera vez sin modelos: se bajan AQUÍ, antes de arrancar los procesos, para que no descarguen todos a la vez.
+
+        Si falla algo (sin red, espejo caído, sin permiso), los trabajadores arrancan con ``LEGERE_DESCARGA=0``: cada
+        trabajador que nace (también el que reemplaza a uno muerto por plazo o memoria) repetiría si no los espejos con
+        sus timeouts, y una petición hostil que mata trabajadores los dejaría sin arrancar minutos.
+        """
+        self._sin_descarga = False
+        try:
+            from legereocr.motores.descarga import (REGISTRO, asegurar_modelos, asegurar_opcionales_ocr,
+                                                    claves_opcionales_ocr, descarga_automatica)
+            from legereocr.perfiles import resolver_dir_modelos, resolver_perfil
+
+            if not descarga_automatica():
+                return
+            carpeta = resolver_dir_modelos(self.cfg.modelos)
+            p = resolver_perfil(self.cfg.perfil, modelos_dir=carpeta)
+            asegurar_modelos([c for c in (p.det_modelo, p.rec_modelo, "ori_pagina", "ori_linea") if c in REGISTRO],
+                             carpeta, para="el servicio")      # un ONNX propio (ruta) no es del registro
+            presentes = asegurar_opcionales_ocr(p.rec_modelo, carpeta, para="el servicio")
+            if len(presentes) < len(claves_opcionales_ocr(p.rec_modelo)):
+                self._sin_descarga = True
+                _log.warning("faltan modelos opcionales; los trabajadores no reintentan la descarga")
+        except Exception as exc:      # el trabajador repite la comprobación (sin bajar) y reporta el error claro
+            self._sin_descarga = True
+            _log.warning("no se pudieron preparar los modelos antes de arrancar: %s", exc)
+
     def iniciar(self, esperar: float = 0.0) -> bool:
         """Arranca ranuras y conserje; con ``esperar`` > 0 espera a que todos estén listos."""
         with self._cond:
             self._admite = True
+        if self.iniciador == INICIADOR:
+            self._bajar_modelos_una_vez()
         for r in self._ranuras:
             r.hilo.start()
         self._conserje.start()

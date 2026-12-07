@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from legereocr import Legere
 from legereocr.api import ModelosFaltantesError
-from legereocr.perfiles import candidatas_modelos, resolver_dir_modelos
+from legereocr.perfiles import candidatas_modelos, carpeta_cache_modelos, resolver_dir_modelos
 
 RAIZ = Path(__file__).resolve().parent.parent
 from tests._modelos import dir_modelos  # noqa: E402
@@ -39,12 +39,19 @@ def test_resolucion_explicito_gana_a_entorno(monkeypatch, tmp_path):
     assert resolver_dir_modelos() == tmp_path / "env"
 
 
-def test_resolucion_sin_entorno_usa_local_o_paquete(monkeypatch, tmp_path):
+def test_resolucion_sin_entorno_usa_local_con_modelos_o_cache(monkeypatch, tmp_path):
     monkeypatch.delenv("LEGERE_MODELOS", raising=False)
-    monkeypatch.chdir(tmp_path)           # sin ./modelos: junto al paquete o fallback
-    esperado = candidatas_modelos()[-1]
-    assert resolver_dir_modelos() == (esperado if esperado.is_dir() else Path("modelos"))
-    (tmp_path / "modelos").mkdir()
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "cache"))
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path / "casa"))
+    monkeypatch.chdir(tmp_path)
+    junto = candidatas_modelos()[-2]
+    if not junto.is_dir():                 # sin ./modelos ni modelos junto al paquete: la caché del usuario
+        assert resolver_dir_modelos() == carpeta_cache_modelos()
+    (tmp_path / "modelos").mkdir()         # carpeta vacía no tapa a la caché
+    if not junto.is_dir():
+        assert resolver_dir_modelos() == carpeta_cache_modelos()
+    (tmp_path / "modelos" / "PP-OCRv6_tiny_det.onnx").write_bytes(b"0")
     assert resolver_dir_modelos() == Path("modelos")
 
 

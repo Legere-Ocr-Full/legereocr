@@ -2026,6 +2026,7 @@ class _LegereNucleo:
                                 f"{campo}={clave!r} no es un modelo de {rol} (válidos: "
                                 + ", ".join(sorted(c for c, m in _registro().items() if m.rol == rol))
                                 + ")")
+                    self._descargar_base()
                     try:
                         rutas = {
                             clave: ruta_modelo(clave, self._modelos_dir)
@@ -2047,7 +2048,7 @@ class _LegereNucleo:
                         raise ModelosFaltantesError(
                             "Faltan modelos ONNX: " + ", ".join(faltantes)
                             + probadas + " — ejecutar python -m "
-                              "legereocr.motores.descarga"
+                              "legereocr.motores.descarga (o quite LEGERE_DESCARGA=0 para que se bajen solos)"
                             + "".join(f" {c}" for c, r in rutas.items()
                                       if not r.is_file() and c not in ("ori_pagina", "ori_linea")
                                       and _registro()[c].opcional))
@@ -2069,6 +2070,43 @@ class _LegereNucleo:
                 valor = self._motores
         self._verificar_abierto()
         return valor
+
+    def _descargar_base(self) -> None:
+        """Baja a la carpeta de modelos los que el OCR necesita y faltan (primera vez; ``LEGERE_DESCARGA=0`` lo apaga).
+
+        Ocurre aquí, en el proceso que va a leer y antes de abrir sesiones: ningún worker del pool descarga.
+        Sin red, el detector por defecto (espejo único) cae a ``det_mobile`` como cuando falta en disco.
+        """
+        from legereocr.motores.descarga import (ErrorDescarga, asegurar_modelos, claves_opcionales_ocr,
+                                                faltan_modelos)
+
+        registro = _registro()
+        claves = [c for c in (self._perfil.det_modelo, self._perfil.rec_modelo, "ori_pagina", "ori_linea")
+                  if c in registro]
+        opcionales = claves_opcionales_ocr(self._perfil.rec_modelo)
+        if not faltan_modelos(claves, self._modelos_dir):
+            self._descargar_opcionales(opcionales)
+            return
+        try:
+            asegurar_modelos(claves, self._modelos_dir, para="el OCR")
+        except ErrorDescarga as exc:
+            if self._det_explicito or self._perfil.det_modelo != DET_DEFECTO:
+                raise ModelosFaltantesError(str(exc)) from exc
+            _log.warning("no se pudo bajar %s (%s); se prueba con %s", DET_DEFECTO, exc, DET_RESPALDO)
+            try:
+                asegurar_modelos([DET_RESPALDO] + [c for c in claves if c != DET_DEFECTO],
+                                 self._modelos_dir, para="el OCR")
+            except ErrorDescarga as exc2:
+                raise ModelosFaltantesError(str(exc2)) from exc2
+            self._respaldo_detector()
+        self._descargar_opcionales(opcionales)
+
+    def _descargar_opcionales(self, opcionales) -> None:
+        """Opcionales del camino por defecto (uvdoc, layout V3, rec medium): mismos resultados que la carpeta completa."""
+        from legereocr.motores.descarga import asegurar_opcionales_ocr, faltan_modelos
+
+        if faltan_modelos(opcionales, self._modelos_dir):
+            asegurar_opcionales_ocr(self._perfil.rec_modelo, self._modelos_dir)
 
     def _rec_escalonado(self) -> Reconocedor | None:
         """Reconocedor medium de la lectura escalonada (solo páginas bloqueadas por JPEG); ``None`` si no aplica."""
@@ -2157,12 +2195,17 @@ class _LegereNucleo:
                     self._verificar_abierto()
                     ruta = ruta_modelo(ESCALADA_DET_MODELO, self._modelos_dir)
                     if not ruta.is_file():
-                        try:        # opcional (88 MB): se baja la primera vez que una página escala
-                            descargar(ESCALADA_DET_MODELO, self._modelos_dir)
+                        from legereocr.motores.descarga import asegurar_modelos
+                        try:        # opcional (88 MB): se baja la primera vez que una página escala (LEGERE_DESCARGA=0 lo apaga)
+                            asegurar_modelos([ESCALADA_DET_MODELO], self._modelos_dir, para="la escalada")
                         except Exception as exc:
                             raise ModelosFaltantesError(
                                 f"Falta el detector de la escalada: {ruta} y no se pudo bajar ({exc}) - ejecutar "
                                 f"python -m legereocr.motores.descarga {ESCALADA_DET_MODELO}") from exc
+                        if not ruta.is_file():
+                            raise ModelosFaltantesError(
+                                f"Falta el detector de la escalada: {ruta} (LEGERE_DESCARGA=0) - ejecutar "
+                                f"python -m legereocr.motores.descarga {ESCALADA_DET_MODELO}")
                     lado_tope = _escalada_lado()
                     perfil = replace(self._perfil, nombre=self._perfil.nombre + "+escalada",
                                      det_modelo=ESCALADA_DET_MODELO, det_int8=None,
@@ -2258,13 +2301,19 @@ class _LegereNucleo:
         ruta = ruta_modelo(clave, self._modelos_dir)
         if ruta.is_file() and (self._modelos_dir / nombre_charset(clave)).is_file():
             return
-        try:
-            descargar_reconocedor(clave, self._modelos_dir)
+        from legereocr.motores.descarga import asegurar_modelos
+        try:        # misma vía que la base: HTTPS + SHA-256, avisos a stderr y LEGERE_DESCARGA=0 respetado
+            asegurar_modelos([clave], self._modelos_dir, para=f"el reconocedor {clave}")
         except Exception as exc:
             raise ModelosFaltantesError(
                 f"No se pudo obtener el reconocedor {clave}"
                 + (f" (idioma={self._idioma!r})" if self._idioma is not None else "")
                 + f": {exc}") from exc
+        if not (ruta.is_file() and (self._modelos_dir / nombre_charset(clave)).is_file()):
+            raise ModelosFaltantesError(
+                f"Falta el reconocedor {clave}"
+                + (f" (idioma={self._idioma!r})" if self._idioma is not None else "")
+                + f" en {self._modelos_dir} (LEGERE_DESCARGA=0) - ejecutar python -m legereocr.motores.descarga {clave}")
 
     def _avisar_lm_sin_pyctcdecode(self) -> None:
         """Un LM pedido (``dominio=``, ``lm_ruta=`` o ``LEGERE_LM``) sin pyctcdecode no falla, pero se dice."""

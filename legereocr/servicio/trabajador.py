@@ -355,6 +355,9 @@ def iniciar(opciones: dict) -> dict:
     from legereocr.api import Legere
     from legereocr.perfiles import resolver_dir_modelos, resolver_perfil
 
+    if opciones.get("sin_descarga"):
+        # el gestor ya intentó bajar los modelos y falló: este proceso no repite los espejos (ver Gestor)
+        os.environ["LEGERE_DESCARGA"] = "0"
     plazo = int(opciones.get("plazo") or 0)
     if plazo > 0 and not os.environ.get("LEGERE_MAX_SEGUNDOS", "").strip():
         # corte suave antes de que la cola mate el proceso: sale el resultado parcial, no un 504. Con el motor nativo

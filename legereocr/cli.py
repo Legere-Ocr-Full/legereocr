@@ -831,7 +831,7 @@ def _cmd_excel(args: argparse.Namespace) -> int:
 
 
 def _cmd_mejorar(args: argparse.Namespace) -> int:
-    """Mejora de imagen SIN OCR: no crea ``Legere`` ni toca los modelos."""
+    """Mejora de imagen SIN OCR: no crea ``Legere``; solo baja (primera vez) los modelos de sus jueces y UVDoc."""
     from legereocr.mejora import escribir_mejoradas, iterar_mejoradas
 
     _comprobar_entrada(args)

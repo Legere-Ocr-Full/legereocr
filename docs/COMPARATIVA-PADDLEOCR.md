@@ -504,8 +504,8 @@ Legere `auto`; «nada» = `LEGERE_FOTO=0`.
 |---|---|---|---|---|---|
 | UVDoc benchmark, prueba (25), verdad regenerada (27-oct) | 0.162 | **0.0812** | 0.359 | 0.321 | -0.240 [-0.365, -0.130] (contra Paddle sin preproc.: -0.278 [-0.393, -0.158]) |
 | UVDoc benchmark, prueba (25), verdad anterior (cifras del 20-oct, solo histórico) | 0.151 | 0.081 | 0.359 | 0.321 | -0.240 [-0.365, -0.131] |
-| SmartDoc-QA (30) | 0.209 | **0.167** | 0.699 | 0.251 | -0.084 [-0.159, -0.018] |
-| CORD, tickets (30) | 0.157 | **0.137** | 0.192 | 0.229 | -0.093 [-0.160, -0.028] |
+| SmartDoc-QA (30) | 0.209 | **0.167** (22-oct; re-medido el 26-oct: **0.1474**) | 0.699 | 0.251 | -0.084 [-0.159, -0.018] (con la cifra del 22-oct) |
+| CORD, tickets (30) | 0.157 | **0.137** (22-oct; re-medido el 26-oct: **0.0901**) | 0.192 | 0.229 | -0.093 [-0.160, -0.028] (con la cifra del 22-oct) |
 
 Techo: **—** (la lectura de la misma página plana es la referencia solo en el banco UVDoc). Tiempo medio por página
 (máquina con otras cargas, orden de magnitud): Legere 8.2 / 5.6 / 1.0 s frente a Paddle con UVDoc 15.5 / 30.0 / 3.6 s.
@@ -1918,7 +1918,8 @@ pág/min); con `rapido`, Legere rinde 2.3 veces más que Paddle con N=2 (119-121
 
 | concepto | Legere | Paddle |
 |---|---|---|
-| Instalado con pip (todas las dependencias) | 242 MB (`pip install legereocr`); 479 MB con `[rapido]` (OpenVINO pesa 244 MB instalado) | 758 MB (`paddlepaddle` 360 MB + OpenCV contrib 121 MB + ...), 681 MB sin onnxruntime |
+| Instalado con pip (todas las dependencias; venv limpio, Python 3.12, Windows, 7-dic-2026) | 331 MB (`pip install legereocr` 0.3.2); 583 MB con `[rapido]` (OpenVINO pesa 252 MB instalado) | 891 MB (`paddleocr` 3.7.0 + `paddlepaddle` 3.3.1: `paddle` 393 MB, OpenCV contrib 122, pandas 76, modelscope 62, ...) |
+| Modelos que baja el primer uso de 0.3.2 (camino por defecto; antes de 0.3.2, a mano) | 245 MB (det v6 tiny 1.7 + rec latín 7.5 + orientaciones 7.5 + UVDoc 30.2 + PP-DocLayoutV3 124.5 + rec v6 medium 73.0) | — |
 | Modelos en disco, equivalente a v5 mobile | 19.6 MB (det mobile 4.6 + rec latín 7.5 + orientación línea 1.0 + orientación doc 6.5) | 27 MB (det 5 + rec 8 + orientación línea 7 + orientación doc 7) |
 | Modelos, equivalente a v5 server | 99 MB | 107 MB |
 | Modelos v6 | 59 MB det v6 (opcional) | 148 MB (det 60 + rec 74 + orientaciones 14) |

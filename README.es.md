@@ -8,12 +8,14 @@
 
 [![Licencia: Apache-2.0](https://img.shields.io/badge/licencia-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10-3.14](https://img.shields.io/badge/python-3.10%20a%203.14-blue.svg)](#instalación)
-[![Versión 0.3.1](https://img.shields.io/badge/versi%C3%B3n-0.3.1-informational.svg)](CHANGELOG.md)
+[![Versión 0.3.2](https://img.shields.io/badge/versi%C3%B3n-0.3.2-informational.svg)](CHANGELOG.md)
 [![Corre en CPU, sin GPU](https://img.shields.io/badge/corre%20en-CPU%2C%20sin%20GPU-brightgreen.svg)](#perfiles-y-hardware)
 
 [Instalación](#instalación) · [Uso](#uso) · [Míralo en acción](#míralo-en-acción) · [Cifras clave](#cifras-clave) · [Documentación](#documentación) · [English](README.md)
 
 </div>
+
+<img src=".github/assets/showcase-photo-es.jpg" alt="Foto de celular de una factura junto a la página que LegereOCR aplanó y limpió, con cada línea detectada en un recuadro; 0 letras o dígitos mal leídos, 1.3 s por página en CPU" width="100%">
 
 > *Legere* — latín: **leer**.
 
@@ -64,8 +66,6 @@ por defecto. Una máquina y un conjunto de bancos: detalle y salvedades en las c
 Salida real de LegereOCR sobre [`ejemplos/factura_foto.jpg`](ejemplos/factura_foto.jpg), una foto de celular sintética de
 una factura: todos sus nombres y números son ficticios, y `ejemplos/generar_foto_factura.py` la reconstruye. Es una
 muestra, no un banco de pruebas; las cifras medidas están en [Cifras clave](#cifras-clave).
-
-<img src=".github/assets/showcase-photo-es.jpg" alt="Foto de celular de una factura junto a la página que LegereOCR aplanó y limpió, con cada línea detectada en un recuadro; 0 letras o dígitos mal leídos, 1.3 s por página en CPU" width="100%">
 
 <img src=".github/assets/showcase-table-es.jpg" alt="La tabla de la factura en la foto junto a los registros que extrajo LegereOCR, con el subtotal y el total comprobados aritméticamente" width="100%">
 
@@ -151,7 +151,7 @@ onnxruntime`; IC95 pareado). Paddle es la referencia, no la meta. Detalle, méto
 | Tiempo por página, ONNX Runtime 1.31 en ambos | **0.844 s** (`equilibrado`) | 0.880 s (v5 mobile) | — |
 | Tiempo por página con el extra `rapido` (OpenVINO) | **0.695 s** (`equilibrado`) | — | — |
 | Tiempo por página con el motor opcional Tesela (otra corrida: ONNX Runtime 0.719 s, OpenVINO 0.586 s) | **0.427 s** (`equilibrado`) | — | — |
-| RAM pico en la corrida con ONNX Runtime 1.31 (la fila de 0.844 s) · tamaño instalado | **0.538 GB · 242 MB** | 1.496 GB · 758 MB | — |
+| RAM pico en la corrida con ONNX Runtime 1.31 (la fila de 0.844 s) · tamaño de la instalación con pip, sin modelos | **0.538 GB · 331 MB** | 1.496 GB · 891 MB | — |
 
 Bancos públicos completos con sus evaluadores oficiales (no son un cara a cara con Paddle):
 
@@ -213,17 +213,30 @@ Con extras: `pip install "legereocr[rapido,word,excel]"`.
 > `onnx` trae datos de prueba muy anidados y, en una ruta larga, `pip install` falla con
 > `WinError 206: The filename or extension is too long`.
 
-Los modelos no van en el paquete: se bajan de sus fuentes verificando sha256 (incluye `det_v6_tiny`, el detector por
-defecto):
+Los modelos no van en el paquete, pero no hace falta bajarlos: la primera vez que lea algo, Legere descarga lo que esa
+operación necesita (unos 245 MB la primera vez: los 17 MB del OCR más los modelos que enderezan fotos, ordenan columnas y releen páginas JPEG difíciles, para que el resultado sea el mismo que con la carpeta completa; los modelos de tablas solo si pide tablas) a la caché del usuario,
+verificando sha256 y avisando qué baja y adónde. Se hace una sola vez. Después, desde cualquier carpeta:
 
 ```bash
-python -m legereocr.motores.descarga
+legere ocr foto.jpg
 ```
 
-PowerShell: `.venv\Scripts\python.exe -m legereocr.motores.descarga`
 
-Se guardan en `modelos/` **de la carpeta actual**, y Legere los busca allí (o en la carpeta de `LEGERE_MODELOS`). Ejecute sus
-scripts desde esa misma carpeta, o fije `LEGERE_MODELOS` con una ruta absoluta; si no, sale `ModelosFaltantesError`. Para
+Dónde busca los modelos, en orden: el argumento explícito (`modelos_dir=`, `--modelos`), `$LEGERE_MODELOS`, `./modelos`,
+`modelos/` junto al paquete y, al final, la caché del usuario (`%LOCALAPPDATA%\legereocr\modelos` en Windows,
+`~/Library/Caches/legereocr/modelos` en macOS, `$XDG_CACHE_HOME/legereocr/modelos` o `~/.cache/legereocr/modelos` en
+Linux). Si fija `LEGERE_MODELOS`, los modelos se bajan allí, nunca a otra parte.
+
+Opcional, para servidores sin internet: bájelos a mano en una máquina con conexión, copie la carpeta y apague la descarga
+automática (sin ella, un modelo ausente da `ModelosFaltantesError` con el comando para arreglarlo):
+
+```bash
+python -m legereocr.motores.descarga      # los deja en ./modelos
+export LEGERE_MODELOS=/ruta/a/modelos     # PowerShell: $env:LEGERE_MODELOS = "C:\ruta\a\modelos"
+export LEGERE_DESCARGA=0
+```
+
+Para
 probar con los PDF escaneados sintéticos del repositorio (no vienen en el wheel):
 
 ```bash

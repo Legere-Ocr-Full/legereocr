@@ -48,7 +48,12 @@ class PaginaMejorada:
 
 def iterar_mejoradas(ruta: str | Path, paginas: slice | None = None,
                      password: str | None = None) -> Iterator[PaginaMejorada]:
-    """Mejora cada página de ``ruta`` (PDF o imagen) en streaming."""
+    """Mejora cada página de ``ruta`` (PDF o imagen) en streaming.
+
+    La primera vez baja a la caché los modelos de los jueces y UVDoc (``LEGERE_DESCARGA=0`` lo apaga).
+    """
+    from legereocr.motores.descarga import asegurar_para_mejora
+    asegurar_para_mejora()
     for cruda in ingesta.iterar_paginas(ruta, paginas=paginas, password=password):
         try:
             imagen = cruda.imagen

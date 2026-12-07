@@ -345,10 +345,18 @@ class ExtractorTablas:
         faltantes = [str(r) for r in rutas.values() if not r.is_file()]
         if faltantes:
             from legereocr.api import ModelosFaltantesError
+            from legereocr.motores.descarga import ErrorDescarga, asegurar_modelos
+            try:       # solo al pedir tablas: la primera vez se bajan a la carpeta de modelos
+                asegurar_modelos(("layout_s", "tabla_slanet"), self._modelos_dir, para="las tablas")
+            except ErrorDescarga as exc:
+                raise ModelosFaltantesError(str(exc)) from exc
+            faltantes = [str(r) for r in rutas.values() if not r.is_file()]
+        if faltantes:
+            from legereocr.api import ModelosFaltantesError
             raise ModelosFaltantesError(
                 "Faltan los modelos de tablas: " + ", ".join(faltantes)
                 + " — ejecutar python -m "
-                  "legereocr.motores.descarga layout_s tabla_slanet")
+                  "legereocr.motores.descarga layout_s tabla_slanet (o quite LEGERE_DESCARGA=0)")
         self._detector = DetectorLayout(rutas["layout_s"], perfil)           # figuras y regiones visuales
         self._detector_tablas = self._armar_detector(ruta_modelo, perfil, layout)
         self._estructura = EstructuraSLANet(rutas["tabla_slanet"], perfil)

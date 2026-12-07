@@ -77,3 +77,10 @@ def imagen_gigante(tmp_path_factory):
     ruta = tmp_path_factory.mktemp("gigante") / "foto contrato 31mpx.jpg"
     imagen.save(ruta, format="JPEG", quality=85)
     return ruta
+
+
+@pytest.fixture(autouse=True)
+def _sin_descarga_automatica(monkeypatch):
+    """La suite nunca baja modelos sola: una carpeta vacía debe dar ``ModelosFaltantesError``.
+    Las pruebas de la descarga automática fijan ``LEGERE_DESCARGA`` ellas mismas."""
+    monkeypatch.setenv("LEGERE_DESCARGA", "0")

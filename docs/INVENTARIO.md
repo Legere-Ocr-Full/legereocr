@@ -2,7 +2,7 @@
 
 > GENERADO por `scripts/inventario.py`: no se edita a mano. Para regenerarlo: `python scripts/inventario.py`; `--comprobar` dice si está al día (`tests/test_inventario.py` lo exige).
 
-Versión del paquete: `0.3.1`. Resumen: 307 variables `LEGERE_*`, 23 comandos de la CLI (247 opciones en total), 55 nombres públicos en `legereocr` y `legereocr.salidas` (más 26 miembros de `Legere`), 9 rutas HTTP, 3 herramientas MCP y 13 extras.
+Versión del paquete: `0.3.2`. Resumen: 308 variables `LEGERE_*`, 23 comandos de la CLI (247 opciones en total), 55 nombres públicos en `legereocr` y `legereocr.salidas` (más 26 miembros de `Legere`), 9 rutas HTTP, 3 herramientas MCP y 13 extras.
 
 ## 1. Variables de entorno `LEGERE_*`
 
@@ -53,6 +53,7 @@ Todas las cadenas `"LEGERE_…"` que aparecen en el código de `legereocr/` (fue
 | `LEGERE_DECONV_LINEAS_MAX` | `DECONV_LINEAS_MAX` | `api` | (doc) No se intenta si la primera pasada leyó más líneas que esto (la deconvolución relee la página); `0` quita el tope |
 | `LEGERE_DECONV_MAX_PIXELES` | `MAX_PIXELES` | `pre.deconvolucion` | (doc) Tope de píxeles de la imagen a deconvolver (memoria ≈ 100 B/px); una más grande se devuelve sin tocar (`deconv_omitida=tamano`) |
 | `LEGERE_DECONV_TIEMPO_S` | `TIEMPO_MAX_S` | `pre.deconvolucion` | (doc) Plazo del juez de PSF: pasado, no refina y se queda con el mejor candidato visto (pasado 1.5×, no deconvuelve) |
+| `LEGERE_DESCARGA` | `True` | `motores.descarga`, `servicio.trabajador` | ¿Se bajan solos los modelos que faltan? Sí, salvo `LEGERE_DESCARGA=0` (servidores sin internet). |
 | `LEGERE_DESENFOQUE` | `0` | `pre.desenfoque`, `pre.juez_ocr` | Deshacer el desenfoque (foco o movimiento) del texto: PRIMER paso del preprocesado, opt-in `LEGERE_DESENFOQUE=1`. |
 | `LEGERE_DET_DPI` | `150` † | `perfiles` | Overrides por variables de entorno (mandan sobre la tabla y sobre el tope, para depurar): `LEGERE_WORKERS`, `LEGERE_INTRA`, `LEGERE_BATCH`, `LEGERE_DET_LADO`… |
 | `LEGERE_DET_LADO` | `según perfil` † | `perfiles` | Overrides por variables de entorno (mandan sobre la tabla y sobre el tope, para depurar): `LEGERE_WORKERS`, `LEGERE_INTRA`, `LEGERE_BATCH`, `LEGERE_DET_LADO`… |
@@ -167,7 +168,7 @@ Todas las cadenas `"LEGERE_…"` que aparecen en el código de `legereocr/` (fue
 | `LEGERE_MCP_IDIOMA` | `es` † | `servicio.mcp_stdio` | (doc) `en` lista las herramientas MCP (`tools/list`) en inglés y traduce las claves del resultado de `locate`; los nombres en inglés se aceptan en `tools/call` siempre. Ver… |
 | `LEGERE_MCP_RAICES` | `obligatoria` † | `servicio.config` | Raíces permitidas del servidor MCP (argumentos o `LEGERE_MCP_RAICES`), ya resueltas. |
 | `LEGERE_MD_REGIONES` | `True` | `api`, `cli` | Solo si el detector de tablas ya es V3 (o `LEGERE_MD_REGIONES=1`): la pasada de la red es la misma que ya corrió (caché compartido por página), así que no cuesta… |
-| `LEGERE_MODELOS` | `busca ./modelos, luego…` † | `motores.descarga`, `perfiles`, `traduccion.modelos` | Carpetas donde se busca el modelo, en orden: $LEGERE_MODELOS, ./modelos, junto al paquete. |
+| `LEGERE_MODELOS` | `busca ./modelos, luego…` † | `motores.descarga`, `perfiles`, `traduccion.modelos` | Carpetas donde se busca el modelo, en orden: $LEGERE_MODELOS, ./modelos, junto al paquete, caché del usuario. |
 | `LEGERE_MONO_PASO` | `False` | `salidas.maqueta` | `LEGERE_MONO_PASO=1` enciende la detección de la monoespaciada por el paso de carácter sobre la imagen (opt-in). |
 | `LEGERE_MOTOR` | `auto` † | `perfiles` | Overrides por variables de entorno (mandan sobre la tabla y sobre el tope, para depurar): `LEGERE_WORKERS`, `LEGERE_INTRA`, `LEGERE_BATCH`, `LEGERE_DET_LADO`… |
 | `LEGERE_NATIVO_DESGUIONAR` | `True` | `api` | (doc) `0` deja las líneas de la capa nativa tal cual salen de pdfium; por defecto la palabra partida por guion de fin de renglón vuelve entera, como en las páginas OCR… |

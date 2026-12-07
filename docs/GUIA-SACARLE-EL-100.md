@@ -50,7 +50,7 @@ legere ocr doc.pdf --perfil equilibrado --json out.json --resumen
 ### 1.3 El extra `[rapido]` (OpenVINO)
 
 `pip install "legereocr[rapido]"` (o `pip install openvino`) instala OpenVINO (`pyproject.toml`; +85 MB de wheel según el propio
-`pyproject.toml`, 479 MB instalado frente a 242 MB sin él según `COMPARATIVA` §3.4). Con `LEGERE_MOTOR=auto`
+`pyproject.toml`, 583 MB instalado frente a 331 MB sin él, venv limpio del 7-dic-2026, según `COMPARATIVA` §10.1.4). Con `LEGERE_MOTOR=auto`
 (default) lo usa si está instalado y el modelo compila; si no, ONNX Runtime en silencio (`LEGERE_MOTOR=openvino`
 lo exige y avisa si cae). `LEGERE_MOTOR=ort` lo evita (`docs/CONFIGURACION.md` §2).
 

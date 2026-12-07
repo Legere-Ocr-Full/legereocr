@@ -105,6 +105,7 @@ from . import _entorno
 
 import logging
 import os
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -401,35 +402,80 @@ def _construir(base: str, hw: dict) -> Perfil:
     return perfil
 
 
+def _ruta_absoluta_de(variable: str) -> str | None:
+    """Valor de ``variable`` solo si es una ruta absoluta: una relativa dependería del CWD de turno (XDG la ignora)."""
+    valor = os.environ.get(variable, "").strip()
+    return valor if valor and os.path.isabs(valor) else None
+
+
+def carpeta_cache_modelos() -> Path | None:
+    """Caché de modelos del usuario (destino de la descarga automática), sin dependencias.
+
+    Windows ``%LOCALAPPDATA%/legereocr/modelos``; macOS ``~/Library/Caches/legereocr/modelos``; el resto
+    ``$XDG_CACHE_HOME/legereocr/modelos`` o ``~/.cache/legereocr/modelos``. Una variable relativa se ignora y, sin
+    carpeta personal absoluta (servicio sin ``HOME``), devuelve ``None``: no hay caché y manda ``./modelos``.
+    """
+    try:
+        if sys.platform.startswith("win"):
+            base = _ruta_absoluta_de("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
+        elif sys.platform == "darwin":
+            base = str(Path.home() / "Library" / "Caches")
+        else:
+            base = _ruta_absoluta_de("XDG_CACHE_HOME") or str(Path.home() / ".cache")
+    except (RuntimeError, KeyError, OSError):      # Path.home() sin HOME ni entrada en passwd
+        return None
+    if not os.path.isabs(base):
+        return None
+    return Path(base) / "legereocr" / "modelos"
+
+
 def candidatas_modelos() -> list[Path]:
-    """Carpetas donde se busca el modelo, en orden: $LEGERE_MODELOS, ./modelos, junto al paquete."""
+    """Carpetas donde se busca el modelo, en orden: $LEGERE_MODELOS, ./modelos, junto al paquete, caché del usuario."""
     candidatas: list[Path] = []
     entorno = os.environ.get("LEGERE_MODELOS")
     if entorno:
         candidatas.append(Path(entorno))
     candidatas.append(Path("modelos"))
     candidatas.append(Path(__file__).resolve().parent.parent / "modelos")
+    cache = carpeta_cache_modelos()
+    if cache is not None:
+        candidatas.append(cache)
     return candidatas
 
 
+def _tiene_modelos(carpeta: Path) -> bool:
+    """¿Tiene ``carpeta`` algún ONNX del registro? Un ``./modelos`` ajeno (otro proyecto) no cuenta: si no, la
+    descarga automática dejaría cientos de MB en él."""
+    from legereocr.motores.descarga import REGISTRO
+
+    nombres = {m.archivo for m in REGISTRO.values()}
+    try:
+        return carpeta.is_dir() and any(p.name in nombres for p in carpeta.glob("*.onnx"))
+    except OSError:
+        return False
+
+
 def resolver_dir_modelos(explicito: str | os.PathLike | None = None) -> Path:
-    """Carpeta de modelos: argumento explícito > $LEGERE_MODELOS > ./modelos > junto al paquete.
+    """Carpeta de modelos: argumento explícito > $LEGERE_MODELOS > ./modelos > junto al paquete > caché del usuario.
 
     Única fuente de verdad para el CLI, ``Legere()`` y la compatibilidad
-    Paddle: el default relativo al CWD solo servía desde la raíz del repo.
-    ``$LEGERE_MODELOS`` manda aunque la carpeta no exista (error claro luego,
-    en vez de caer en silencio a otra distinta). Si ninguna existe devuelve
-    ``./modelos``.
+    Paddle. ``$LEGERE_MODELOS`` manda aunque la carpeta no exista (en vez de
+    caer en silencio a otra distinta). Entre las demás gana la primera que ya
+    tiene algún ``.onnx``; si ninguna tiene, la caché del usuario, que es donde
+    se descarga la primera vez (``LEGERE_DESCARGA=0`` lo apaga).
     """
     if explicito is not None:
         return Path(explicito)
     entorno = os.environ.get("LEGERE_MODELOS")
     if entorno:
         return Path(entorno)
-    local, junto = candidatas_modelos()[-2:]
-    if local.is_dir():
-        return local
-    return junto if junto.is_dir() else local
+    local = Path("modelos")
+    junto = Path(__file__).resolve().parent.parent / "modelos"
+    cache = carpeta_cache_modelos()
+    for carpeta in (local, junto, cache):
+        if carpeta is not None and _tiene_modelos(carpeta):
+            return carpeta
+    return cache if cache is not None else local
 
 
 def _dir_modelos_defecto() -> Path:

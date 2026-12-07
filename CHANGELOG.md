@@ -3,6 +3,38 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.2] - 2026-12-07
+
+### Added
+
+- Automatic first-use model download: `pip install legereocr` and then `legere ocr photo.jpg` (or `Legere().text(...)`) works from any
+  folder. Missing models are downloaded to the user cache (`%LOCALAPPDATA%\legereocr\modelos` on Windows,
+  `~/Library/Caches/legereocr/modelos` on macOS, `$XDG_CACHE_HOME/legereocr/modelos` or `~/.cache/legereocr/modelos` on Linux),
+  only the ones the operation needs (about 245 MB the first time: the 17 MB of the OCR plus the optional models the default pipeline uses when present, UVDoc, PP-DocLayoutV3 and the medium recognizer, so the result equals the one with the full models folder; the table models only when tables are requested; `legere enhance` fetches its judges and UVDoc), with the same
+  HTTPS, pinned sha256 and atomic publication as `python -m legereocr.motores.descarga`, and a notice on stderr.
+- `LEGERE_DESCARGA=0` turns the automatic download off (air-gapped servers: download by hand and set `LEGERE_MODELOS`); a missing model
+  then raises `ModelosFaltantesError` as before.
+
+### Changed
+
+- Model folder search order: explicit argument, `$LEGERE_MODELOS`, `./modelos`, next to the package, user cache. An empty `./modelos` no longer
+  hides the cache (the first folder that already holds one of Legere's own `.onnx` files wins; a `./modelos` of another project
+  does not count). With `LEGERE_MODELOS` or `modelos_dir=` set, models are downloaded
+  into that folder, never elsewhere.
+- The download happens in the main process before the pool or the service workers start, so processes do not download at the same time.
+
+### Security
+
+- `LEGERE_DESCARGA=0` is honoured on every path (the escalation detector and the per-language recognizer ignored it and printed their
+  progress on stdout, which broke `--json -`).
+- Download notices go to stderr through a per-thread stream instead of `contextlib.redirect_stdout`, which is process-wide and
+  diverted what other threads wrote to stdout while a download ran.
+- A failed download is not retried in the same process for 10 minutes: without network, every `Legere()`, escalated page or
+  request with tables waited for all the mirrors' timeouts again. If the service's pre-download fails, its workers start with
+  `LEGERE_DESCARGA=0`, so a worker restarted after a timeout or memory cap does not wait for the mirrors.
+- The user cache ignores relative `LOCALAPPDATA` / `XDG_CACHE_HOME` values, and without a home folder there is no cache
+  (`./modelos` is used, as before 0.3.2) instead of an error.
+
 ## [0.3.1] - 2026-12-02
 
 ### Added

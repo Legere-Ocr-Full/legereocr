@@ -200,19 +200,35 @@ def test_sin_det_server_ni_red_la_escalada_se_salta_con_un_aviso(tmp_path, monke
 
     import legereocr.api as api
 
+    from legereocr.motores import descarga
+
     llamadas = []
 
-    def falla(clave, destino):
+    def falla(clave, destino, **_):
         llamadas.append(clave)
         raise OSError("sin red")
 
-    monkeypatch.setattr(api, "descargar", falla)
+    monkeypatch.setenv("LEGERE_DESCARGA", "1")
+    monkeypatch.setattr(descarga, "_descargar_clave", falla)
     ocr = api.Legere(perfil="maximo", modelos_dir=tmp_path / "m", workers=1)
     with caplog.at_level(logging.WARNING, logger="legereocr.api"):
         assert ocr._escalada_disponible() is False
         assert ocr._escalada_disponible() is False
     assert llamadas == [api.ESCALADA_DET_MODELO]
     assert sum("Escalada desactivada" in r.getMessage() for r in caplog.records) == 1
+
+
+def test_escalada_respeta_legere_descarga_0(tmp_path, monkeypatch, capsys):
+    # LEGERE_DESCARGA=0 apaga TODAS las descargas solas, también la del detector de la escalada (antes la ignoraba
+    # y escribía su progreso en stdout)
+    import legereocr.api as api
+    from legereocr.motores import descarga
+
+    monkeypatch.setenv("LEGERE_DESCARGA", "0")
+    monkeypatch.setattr(descarga, "_descargar_clave", lambda *a, **k: pytest.fail("no debía descargar"))
+    ocr = api.Legere(perfil="maximo", modelos_dir=tmp_path / "m", workers=1)
+    assert ocr._escalada_disponible() is False
+    assert capsys.readouterr().out == ""
 
 
 def test_maximo_recorre_las_regiones_por_franjas_y_el_entorno_manda(monkeypatch):
