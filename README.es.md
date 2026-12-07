@@ -51,7 +51,7 @@ with Legere() as ocr:
 |---|---|---|
 | GT de 172 imágenes, lectura (CER, menor es mejor) | **0.04733** | 0.118 (mejor configuración) |
 | Igual, páginas degradadas `fuerte` (CER) | **0.11001** | 0.31-0.42 |
-| Fotos de celular: UVDoc / SmartDoc-QA / CORD (CER) | **0.081 / 0.147 / 0.090** | 0.321 / 0.251 / 0.229 |
+| Fotos de celular, SmartDoc-QA / recibos, CORD (CER, 30 imágenes cada uno) | **0.147 / 0.090** | 0.251 / 0.192 (mejor configuración en cada banco) |
 | Tiempo por página, ONNX Runtime 1.31 en ambos | 0.844 s | 0.880 s (casi igual) |
 | Banco duro de fotometría, 186 imágenes (CER) | 0.1623 (0.0964 con el rescate opt-in) | **0.0928** |
 
@@ -138,7 +138,8 @@ onnxruntime`; IC95 pareado). Paddle es la referencia, no la meta. Detalle, méto
 | XFUND: F1 laxo / CER libre | 0.9233 / **0.0638** | 0.9190 / 0.0880 (F1 empatado) | — |
 | 13 casos difíciles | **10/13** | 9/13 (v5 mobile) · 7/13 (v6) | — |
 | Orientación de línea a 180° (recall) | **1.000** | 0.271 | 1.0 |
-| Fotos: CER en 3 bancos (UVDoc / SmartDoc-QA / CORD) | **0.081 / 0.147 / 0.090** | 0.321 / 0.251 / 0.229 | — |
+| Fotos: CER en SmartDoc-QA / CORD (30 imágenes cada uno) | **0.147 / 0.090** | 0.251 / 0.192 (mejor configuración en cada banco) | — |
+| Fotos sintéticas, UVDoc (25 imágenes): CER de cada motor contra su propia lectura de la página plana | **0.081** | 0.131 | — |
 | Tablas recortadas, FinTabNet / PubTabNet (TEDS) | **0.804 / 0.899** | 0.663 / 0.736 (v2) | — |
 | Tablas en la página, OmniDocBench (TEDS, muestra histórica) | **67.2** (estructura 79.6) | 47.7 (sin re-medir) | 68.6 |
 | Texto de página completa, OmniDocBench (ED, ajuste / prueba, histórico) | **0.046 / 0.055** | 0.078 / 0.091 (sin re-medir) | 0.0675 (otra variante) |

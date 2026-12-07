@@ -50,7 +50,7 @@ with Legere() as ocr:
 |---|---|---|
 | 172-image ground truth, reading (CER, lower is better) | **0.04733** | 0.118 (best config) |
 | Same, `heavy` degraded pages (CER) | **0.11001** | 0.31-0.42 |
-| Phone photos: UVDoc / SmartDoc-QA / CORD (CER) | **0.081 / 0.147 / 0.090** | 0.321 / 0.251 / 0.229 |
+| Phone photos, SmartDoc-QA / receipts, CORD (CER, 30 images each) | **0.147 / 0.090** | 0.251 / 0.192 (best setup on each benchmark) |
 | Time per page, ONNX Runtime 1.31 on both sides | 0.844 s | 0.880 s (about equal) |
 | Hard photometry set, 186 images (CER) | 0.1623 (0.0964 with the opt-in rescue) | **0.0928** |
 
@@ -137,7 +137,8 @@ Same images, ground truth and metrics on both sides (`paddlepaddle 3.3.1` + `pad
 | XFUND: loose F1 / free-order CER | 0.9233 / **0.0638** | 0.9190 / 0.0880 (F1 tied) | — |
 | 13 hard cases | **10/13** | 9/13 (v5 mobile) · 7/13 (v6) | — |
 | 180° line orientation (recall) | **1.000** | 0.271 | 1.0 |
-| Photos: CER on 3 benchmarks (UVDoc / SmartDoc-QA / CORD) | **0.081 / 0.147 / 0.090** | 0.321 / 0.251 / 0.229 | — |
+| Photos: CER on SmartDoc-QA / CORD (30 images each) | **0.147 / 0.090** | 0.251 / 0.192 (best setup on each benchmark) | — |
+| Synthetic photos, UVDoc (25 images): CER of each engine against its own reading of the flat page | **0.081** | 0.131 | — |
 | Cropped tables, FinTabNet / PubTabNet (TEDS) | **0.804 / 0.899** | 0.663 / 0.736 (v2) | — |
 | Tables in the page, OmniDocBench (TEDS, historical sample) | **67.2** (structure 79.6) | 47.7 (not re-measured) | 68.6 |
 | Full-page text, OmniDocBench (ED, tuning / test, historical) | **0.046 / 0.055** | 0.078 / 0.091 (not re-measured) | 0.0675 (other variant) |
