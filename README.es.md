@@ -279,6 +279,7 @@ Extras opcionales (`pip install "legereocr[extra]"`):
 - `legere-mcp` solo lee dentro de las carpetas que usted autorice y sale al arrancar si no se pasa ninguna (por seguridad).
   Configuración de cliente: `{"command": "uvx", "args": ["--from", "legereocr", "legere-mcp", "--raiz", "/ruta/a/documentos"]}`;
   alternativa: la variable `LEGERE_MCP_RAICES` (carpetas separadas por `;` en Windows y `:` en Linux y macOS).
+- Ficha en Glama: <https://glama.ai/mcp/servers/Legere-Ocr-Full/legereocr>.
 
 ## Uso
 
