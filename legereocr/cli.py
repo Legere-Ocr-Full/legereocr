@@ -1491,5 +1491,14 @@ def main(argv: list[str] | None = None) -> int:
         return CODIGO_PROCESO
 
 
+def _main_paquete(argv: list[str] | None = None) -> int:
+    """Script ``legereocr`` (el nombre del paquete): ``legereocr mcp ...`` abre el servidor MCP; lo demás es ``legere``."""
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["mcp"]:
+        from legereocr.servicio.mcp_stdio import main as main_mcp
+        return main_mcp(argv[1:])
+    return main(argv)
+
+
 if __name__ == "__main__":
     sys.exit(main())

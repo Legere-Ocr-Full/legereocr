@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "legereocr"
-version = "0.3.2"
+version = "0.3.3"
 description = "General-purpose multilingual OCR on ONNX Runtime, with text, table and searchable-PDF outputs"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -113,6 +113,8 @@ servicio = ["starlette>=1.3.1", "uvicorn>=0.30"]
 
 [project.scripts]
 legere = "legereocr.cli:main"
+# Mismo nombre que el paquete: `uvx legereocr mcp --raiz DIR` (así arman el comando los clientes de MCP).
+legereocr = "legereocr.cli:_main_paquete"
 legere-servicio = "legereocr.servicio.__main__:main"
 legere-mcp = "legereocr.servicio.mcp_stdio:main"
 

@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.3] - 2026-12-26
+
+### Fixed
+
+- MCP clients that install from the official MCP registry run `uvx legereocr ...`, but the package had no program with its own name, so the
+  server never started. The package now installs `legereocr`: `legereocr mcp --raiz DIR` starts the MCP server (same as `legere-mcp --raiz DIR`)
+  and any other argument goes to the `legere` command line. `legere`, `legere-mcp` and `legere-servicio` do not change.
+
 ## [0.3.2] - 2026-12-07
 
 ### Added

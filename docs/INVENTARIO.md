@@ -2,7 +2,7 @@
 
 > GENERADO por `scripts/inventario.py`: no se edita a mano. Para regenerarlo: `python scripts/inventario.py`; `--comprobar` dice si está al día (`tests/test_inventario.py` lo exige).
 
-Versión del paquete: `0.3.2`. Resumen: 308 variables `LEGERE_*`, 23 comandos de la CLI (247 opciones en total), 55 nombres públicos en `legereocr` y `legereocr.salidas` (más 26 miembros de `Legere`), 9 rutas HTTP, 3 herramientas MCP y 13 extras.
+Versión del paquete: `0.3.3`. Resumen: 308 variables `LEGERE_*`, 23 comandos de la CLI (247 opciones en total), 55 nombres públicos en `legereocr` y `legereocr.salidas` (más 26 miembros de `Legere`), 9 rutas HTTP, 3 herramientas MCP y 13 extras.
 
 ## 1. Variables de entorno `LEGERE_*`
 
@@ -1040,6 +1040,7 @@ Cada ruta existe con su nombre español y su nombre inglés, con el mismo maneja
 | `legere` | `legereocr.cli:main` |
 | `legere-mcp` | `legereocr.servicio.mcp_stdio:main` |
 | `legere-servicio` | `legereocr.servicio.__main__:main` |
+| `legereocr` | `legereocr.cli:_main_paquete` |
 
 ### 4.4 Extras de `pyproject.toml`
 
